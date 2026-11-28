@@ -315,7 +315,8 @@ final class BundleTest extends TestCase
     public function aWholeListPlaceholderIsRefusedClearly(): void
     {
         $this->expectException(InvalidConfigurationException::class);
-        $this->expectExceptionMessage('write one placeholder per entry');
+        // Symfony 8.2 refuses the dynamic value for a list node itself (before the extension's own message).
+        $this->expectExceptionMessageMatches('/write one placeholder per entry|dynamic value is not compatible with a "[^"]*PrototypedArrayNode" node type at path "nowo_milkdown_editor\.markdown\.host_url_hosts"/');
         $this->container(['markdown' => ['host_url_hosts' => '%env(json:MILKDOWN_TEST_HOSTS)%']]);
     }
 
