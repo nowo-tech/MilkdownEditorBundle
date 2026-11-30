@@ -1,23 +1,23 @@
-import { C as e, S as t, _ as n, a as r, b as i, c as a, d as o, f as s, g as c, h as l, i as u, m as d, n as f, o as p, p as m, r as h, s as g, t as _, u as v, v as y, x as b, y as x } from "./chunks/link-tooltip-8m7xqvHj.js";
-import { $t as S, A as C, Bt as w, C as T, Ct as E, Gt as D, I as ee, It as te, Jt as ne, Kt as re, M as O, O as ie, Ot as k, P as ae, Qt as oe, St as A, T as se, U as ce, Vt as le, W as ue, Wt as j, a as de, at as M, bt as fe, c as pe, ct as me, d as he, et as ge, f as _e, h as ve, i as ye, j as be, k as xe, l as N, m as P, mt as Se, n as Ce, nn as we, nt as Te, on as Ee, ot as F, qt as De, r as Oe, rt as ke, st as I, tn as Ae, ut as L, xt as je, z as Me } from "./chunks/lib-9QpRoHAM.js";
-import { a as Ne, c as Pe, d as Fe, f as Ie, g as Le, h as Re, m as ze, n as R, p as Be, t as z, u as B } from "./chunks/lib-DaU_YkmU.js";
-import { n as Ve, r as He, t as Ue } from "./chunks/dist-DiZPwpkv.js";
-import { a as We, i as Ge, n as Ke, r as qe, t as Je } from "./chunks/lib-B0HMIP_r.js";
-import { D as Ye, E as Xe, O as Ze, T as Qe, _ as $e, a as et, c as tt, g as nt, h as rt, k as it, l as at, m as ot, o as st, p as ct, s as lt, u as ut, v as dt, w as ft } from "./chunks/lib-CXGcDcIc.js";
-import { d as pt, t as mt } from "./chunks/dist-DPp-l4A4.js";
-import { _ as V, c as ht, d as H, f as gt, h as _t, i as vt, l as yt, m as bt, n as xt, o as St, p as Ct, s as wt, u as Tt, v as Et } from "./chunks/floating-ui.dom-DE0KslHM.js";
+import { C as e, S as t, _ as n, a as r, b as i, c as a, d as o, f as s, g as c, h as l, i as u, m as d, n as f, o as p, p as m, r as h, s as g, t as _, u as v, v as y, x as b, y as x } from "./chunks/link-tooltip-CP-oshvN.js";
+import { $t as S, A as C, Bt as w, C as T, Ct as E, Gt as D, I as ee, It as te, Jt as ne, Kt as re, M as O, O as ie, Ot as k, P as ae, Qt as oe, St as A, T as se, U as ce, Vt as le, W as ue, Wt as j, a as de, at as M, bt as fe, c as pe, ct as me, d as he, et as ge, f as _e, h as ve, i as ye, j as be, k as xe, l as N, m as P, mt as Se, n as Ce, nn as we, nt as Te, on as Ee, ot as F, qt as De, r as Oe, rt as ke, st as I, tn as Ae, ut as L, xt as je, z as Me } from "./chunks/lib-BOIDmxsk.js";
+import { a as Ne, c as Pe, d as Fe, f as Ie, g as Le, h as Re, m as ze, n as R, p as Be, t as z, u as B } from "./chunks/lib-BJhcIJY8.js";
+import { n as Ve, r as He, t as Ue } from "./chunks/dist-BhkZOWh3.js";
+import { a as We, i as Ge, n as Ke, r as qe, t as Je } from "./chunks/lib-TCAS1ivz.js";
+import { D as Ye, E as Xe, O as Ze, T as Qe, _ as $e, a as et, c as tt, g as nt, h as rt, k as it, l as at, m as ot, o as st, p as ct, s as lt, u as ut, v as dt, w as ft } from "./chunks/lib-B7OKM_hz.js";
+import { d as pt, t as mt } from "./chunks/dist--54rZeeV.js";
+import { _ as V, c as ht, d as H, f as gt, h as _t, i as vt, l as yt, m as bt, n as xt, o as St, p as Ct, s as wt, u as Tt, v as Et } from "./chunks/floating-ui.dom-ChjjZ5Xh.js";
 import { t as Dt } from "./chunks/purify.es-CZ6K1J3y.js";
-import { t as Ot } from "./chunks/mermaid-Ddt6ZRtV.js";
-import { a as U, c as kt, d as At, f as jt, i as W, l as Mt, n as Nt, r as Pt, s as Ft, t as It, u as Lt } from "./chunks/runtime-HBK4S0fM.js";
+import { t as Ot } from "./chunks/mermaid-DlHlMzRD.js";
+import { a as U, c as kt, d as At, f as jt, i as W, l as Mt, n as Nt, r as Pt, s as Ft, t as It, u as Lt } from "./chunks/runtime-DdFbD5Nl.js";
 import { n as Rt, t as zt } from "./chunks/link-titles-Cs1oogn7.js";
 import { a as Bt, c as Vt, i as Ht, n as Ut } from "./chunks/host-B9OpQQLe.js";
 import { n as Wt } from "./chunks/link-url-Cna7131J.js";
-import { a as Gt, c as Kt, d as qt, f as Jt, i as Yt, m as Xt, n as Zt, o as Qt, p as $t, s as en, t as tn, u as G } from "./chunks/directives-CTOAzcB-.js";
+import { a as Gt, c as Kt, d as qt, f as Jt, i as Yt, m as Xt, n as Zt, o as Qt, p as $t, s as en, t as tn, u as G } from "./chunks/directives-B4PLkuFi.js";
 import { a as nn, i as rn } from "./chunks/layer-ChVHXxrT.js";
-import { i as an, n as on, r as sn } from "./chunks/context-menu-registry-Dw2l9wcD.js";
-import { a as cn, c as ln, f as un, i as dn, l as fn, n as pn, o as mn, p as hn } from "./chunks/keyboard-ClvC8BCB.js";
+import { i as an, n as on, r as sn } from "./chunks/context-menu-registry-CUJ0zW36.js";
+import { a as cn, c as ln, f as un, i as dn, l as fn, n as pn, o as mn, p as hn } from "./chunks/keyboard-C9xiNBGH.js";
 import { a as gn, n as _n, o as vn, s as yn, t as bn } from "./chunks/heading-slug-CsUJpfFL.js";
-import { i as xn } from "./chunks/dist-BmAqUYId.js";
+import { i as xn } from "./chunks/dist-CfaDFl6a.js";
 import { n as Sn, r as Cn, t as wn } from "./chunks/search-BYXNAND9.js";
 // node_modules/.pnpm/@milkdown+plugin-clipboard@7.23.0/node_modules/@milkdown/plugin-clipboard/lib/index.js
 function Tn(e) {
@@ -579,7 +579,7 @@ var J = class e extends me {
 		return r && r.isTextblock;
 	}
 	static findGapCursorFrom(t, n, r = !1) {
-		search: for (;;) {
+		e: for (;;) {
 			if (!r && e.valid(t)) return t;
 			let i = t.pos, a = null;
 			for (let r = t.depth;; r--) {
@@ -598,7 +598,7 @@ var J = class e extends me {
 				if (!o) {
 					if (a.isAtom && !a.isText && !M.isSelectable(a)) {
 						t = t.doc.resolve(i + a.nodeSize * n), r = !1;
-						continue search;
+						continue e;
 					}
 					break;
 				}
@@ -960,14 +960,14 @@ var Si = Object.defineProperty, Ci = Object.getOwnPropertySymbols, wi = Object.p
 	return e;
 })({}, { renderButton: (e) => {
 	switch (e) {
-		case "add_row": return "+";
+		case "add_row":
 		case "add_col": return "+";
-		case "delete_row": return "-";
+		case "delete_row":
 		case "delete_col": return "-";
 		case "align_col_left": return "left";
 		case "align_col_center": return "center";
 		case "align_col_right": return "right";
-		case "col_drag_handle": return "=";
+		case "col_drag_handle":
 		case "row_drag_handle": return "=";
 	}
 } }), "tableBlockConfigCtx");
@@ -3203,7 +3203,7 @@ function Ss(e, t = "") {
 	let r = document.createElement("link");
 	return r.rel = "stylesheet", r.href = new URL(e, ys || document.baseURI).href, r.dataset.nowoMilkdown = e, t && (r.nonce = t), document.head.append(r), r;
 }
-var Cs = "katex/katex.min.css", ws = { load: () => import("./chunks/katex-DNCsLolD.js").then((e) => As(e.default ?? e)) }, Ts = /\\(?:def|gdef|edef|xdef|let|futurelet|newcommand|renewcommand|providecommand|global|long|csname|newenvironment|renewenvironment|DeclareMathOperator)(?![a-zA-Z])/, Es = /\\(?:left|begin|bgroup|begingroup)(?![a-zA-Z])|\\(?:right|end|egroup|endgroup)(?![a-zA-Z])|\\[\s\S]|[{}^_]/g;
+var Cs = "katex/katex.min.css", ws = { load: () => import("./chunks/katex-DYrbUC6w.js").then((e) => As(e.default ?? e)) }, Ts = /\\(?:def|gdef|edef|xdef|let|futurelet|newcommand|renewcommand|providecommand|global|long|csname|newenvironment|renewenvironment|DeclareMathOperator)(?![a-zA-Z])/, Es = /\\(?:left|begin|bgroup|begingroup)(?![a-zA-Z])|\\(?:right|end|egroup|endgroup)(?![a-zA-Z])|\\[\s\S]|[{}^_]/g;
 function Ds(e) {
 	if (e.length > 5e3 || Ts.test(e)) return !1;
 	let t = 0, n = 0;
@@ -3283,11 +3283,11 @@ async function Ms(e, t = {}) {
 }
 // src/Resources/assets/src/features.ts
 var Ns = {
-	code: () => import("./chunks/code-CC8A1z8E.js").then((e) => e.t),
-	math: () => import("./chunks/latex-68Dub3Xh.js"),
-	katex: () => import("./chunks/katex-DNCsLolD.js"),
-	topBar: () => import("./chunks/top-bar-D_HU2McY.js"),
-	colors: () => import("./chunks/colors-DKOKQK4O.js")
+	code: () => import("./chunks/code-Ca-_MHsK.js").then((e) => e.t),
+	math: () => import("./chunks/latex-DRsyrnhL.js"),
+	katex: () => import("./chunks/katex-DYrbUC6w.js"),
+	topBar: () => import("./chunks/top-bar-rb2k4a0q.js"),
+	colors: () => import("./chunks/colors-B98wW9Pd.js").then((e) => e.t)
 }, Ps = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 16l5-12 5 12\"/><path d=\"M9 11h6\"/><path d=\"M4 20h16\"/></svg>", Fs = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>";
 async function Is(e, t, n) {
 	let r = new Set(t.features), [i, a, o] = await Promise.all([
@@ -3557,7 +3557,7 @@ function ec(e = document) {
 }
 // src/Resources/assets/src/icons/open.ts
 var tc = {
-	picker: () => import("./chunks/icon-picker-DQRK8Tld.js"),
+	picker: () => import("./chunks/icon-picker-CoeU6-uN.js"),
 	catalog: () => import("./chunks/catalog-DpB_Czb9.js")
 };
 async function nc(e) {
@@ -4466,18 +4466,18 @@ function _l(e) {
 	function r(e, t, n, r) {
 		let a = n.createTracker(r), o = n.enter(e.type), s;
 		if (e.type === "containerDirective") {
-			let t = (e.children || [])[0], r = Bl(t) ? e.children.slice(1) : e.children;
-			if (r && r.length > 0) {
-				let t = a.current();
+			let t = Bl((e.children || [])[0]) ? e.children.slice(1) : e.children;
+			if (t && t.length > 0) {
+				let r = a.current();
 				s = n.containerFlow({
 					...e,
-					children: r
+					children: t
 				}, {
 					now: {
-						line: t.now.line + 1,
-						column: 1 + t.lineShift
+						line: r.now.line + 1,
+						column: 1 + r.lineShift
 					},
-					lineShift: t.lineShift
+					lineShift: r.lineShift
 				});
 			}
 		}
@@ -5616,7 +5616,7 @@ async function fd(e, t = {}) {
 	};
 	if (r.features.includes("link_picker") && !r.readonly) {
 		let t = r.suggestions["[["], n = t && Ys(t) ? t : null;
-		o.linkPickerPages = n !== null, o.openLinkPicker = (t, i, a) => void import("./chunks/link-DoZpRVc3.js").then((s) => s.openLinkPicker(t, o, {
+		o.linkPickerPages = n !== null, o.openLinkPicker = (t, i, a) => void import("./chunks/link-DOMpnceF.js").then((s) => s.openLinkPicker(t, o, {
 			root: e,
 			candidatesUrl: n,
 			sectionsUrl: r.linkSections,
@@ -5626,7 +5626,7 @@ async function fd(e, t = {}) {
 	}
 	e.classList.add("nowo-milkdown"), e.dataset.theme = r.theme, e.style.setProperty("--nowo-milkdown-min-height", r.minHeight), n.hidden = !0, n.value = od(n.value);
 	let { bar: s, surface: c, status: l, announce: u } = ud(e, o);
-	r.version && e.insertBefore((await import("./chunks/version-B679NPej.js")).versionBanner(e, r.version, o), s);
+	r.version && e.insertBefore((await import("./chunks/version-C-f4sxlw.js")).versionBanner(e, r.version, o), s);
 	let d = ld(n), f = n.value;
 	r.upload && (r.upload.hostSchemes = r.hostSchemes);
 	let p = Gu({
@@ -5650,7 +5650,7 @@ async function fd(e, t = {}) {
 		defaultValue: f
 	}), _ = g.editor;
 	await _.remove(Xe);
-	let v = r.collaboration ? await import("./chunks/collab-CC5QOCla.js") : null, y = r.features.includes("context_menu") ? await import("./chunks/context-menu-CL_0aOsJ.js") : null, b = r.features.includes("block_actions") ? await import("./chunks/block-actions-C-iUlUxd.js") : null, x = r.features.includes("colors") ? await import("./chunks/colors-DKOKQK4O.js") : null, S = r.features.includes("markdown_clipboard") ? await import("./chunks/markdown-clipboard-BCfpblCg.js") : null, C = r.comments ? await import("./chunks/comments-Dmn8Mh65.js") : null, w = null, T = null, E = r.comments ? {
+	let v = r.collaboration ? await import("./chunks/collab-0zyoHnyk.js") : null, y = r.features.includes("context_menu") ? await import("./chunks/context-menu-DSlnxzo6.js") : null, b = r.features.includes("block_actions") ? await import("./chunks/block-actions-MbtUG4cB.js") : null, x = r.features.includes("colors") ? await import("./chunks/colors-B98wW9Pd.js").then((e) => e.t) : null, S = r.features.includes("markdown_clipboard") ? await import("./chunks/markdown-clipboard-D82atQO8.js") : null, C = r.comments ? await import("./chunks/comments-CCoTusnt.js") : null, w = null, T = null, E = r.comments ? {
 		root: e,
 		announce: (e, t) => u(e, t),
 		yjs: () => w,
@@ -5690,7 +5690,7 @@ async function fd(e, t = {}) {
 	let D = Object.keys(r.hostSchemes).length > 0;
 	(D || r.features.includes("image_block")) && _.use(fn), D && _.use(cn), r.features.includes("image_block") && _.use(ln), r.features.includes("insert_button") && !r.readonly && _.use(Yu);
 	let ee = !1, te = !1, ne = () => void 0;
-	v && _.use(v.collab).use(B(() => v.waitPlugin(() => ee, () => ne()))), y && _.use(y.contextMenuPlugin), b && _.use(b.blockActionsPlugin(r.features.includes("block_drag"))), x && _.use(x.colorMenuPlugin), S && _.use(S.markdownClipboardPlugin((e, t) => u(e, {}, t, !0))), _.use((await import("./chunks/heading-ids-hbCJa_TU.js")).headingIdsPlugin), r.features.includes("stable_heading_ids") && _.use((await import("./chunks/heading-stable-ids-BE7z5bm6.js")).stableIdsPlugin), o.openLinkPicker && _.use((await import("./chunks/link-trigger-Dec7Fzep.js")).linkTriggerPlugin), C && E && C.useComments(_, E, () => T), await Is(g, r, o);
+	v && _.use(v.collab).use(B(() => v.waitPlugin(() => ee, () => ne()))), y && _.use(y.contextMenuPlugin), b && _.use(b.blockActionsPlugin(r.features.includes("block_drag"))), x && _.use(x.colorMenuPlugin), S && _.use(S.markdownClipboardPlugin((e, t) => u(e, {}, t, !0))), _.use((await import("./chunks/heading-ids-C62BgA81.js")).headingIdsPlugin), r.features.includes("stable_heading_ids") && _.use((await import("./chunks/heading-stable-ids-BYV2CJ4D.js")).stableIdsPlugin), o.openLinkPicker && _.use((await import("./chunks/link-trigger-BH3F4KSf.js")).linkTriggerPlugin), C && E && C.useComments(_, E, () => T), await Is(g, r, o);
 	let re = (e) => e;
 	g.on((e) => e.markdownUpdated((e, t) => {
 		let r = re(t);
@@ -5705,7 +5705,7 @@ async function fd(e, t = {}) {
 		ee ? (te = !0, c.focus({ preventScroll: !0 })) : _.action((e) => e.get(P).focus());
 	};
 	d?.addEventListener("click", ae);
-	let oe = xu(c, o), A = o.topBar ? (await import("./chunks/top-bar-D_HU2McY.js")).watchTopBar(c, e, o.topBar, o, {
+	let oe = xu(c, o), A = o.topBar ? (await import("./chunks/top-bar-rb2k4a0q.js")).watchTopBar(c, e, o.topBar, o, {
 		run: (e) => _.action(e),
 		focusEditor: () => _.action((e) => e.get(P).focus())
 	}) : () => void 0, se = (e) => {
@@ -5819,7 +5819,7 @@ async function fd(e, t = {}) {
 	M && E?.canCreate && (o.comment = M.start);
 	let fe = () => void 0, pe = r.comments;
 	if (M && C && pe?.url && pe.panel !== "none") {
-		let t = pe.url, { mountThreadPanel: n } = await import("./chunks/thread-ui-5KfiIl-i.js"), i = n({
+		let t = pe.url, { mountThreadPanel: n } = await import("./chunks/thread-ui-B0LJXJBz.js"), i = n({
 			root: e,
 			surface: c,
 			options: {
@@ -5907,7 +5907,7 @@ function vd(e) {
 	let n = t.__nowoScriptBannerNames;
 	return n.has(e) ? !0 : (n.add(e), !1);
 }
-_d("milkdown-editor", { buildTime: "2026-11-26 12:23 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
+_d("milkdown-editor", { buildTime: "2026-11-30 08:20 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
 var yd = "[data-nowo-milkdown-options]", bd = /* @__PURE__ */ new WeakMap();
 function xd(e) {
 	let t = bd.get(e);
