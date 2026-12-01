@@ -1,5 +1,5 @@
-import { i as e, n as t, r as n, t as r } from "./dist-gY_MJdK3.js";
-import { C as i, E as a, M as o, O as ee, T as s, _ as c, a as l, f as u, g as d, h as te, i as f, l as p, m, o as h, r as g, y as _ } from "./code-Ca-_MHsK.js";
+import { i as e, n as t, r as n, t as r } from "./dist-jTlwkcGy.js";
+import { C as i, E as a, M as o, O as ee, T as s, _ as c, a as l, f as u, g as d, h as te, i as f, l as p, m, o as h, r as g, y as _ } from "./code-CAd81Ra3.js";
 // node_modules/.pnpm/@lezer+go@1.0.1/node_modules/@lezer/go/dist/index.js
 var v = 177, y = 179, b = 184, x = 12, S = 13, C = 17, w = 20, T = 25, E = 53, D = 95, O = 142, k = 144, A = 145, j = 148, M = 10, N = 13, P = 32, F = 9, I = 47, L = 41, R = 125, z = new t((e, t) => {
 	for (let n = 0, r = e.next; (t.context && (r < 0 || r == M || r == N || r == I && e.peek(n + 1) == I) || r == L || r == R) && e.acceptToken(v), r == P || r == F;) r = e.peek(++n);

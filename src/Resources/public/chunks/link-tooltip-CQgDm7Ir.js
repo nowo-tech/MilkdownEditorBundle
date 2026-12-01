@@ -2,10 +2,10 @@ import { At as e, B as t, Bt as n, Ft as r, G as i, Gt as a, Ht as o, J as s, Jt
 import { _ as he, a as ge, c as C, d as _e, i as ve, l as ye, m as be, n as xe, p as Se, r as Ce, t as w, u as we } from "./lib-BJhcIJY8.js";
 import { t as Te } from "./purify.es-CZ6K1J3y.js";
 import { _ as T, c as Ee, d as E, g as De, h as Oe, l as ke, o as Ae, s as je, u as Me } from "./floating-ui.dom-ChjjZ5Xh.js";
-import { a as Ne, n as Pe, r as Fe } from "./lib-TCAS1ivz.js";
+import { a as Ne, n as Pe, r as Fe } from "./lib-LIKdVxTQ.js";
 import { _ as Ie, b as Le, v as Re, x as ze } from "./lib-B7OKM_hz.js";
 import { _ as Be, c as Ve, d as He, f as Ue, g as We, h as Ge, i as Ke, l as qe, m as Je, n as Ye, p as Xe, r as Ze, s as Qe, t as $e, u as et, v as tt, y as nt } from "./dist--54rZeeV.js";
-// node_modules/.pnpm/@milkdown+components@7.23.0_@codemirror+language@6.13.1_@codemirror+state@6.7.6_@codemi_2e95d647a0d9839042dd5c8a016897e3/node_modules/@milkdown/components/lib/image-block/index.js
+// node_modules/.pnpm/@milkdown+components@7.23.0_@codemirror+language@6.13.1_@codemirror+state@6.7.6_@codemirror+view@6.44.2_typescript@6.0.3/node_modules/@milkdown/components/lib/image-block/index.js
 var rt = Object.defineProperty, it = Object.getOwnPropertySymbols, at = Object.prototype.hasOwnProperty, ot = Object.prototype.propertyIsEnumerable, st = (e, t, n) => t in e ? rt(e, t, {
 	enumerable: !0,
 	configurable: !0,

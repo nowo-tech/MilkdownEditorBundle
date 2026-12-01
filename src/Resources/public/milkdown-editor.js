@@ -1,8 +1,8 @@
-import { C as e, S as t, _ as n, a as r, b as i, c as a, d as o, f as s, g as c, h as l, i as u, m as d, n as f, o as p, p as m, r as h, s as g, t as _, u as v, v as y, x as b, y as x } from "./chunks/link-tooltip-CP-oshvN.js";
+import { C as e, S as t, _ as n, a as r, b as i, c as a, d as o, f as s, g as c, h as l, i as u, m as d, n as f, o as p, p as m, r as h, s as g, t as _, u as v, v as y, x as b, y as x } from "./chunks/link-tooltip-CQgDm7Ir.js";
 import { $t as S, A as C, Bt as w, C as T, Ct as E, Gt as D, I as ee, It as te, Jt as ne, Kt as re, M as O, O as ie, Ot as k, P as ae, Qt as oe, St as A, T as se, U as ce, Vt as le, W as ue, Wt as j, a as de, at as M, bt as fe, c as pe, ct as me, d as he, et as ge, f as _e, h as ve, i as ye, j as be, k as xe, l as N, m as P, mt as Se, n as Ce, nn as we, nt as Te, on as Ee, ot as F, qt as De, r as Oe, rt as ke, st as I, tn as Ae, ut as L, xt as je, z as Me } from "./chunks/lib-BOIDmxsk.js";
 import { a as Ne, c as Pe, d as Fe, f as Ie, g as Le, h as Re, m as ze, n as R, p as Be, t as z, u as B } from "./chunks/lib-BJhcIJY8.js";
 import { n as Ve, r as He, t as Ue } from "./chunks/dist-BhkZOWh3.js";
-import { a as We, i as Ge, n as Ke, r as qe, t as Je } from "./chunks/lib-TCAS1ivz.js";
+import { a as We, i as Ge, n as Ke, r as qe, t as Je } from "./chunks/lib-LIKdVxTQ.js";
 import { D as Ye, E as Xe, O as Ze, T as Qe, _ as $e, a as et, c as tt, g as nt, h as rt, k as it, l as at, m as ot, o as st, p as ct, s as lt, u as ut, v as dt, w as ft } from "./chunks/lib-B7OKM_hz.js";
 import { d as pt, t as mt } from "./chunks/dist--54rZeeV.js";
 import { _ as V, c as ht, d as H, f as gt, h as _t, i as vt, l as yt, m as bt, n as xt, o as St, p as Ct, s as wt, u as Tt, v as Et } from "./chunks/floating-ui.dom-ChjjZ5Xh.js";
@@ -3283,10 +3283,10 @@ async function Ms(e, t = {}) {
 }
 // src/Resources/assets/src/features.ts
 var Ns = {
-	code: () => import("./chunks/code-Ca-_MHsK.js").then((e) => e.t),
-	math: () => import("./chunks/latex-DRsyrnhL.js"),
+	code: () => import("./chunks/code-CAd81Ra3.js").then((e) => e.t),
+	math: () => import("./chunks/latex-C2cE7mvF.js"),
 	katex: () => import("./chunks/katex-DYrbUC6w.js"),
-	topBar: () => import("./chunks/top-bar-rb2k4a0q.js"),
+	topBar: () => import("./chunks/top-bar-DAmPbr66.js"),
 	colors: () => import("./chunks/colors-B98wW9Pd.js").then((e) => e.t)
 }, Ps = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 16l5-12 5 12\"/><path d=\"M9 11h6\"/><path d=\"M4 20h16\"/></svg>", Fs = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>";
 async function Is(e, t, n) {
@@ -5705,7 +5705,7 @@ async function fd(e, t = {}) {
 		ee ? (te = !0, c.focus({ preventScroll: !0 })) : _.action((e) => e.get(P).focus());
 	};
 	d?.addEventListener("click", ae);
-	let oe = xu(c, o), A = o.topBar ? (await import("./chunks/top-bar-rb2k4a0q.js")).watchTopBar(c, e, o.topBar, o, {
+	let oe = xu(c, o), A = o.topBar ? (await import("./chunks/top-bar-DAmPbr66.js")).watchTopBar(c, e, o.topBar, o, {
 		run: (e) => _.action(e),
 		focusEditor: () => _.action((e) => e.get(P).focus())
 	}) : () => void 0, se = (e) => {
@@ -5907,7 +5907,7 @@ function vd(e) {
 	let n = t.__nowoScriptBannerNames;
 	return n.has(e) ? !0 : (n.add(e), !1);
 }
-_d("milkdown-editor", { buildTime: "2026-11-30 08:20 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
+_d("milkdown-editor", { buildTime: "2026-12-01 09:06 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
 var yd = "[data-nowo-milkdown-options]", bd = /* @__PURE__ */ new WeakMap();
 function xd(e) {
 	let t = bd.get(e);
