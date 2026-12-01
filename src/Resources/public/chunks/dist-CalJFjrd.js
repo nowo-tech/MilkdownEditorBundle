@@ -1,6 +1,6 @@
-import { F as e, I as t, X as n, a as r, x as i, z as a } from "./code-block-DGagXoBD.js";
-import { A as o, C as s, E as c, F as l, N as u, O as d, P as f, T as p, _ as m, b as h, c as g, j as _, k as v, l as ee, n as te, p as ne, s as re, u as ie, v as ae, w as oe, x as se, y as ce } from "./code-Ca-_MHsK.js";
-import { html as le, htmlCompletionSource as ue } from "./dist-KfY-vYjk.js";
+import { F as e, P as t, R as n, Y as r, a as i, x as a } from "./code-block-UVHzVBzC.js";
+import { A as o, C as s, E as c, F as l, N as u, O as d, P as f, T as p, _ as m, b as h, c as g, j as _, k as v, l as ee, n as te, p as ne, s as re, u as ie, v as ae, w as oe, x as se, y as ce } from "./code-CAd81Ra3.js";
+import { html as le, htmlCompletionSource as ue } from "./dist-Ci6-wISj.js";
 // node_modules/.pnpm/@lezer+markdown@1.8.1/node_modules/@lezer/markdown/dist/index.js
 var de = class e {
 	static create(t, n, r, i, a) {
@@ -1380,15 +1380,15 @@ function Z(e, t, n, r = 0) {
 	}
 }
 function Q(e, t) {
-	let r = /^[ \t]*/.exec(e)[0].length;
-	if (!r || t.facet(h) != "	") return e;
-	let i = n(e, 4, r), a = "";
+	let n = /^[ \t]*/.exec(e)[0].length;
+	if (!n || t.facet(h) != "	") return e;
+	let i = r(e, 4, n), a = "";
 	for (let e = i; e > 0;) e >= 4 ? (a += "	", e -= 4) : (a += " ", e--);
-	return a + e.slice(r);
+	return a + e.slice(n);
 }
-var Et = /*@__PURE__*/ ((t = {}) => ({ state: r, dispatch: i }) => {
-	let a = s(r), { doc: o } = r, c = null, l = r.changeByRange((i) => {
-		if (!i.empty || !Y.isActiveAt(r, i.from, -1) && !Y.isActiveAt(r, i.from, 1)) return c = { range: i };
+var Et = /*@__PURE__*/ ((e = {}) => ({ state: n, dispatch: i }) => {
+	let a = s(n), { doc: o } = n, c = null, l = n.changeByRange((i) => {
+		if (!i.empty || !Y.isActiveAt(n, i.from, -1) && !Y.isActiveAt(n, i.from, 1)) return c = { range: i };
 		let s = i.from, l = o.lineAt(s), u = wt(a.resolveInner(s, -1), o);
 		for (; u.length && u[u.length - 1].from > s - l.from;) u.pop();
 		if (!u.length) return c = { range: i };
@@ -1397,27 +1397,27 @@ var Et = /*@__PURE__*/ ((t = {}) => ({ state: r, dispatch: i }) => {
 		let f = s >= d.to - d.spaceAfter.length && !/\S/.test(l.text.slice(d.to));
 		if (d.item && f) {
 			if (d.item.from < l.from && !/^[\s>]*$/.test(l.text.slice(0, d.to))) return c = { range: i };
-			let n = d.node.firstChild, a = d.node.getChild("ListItem", "ListItem");
-			if (n.to >= s || a && a.to < s || l.from > 0 && !/[^\s>]/.test(o.lineAt(l.from - 1).text) || t.nonTightLists === !1) {
-				let t = u.length > 1 ? u[u.length - 2] : null, n, r = "";
-				t && t.item ? (n = l.from + t.from, r = t.marker(o, 1)) : n = l.from + (t ? t.to : 0);
+			let r = d.node.firstChild, a = d.node.getChild("ListItem", "ListItem");
+			if (r.to >= s || a && a.to < s || l.from > 0 && !/[^\s>]/.test(o.lineAt(l.from - 1).text) || e.nonTightLists === !1) {
+				let e = u.length > 1 ? u[u.length - 2] : null, n, r = "";
+				e && e.item ? (n = l.from + e.from, r = e.marker(o, 1)) : n = l.from + (e ? e.to : 0);
 				let i = [{
 					from: n,
 					to: s,
 					insert: r
 				}];
-				return d.node.name == "OrderedList" && Z(d.item, o, i, -2), t && t.node.name == "OrderedList" && Z(t.item, o, i), {
-					range: e.cursor(n + r.length),
+				return d.node.name == "OrderedList" && Z(d.item, o, i, -2), e && e.node.name == "OrderedList" && Z(e.item, o, i), {
+					range: t.cursor(n + r.length),
 					changes: i
 				};
 			}
 			{
-				let t = kt(u, r, l);
+				let e = kt(u, n, l);
 				return {
-					range: e.cursor(s + t.length + 1),
+					range: t.cursor(s + e.length + 1),
 					changes: {
 						from: l.from,
-						insert: t + r.lineBreak
+						insert: e + n.lineBreak
 					}
 				};
 			}
@@ -1425,7 +1425,7 @@ var Et = /*@__PURE__*/ ((t = {}) => ({ state: r, dispatch: i }) => {
 		if (d.node.name == "Blockquote" && f && l.from) {
 			let e = o.lineAt(l.from - 1), t = />\s*$/.exec(e.text);
 			if (t && t.index == d.from) {
-				let n = r.changes([{
+				let r = n.changes([{
 					from: e.from + t.index,
 					to: e.to
 				}, {
@@ -1433,27 +1433,27 @@ var Et = /*@__PURE__*/ ((t = {}) => ({ state: r, dispatch: i }) => {
 					to: l.to
 				}]);
 				return {
-					range: i.map(n),
-					changes: n
+					range: i.map(r),
+					changes: r
 				};
 			}
 		}
 		let p = [];
 		d.node.name == "OrderedList" && Z(d.item, o, p);
 		let m = d.item && d.item.from < l.from, h = "";
-		if (!m || /^[\s\d.)\-+*>]*/.exec(l.text)[0].length >= d.to) for (let e = 0, t = u.length - 1; e <= t; e++) h += e == t && !m ? u[e].marker(o, 1) : u[e].blank(e < t ? n(l.text, 4, u[e + 1].from) - h.length : null);
+		if (!m || /^[\s\d.)\-+*>]*/.exec(l.text)[0].length >= d.to) for (let e = 0, t = u.length - 1; e <= t; e++) h += e == t && !m ? u[e].marker(o, 1) : u[e].blank(e < t ? r(l.text, 4, u[e + 1].from) - h.length : null);
 		let g = s;
 		for (; g > l.from && /\s/.test(l.text.charAt(g - l.from - 1));) g--;
-		return h = Q(h, r), Ot(d.node, r.doc) && (h = kt(u, r, l) + r.lineBreak + h), p.push({
+		return h = Q(h, n), Ot(d.node, n.doc) && (h = kt(u, n, l) + n.lineBreak + h), p.push({
 			from: g,
 			to: s,
-			insert: r.lineBreak + h
+			insert: n.lineBreak + h
 		}), {
-			range: e.cursor(g + h.length + 1),
+			range: t.cursor(g + h.length + 1),
 			changes: p
 		};
 	});
-	return !c && (i(r.update(l, {
+	return !c && (i(n.update(l, {
 		scrollIntoView: !0,
 		userEvent: "input"
 	})), !0);
@@ -1468,9 +1468,9 @@ function Ot(e, t) {
 	let i = t.lineAt(n.to), a = t.lineAt(r.from), o = /^[\s>]*$/.test(i.text);
 	return i.number + +!o < a.number;
 }
-function kt(e, t, r) {
+function kt(e, t, n) {
 	let i = "";
-	for (let t = 0, a = e.length - 2; t <= a; t++) i += e[t].blank(t < a ? n(r.text, 4, e[t + 1].from) - i.length : null, t < a);
+	for (let t = 0, a = e.length - 2; t <= a; t++) i += e[t].blank(t < a ? r(n.text, 4, e[t + 1].from) - i.length : null, t < a);
 	return Q(i, t);
 }
 function At(e, t) {
@@ -1486,35 +1486,35 @@ var jt = [{
 	run: Et
 }, {
 	key: "Backspace",
-	run: ({ state: t, dispatch: r }) => {
-		let i = s(t), a = null, o = t.changeByRange((r) => {
-			let o = r.from, { doc: s } = t;
-			if (r.empty && Y.isActiveAt(t, r.from)) {
-				let r = s.lineAt(o), a = wt(At(i, o), s);
+	run: ({ state: e, dispatch: n }) => {
+		let i = s(e), a = null, o = e.changeByRange((n) => {
+			let o = n.from, { doc: s } = e;
+			if (n.empty && Y.isActiveAt(e, n.from)) {
+				let n = s.lineAt(o), a = wt(At(i, o), s);
 				if (a.length) {
 					let i = a[a.length - 1], s = i.to - i.spaceAfter.length + +!!i.spaceAfter;
-					if (o - r.from > s && !/\S/.test(r.text.slice(s, o - r.from))) return {
-						range: e.cursor(r.from + s),
+					if (o - n.from > s && !/\S/.test(n.text.slice(s, o - n.from))) return {
+						range: t.cursor(n.from + s),
 						changes: {
-							from: r.from + s,
+							from: n.from + s,
 							to: o
 						}
 					};
-					if (o - r.from == s && (i.item && r.from <= i.item.from || /^[\s>]*$/.test(r.text.slice(0, i.to)))) {
-						let a = r.from + i.from;
-						if (i.item && i.node.from < i.item.from && /\S/.test(r.text.slice(i.from, i.to))) {
-							let o = i.blank(n(r.text, 4, i.to) - n(r.text, 4, i.from));
-							return a == r.from && (o = Q(o, t)), {
-								range: e.cursor(a + o.length),
+					if (o - n.from == s && (i.item && n.from <= i.item.from || /^[\s>]*$/.test(n.text.slice(0, i.to)))) {
+						let a = n.from + i.from;
+						if (i.item && i.node.from < i.item.from && /\S/.test(n.text.slice(i.from, i.to))) {
+							let o = i.blank(r(n.text, 4, i.to) - r(n.text, 4, i.from));
+							return a == n.from && (o = Q(o, e)), {
+								range: t.cursor(a + o.length),
 								changes: {
 									from: a,
-									to: r.from + i.to,
+									to: n.from + i.to,
 									insert: o
 								}
 							};
 						}
 						if (a < o) return {
-							range: e.cursor(a),
+							range: t.cursor(a),
 							changes: {
 								from: a,
 								to: o
@@ -1523,24 +1523,24 @@ var jt = [{
 					}
 				}
 			}
-			return a = { range: r };
+			return a = { range: n };
 		});
-		return !a && (r(t.update(o, {
+		return !a && (n(e.update(o, {
 			scrollIntoView: !0,
 			userEvent: "delete"
 		})), !0);
 	}
 }], Mt = /*@__PURE__*/ le({ matchClosingTags: !1 });
 function Nt(e = {}) {
-	let { codeLanguages: t, defaultCodeLanguage: n, addKeymap: r = !0, base: { parser: o } = St, completeHTMLTags: s = !0, pasteURLAsLink: c = !0, htmlTagLanguage: l = Mt } = e;
+	let { codeLanguages: t, defaultCodeLanguage: r, addKeymap: i = !0, base: { parser: o } = St, completeHTMLTags: s = !0, pasteURLAsLink: c = !0, htmlTagLanguage: l = Mt } = e;
 	if (!(o instanceof Me)) throw RangeError("Base parser provided to `markdown` should be a Markdown parser");
 	let u = e.extensions ? [e.extensions] : [], d = [l.support, xt], f;
-	c && d.push(Lt), n instanceof ee ? (d.push(n.support), f = n.language) : n && (f = n);
+	c && d.push(Lt), r instanceof ee ? (d.push(r.support), f = r.language) : r && (f = r);
 	let p = t || f ? Ct(t, f) : void 0;
 	u.push(Je({
 		codeParser: p,
 		htmlParser: l.language.parser
-	})), r && d.push(a.high(i.of(jt)));
+	})), i && d.push(n.high(a.of(jt)));
 	let m = J(o.configure(u));
 	return s && d.push(m.data.of({ autocomplete: Pt })), new ee(m, d);
 }
@@ -1562,10 +1562,10 @@ function Pt(e) {
 var $ = null;
 function Ft() {
 	if ($) return $;
-	let e = ue(new te(t.create({ extensions: Mt }), 0, !0));
-	return $ = e ? e.options : [];
+	let t = ue(new te(e.create({ extensions: Mt }), 0, !0));
+	return $ = t ? t.options : [];
 }
-var It = /code|horizontalrule|html|link|comment|processing|escape|entity|image|mark|url/i, Lt = /*@__PURE__*/ r.domEventHandlers({ paste: (e, t) => {
+var It = /code|horizontalrule|html|link|comment|processing|escape|entity|image|mark|url/i, Lt = /*@__PURE__*/ i.domEventHandlers({ paste: (e, t) => {
 	let { main: n } = t.state.selection;
 	if (n.empty) return !1;
 	let r = e.clipboardData?.getData("text/plain");
