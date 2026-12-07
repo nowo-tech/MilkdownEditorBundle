@@ -5907,7 +5907,7 @@ function vd(e) {
 	let n = t.__nowoScriptBannerNames;
 	return n.has(e) ? !0 : (n.add(e), !1);
 }
-_d("milkdown-editor", { buildTime: "2026-12-01 12:36 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
+_d("milkdown-editor", { buildTime: "2026-12-07 09:02 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
 var yd = "[data-nowo-milkdown-options]", bd = /* @__PURE__ */ new WeakMap();
 function xd(e) {
 	let t = bd.get(e);
