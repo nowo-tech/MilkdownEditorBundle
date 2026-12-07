@@ -1,23 +1,23 @@
-import { C as e, S as t, _ as n, a as r, b as i, c as a, d as o, f as s, g as c, h as l, i as u, m as d, n as f, o as p, p as m, r as h, s as g, t as _, u as v, v as y, x as b, y as x } from "./chunks/link-tooltip-CQgDm7Ir.js";
-import { $t as S, A as C, Bt as w, C as T, Ct as E, Gt as D, I as ee, It as te, Jt as ne, Kt as re, M as O, O as ie, Ot as k, P as ae, Qt as oe, St as A, T as se, U as ce, Vt as le, W as ue, Wt as j, a as de, at as M, bt as fe, c as pe, ct as me, d as he, et as ge, f as _e, h as ve, i as ye, j as be, k as xe, l as N, m as P, mt as Se, n as Ce, nn as we, nt as Te, on as Ee, ot as F, qt as De, r as Oe, rt as ke, st as I, tn as Ae, ut as L, xt as je, z as Me } from "./chunks/lib-BOIDmxsk.js";
-import { a as Ne, c as Pe, d as Fe, f as Ie, g as Le, h as Re, m as ze, n as R, p as Be, t as z, u as B } from "./chunks/lib-BJhcIJY8.js";
-import { n as Ve, r as He, t as Ue } from "./chunks/dist-BhkZOWh3.js";
-import { a as We, i as Ge, n as Ke, r as qe, t as Je } from "./chunks/lib-LIKdVxTQ.js";
-import { D as Ye, E as Xe, O as Ze, T as Qe, _ as $e, a as et, c as tt, g as nt, h as rt, k as it, l as at, m as ot, o as st, p as ct, s as lt, u as ut, v as dt, w as ft } from "./chunks/lib-B7OKM_hz.js";
-import { d as pt, t as mt } from "./chunks/dist--54rZeeV.js";
-import { _ as V, c as ht, d as H, f as gt, h as _t, i as vt, l as yt, m as bt, n as xt, o as St, p as Ct, s as wt, u as Tt, v as Et } from "./chunks/floating-ui.dom-ChjjZ5Xh.js";
-import { t as Dt } from "./chunks/purify.es-CZ6K1J3y.js";
-import { t as Ot } from "./chunks/mermaid-DlHlMzRD.js";
-import { a as U, c as kt, d as At, f as jt, i as W, l as Mt, n as Nt, r as Pt, s as Ft, t as It, u as Lt } from "./chunks/runtime-DdFbD5Nl.js";
+import { C as e, S as t, _ as n, a as r, b as i, c as a, d as o, f as s, g as c, h as l, i as u, m as d, n as f, o as p, p as m, r as h, s as g, t as _, u as v, v as y, x as b, y as x } from "./chunks/link-tooltip-BkZdhu8K.js";
+import { A as S, C, Ct as w, Ht as T, I as E, Jt as D, M as O, O as ee, Ot as te, P as ne, Rt as re, St as k, T as A, U as ie, Ut as ae, W as oe, Xt as j, Yt as se, Zt as ce, a as le, an as ue, at as de, bt as fe, c as pe, ct as me, d as he, et as ge, f as _e, h as ve, i as ye, j as be, k as xe, l as M, m as N, mt as Se, n as Ce, nt as we, on as Te, ot as P, qt as F, r as Ee, rn as I, rt as De, st as L, tn as Oe, un as ke, ut as R, xt as Ae, z as je } from "./chunks/lib-DdHql8pf.js";
+import { a as Me, c as Ne, d as Pe, f as Fe, g as Ie, h as Le, m as Re, n as z, p as ze, t as B, u as V } from "./chunks/lib-DrsPtDZQ.js";
+import { n as Be, r as Ve, t as He } from "./chunks/dist-Eil0P5KP.js";
+import { a as Ue, i as We, n as Ge, r as Ke, t as qe } from "./chunks/lib-CXP1Db0K.js";
+import { D as Je, E as Ye, O as Xe, T as Ze, _ as Qe, a as $e, c as et, g as tt, h as nt, k as rt, l as it, m as at, o as ot, p as st, s as ct, u as lt, v as ut, w as dt } from "./chunks/lib-CoxI5RRp.js";
+import { d as ft, t as pt } from "./chunks/dist-B5W-vPoK.js";
+import { _ as H, c as mt, d as U, f as ht, h as gt, i as _t, l as vt, m as yt, n as bt, o as xt, p as St, s as Ct, u as wt, v as Tt } from "./chunks/floating-ui.dom-ChjjZ5Xh.js";
+import { t as Et } from "./chunks/purify.es-CZ6K1J3y.js";
+import { t as Dt } from "./chunks/mermaid-DlHlMzRD.js";
+import { a as W, c as Ot, d as kt, f as At, i as jt, l as Mt, n as Nt, r as Pt, s as Ft, t as It, u as Lt } from "./chunks/runtime-0ou-mZit.js";
 import { n as Rt, t as zt } from "./chunks/link-titles-Cs1oogn7.js";
 import { a as Bt, c as Vt, i as Ht, n as Ut } from "./chunks/host-B9OpQQLe.js";
 import { n as Wt } from "./chunks/link-url-Cna7131J.js";
-import { a as Gt, c as Kt, d as qt, f as Jt, i as Yt, m as Xt, n as Zt, o as Qt, p as $t, s as en, t as tn, u as G } from "./chunks/directives-B4PLkuFi.js";
+import { a as Gt, c as Kt, d as qt, f as Jt, i as Yt, m as Xt, n as Zt, o as Qt, p as $t, s as en, t as tn, u as G } from "./chunks/directives-CBUlvJ0m.js";
 import { a as nn, i as rn } from "./chunks/layer-ChVHXxrT.js";
-import { i as an, n as on, r as sn } from "./chunks/context-menu-registry-CUJ0zW36.js";
-import { a as cn, c as ln, f as un, i as dn, l as fn, n as pn, o as mn, p as hn } from "./chunks/keyboard-C9xiNBGH.js";
+import { i as an, n as on, r as sn } from "./chunks/context-menu-registry-BdsMM1Gl.js";
+import { a as cn, c as ln, f as un, i as dn, l as fn, n as pn, o as mn, p as hn } from "./chunks/keyboard-BKogvZW_.js";
 import { a as gn, n as _n, o as vn, s as yn, t as bn } from "./chunks/heading-slug-CsUJpfFL.js";
-import { i as xn } from "./chunks/dist-CfaDFl6a.js";
+import { i as xn } from "./chunks/dist-B6804YUc.js";
 import { n as Sn, r as Cn, t as wn } from "./chunks/search-BYXNAND9.js";
 // node_modules/.pnpm/@milkdown+plugin-clipboard@7.23.0/node_modules/@milkdown/plugin-clipboard/lib/index.js
 function Tn(e) {
@@ -33,7 +33,7 @@ function En(e, t) {
 	} }), e;
 }
 function Dn(e, t) {
-	let n = ue(t);
+	let n = oe(t);
 	if (n) return e.dispatch(e.state.tr.replaceSelectionWith(n, !0)), !0;
 	try {
 		return e.dispatch(e.state.tr.replaceSelection(t)), !0;
@@ -41,7 +41,7 @@ function Dn(e, t) {
 		return !1;
 	}
 }
-var On = B((e) => {
+var On = V((e) => {
 	let t = e.get(xe);
 	e.update(ve, (e) => ({
 		...e,
@@ -51,19 +51,19 @@ var On = B((e) => {
 			return r && (t = r(t, n)), t.includes("docs-internal-guid") && (t = t.replace(/<b[^>]*id="docs-internal-guid[^"]*"[^>]*>([\s\S]*)<\/b>/, "$1"), t = t.replace(/<div[^>]*>(<table[\s\S]*?<\/table>)<\/div>/g, "$1")), t;
 		}
 	}));
-	let n = new I("MILKDOWN_CLIPBOARD");
-	return new F({
+	let n = new L("MILKDOWN_CLIPBOARD");
+	return new P({
 		key: n,
 		props: {
 			handlePaste: (n, r, i) => {
-				let a = e.get(T), o = n.props.editable?.(n.state), { clipboardData: s } = r;
+				let a = e.get(C), o = n.props.editable?.(n.state), { clipboardData: s } = r;
 				if (!o || !s || n.state.selection.$from.node().type.spec.code) return !1;
 				let c = s.getData("text/plain"), l = s.getData("vscode-editor-data");
 				if (l) {
 					let e = JSON.parse(l)?.mode;
 					if (c && e) {
-						let { tr: r } = n.state, i = ce("code_block", t);
-						return r.replaceSelectionWith(i.create({ language: e })).setSelection(L.near(r.doc.resolve(Math.max(0, r.selection.from - 2)))).insertText(c.replace(/\r\n?/g, "\n")), n.dispatch(r), !0;
+						let { tr: r } = n.state, i = ie("code_block", t);
+						return r.replaceSelectionWith(i.create({ language: e })).setSelection(R.near(r.doc.resolve(Math.max(0, r.selection.from - 2)))).insertText(c.replace(/\r\n?/g, "\n")), n.dispatch(r), !0;
 					}
 				}
 				let u = s.getData("text/html");
@@ -73,7 +73,7 @@ var On = B((e) => {
 				if (u.length === 0) {
 					let e = a(c);
 					if (!e || typeof e == "string") return !1;
-					f = je.fromSchema(t).serializeFragment(e.content);
+					f = Ae.fromSchema(t).serializeFragment(e.content);
 				} else {
 					let e = document.createElement("template");
 					e.innerHTML = u, f = e.content.cloneNode(!0), e.remove();
@@ -81,7 +81,7 @@ var On = B((e) => {
 				return Dn(n, d.parseSlice(f));
 			},
 			clipboardTextSerializer: (n) => {
-				let r = e.get(C);
+				let r = e.get(S);
 				if (Tn(n.content.toJSON())) return n.content.textBetween(0, n.content.size, "\n\n");
 				let i = t.topNodeType.createAndFill(void 0, n.content);
 				return i ? r(i) : "";
@@ -97,26 +97,26 @@ function kn(e, t) {
 		...t
 	} }), e;
 }
-var An = z("Undo", () => () => He);
+var An = B("Undo", () => () => Ve);
 kn(An, { displayName: "Command<undo>" });
-var jn = z("Redo", () => () => Ve);
+var jn = B("Redo", () => () => Be);
 kn(jn, { displayName: "Command<redo>" });
-var Mn = R({}, "historyProviderConfig");
+var Mn = z({}, "historyProviderConfig");
 kn(Mn, { displayName: "Ctx<historyProviderConfig>" });
-var Nn = B((e) => Ue(e.get(Mn.key)));
+var Nn = V((e) => He(e.get(Mn.key)));
 kn(Nn, { displayName: "Ctx<historyProviderPlugin>" });
-var Pn = Be("historyKeymap", {
+var Pn = ze("historyKeymap", {
 	Undo: {
 		shortcuts: "Mod-z",
 		command: (e) => {
-			let t = e.get(N);
+			let t = e.get(M);
 			return () => t.call(An.key);
 		}
 	},
 	Redo: {
 		shortcuts: ["Mod-y", "Shift-Mod-z"],
 		command: (e) => {
-			let t = e.get(N);
+			let t = e.get(M);
 			return () => t.call(jn.key);
 		}
 	}
@@ -132,11 +132,11 @@ var Fn = [
 // node_modules/.pnpm/@milkdown+plugin-indent@7.23.0/node_modules/@milkdown/plugin-indent/lib/index.js
 function In(e, t) {
 	let { doc: n, selection: r } = e;
-	if (!n || !r || !(r instanceof L || r instanceof ke)) return e;
+	if (!n || !r || !(r instanceof R || r instanceof De)) return e;
 	let { to: i } = r, a = t.type === "space" ? Array(t.size).fill(" ").join("") : "	";
 	return e.insertText(a, i);
 }
-var Ln = R({
+var Ln = z({
 	type: "space",
 	size: 2
 }, "indentConfig");
@@ -144,7 +144,7 @@ Ln.meta = {
 	package: "@milkdown/plugin-indent",
 	displayName: "Ctx<indentConfig>"
 };
-var Rn = Ie((e) => ({ Tab: (t, n) => {
+var Rn = Fe((e) => ({ Tab: (t, n) => {
 	let r = e.get(Ln.key), { tr: i } = t, a = In(i, r);
 	return a.docChanged ? (n?.(a), !0) : !1;
 } }));
@@ -183,11 +183,11 @@ var zn = [Ln, Rn], Bn = class {
 	selectionUpdated(e) {
 		return this.selectionUpdatedListeners.push(e), this;
 	}
-}, Vn = S(new Bn(), "listener"), Hn = new I("MILKDOWN_LISTENER"), Un = (e) => (e.inject(Vn, new Bn()), async () => {
-	await e.wait(de);
+}, Vn = I(new Bn(), "listener"), Hn = new L("MILKDOWN_LISTENER"), Un = (e) => (e.inject(Vn, new Bn()), async () => {
+	await e.wait(le);
 	let { listeners: t } = e.get(Vn);
 	t.beforeMount.forEach((t) => t(e)), await e.wait(pe);
-	let n = e.get(C), r = null, i = null, a = null, o = null, s = We(() => {
+	let n = e.get(S), r = null, i = null, a = null, o = null, s = Ue(() => {
 		if (!o) return;
 		let { doc: a } = o;
 		if (t.updated.length > 0 && r && !r.eq(a) && t.updated.forEach((t) => {
@@ -199,7 +199,7 @@ var zn = [Ln, Rn], Bn = class {
 			}), i = r;
 		}
 		r = a, o = null;
-	}, 200), c = new F({
+	}, 200), c = new P({
 		key: Hn,
 		view: () => ({ destroy: () => {
 			s.cancel(), t.destroy.forEach((t) => t(e));
@@ -220,14 +220,14 @@ var zn = [Ln, Rn], Bn = class {
 			}
 		}
 	});
-	e.update(se, (e) => e.concat(c)), await e.wait(ye), t.mounted.forEach((t) => t(e));
+	e.update(A, (e) => e.concat(c)), await e.wait(ye), t.mounted.forEach((t) => t(e));
 });
 Un.meta = {
 	package: "@milkdown/plugin-listener",
 	displayName: "Listener"
 };
 // node_modules/.pnpm/@milkdown+plugin-trailing@7.23.0/node_modules/@milkdown/plugin-trailing/lib/index.js
-var Wn = R({
+var Wn = z({
 	shouldAppend: (e) => !(!e || ["heading", "paragraph"].includes(e.type.name)),
 	getNode: (e) => e.schema.nodes.paragraph.create()
 }, "trailingConfig");
@@ -235,8 +235,8 @@ Wn.meta = {
 	package: "@milkdown/plugin-trailing",
 	displayName: "Ctx<trailingConfig>"
 };
-var Gn = B((e) => {
-	let t = new I("MILKDOWN_TRAILING"), { shouldAppend: n, getNode: r } = e.get(Wn.key), i = new F({
+var Gn = V((e) => {
+	let t = new L("MILKDOWN_TRAILING"), { shouldAppend: n, getNode: r } = e.get(Wn.key), i = new P({
 		key: t,
 		state: {
 			init: (e, t) => {
@@ -273,7 +273,7 @@ function qn(e) {
 		}, !1), n.readAsDataURL(e);
 	});
 }
-var Jn = R({
+var Jn = z({
 	uploader: async (e, t) => {
 		let n = [];
 		for (let t = 0; t < e.length; t++) {
@@ -281,7 +281,7 @@ var Jn = R({
 			r && r.type.includes("image") && n.push(r);
 		}
 		let { image: r } = t.nodes;
-		if (!r) throw Ee("image");
+		if (!r) throw ke("image");
 		return (await Promise.all(n.map((e) => qn(e)))).map(({ alt: e, src: t }) => r.createAndFill({
 			src: t,
 			alt: e
@@ -297,8 +297,8 @@ Jn.meta = {
 	package: "@milkdown/plugin-upload",
 	displayName: "Ctx<uploadConfig>"
 };
-var Yn = B((e) => {
-	let t = new I("MILKDOWN_UPLOAD"), n = (e, n) => {
+var Yn = V((e) => {
+	let t = new L("MILKDOWN_UPLOAD"), n = (e, n) => {
 		let r = t.getState(e);
 		if (!r) return -1;
 		let i = r.find(void 0, void 0, (e) => e.id === n);
@@ -319,7 +319,7 @@ var Yn = B((e) => {
 			console.error(e);
 		}), !0;
 	};
-	return new F({
+	return new P({
 		key: t,
 		state: {
 			init() {
@@ -355,7 +355,7 @@ Yn.meta = {
 	package: "@milkdown/plugin-upload",
 	displayName: "Prose<upload>"
 };
-var Xn = [Jn, Yn], Zn = /* @__PURE__ */ ((e) => (e.CodeMirror = "code-mirror", e.ListItem = "list-item", e.LinkTooltip = "link-tooltip", e.Cursor = "cursor", e.ImageBlock = "image-block", e.BlockEdit = "block-edit", e.Toolbar = "toolbar", e.Placeholder = "placeholder", e.Table = "table", e.Latex = "latex", e.TopBar = "top-bar", e.AI = "ai", e))(Zn || {}), Qn = S([], "FeaturesCtx"), $n = S({}, "CrepeCtx");
+var Xn = [Jn, Yn], Zn = /* @__PURE__ */ ((e) => (e.CodeMirror = "code-mirror", e.ListItem = "list-item", e.LinkTooltip = "link-tooltip", e.Cursor = "cursor", e.ImageBlock = "image-block", e.BlockEdit = "block-edit", e.Toolbar = "toolbar", e.Placeholder = "placeholder", e.Table = "table", e.Latex = "latex", e.TopBar = "top-bar", e.AI = "ai", e))(Zn || {}), Qn = I([], "FeaturesCtx"), $n = I({}, "CrepeCtx");
 function er(e) {
 	return e.use("FeaturesCtx");
 }
@@ -364,15 +364,15 @@ var tr = (e) => {
 }, nr = (e, t, n) => t.has(e) || tr("Cannot " + n), K = (e, t, n) => (nr(e, t, "read from private field"), n ? n.call(e) : t.get(e)), rr = (e, t, n) => t.has(e) ? tr("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, n), ir = (e, t, n, r) => (nr(e, t, "write to private field"), t.set(e, n), n), q, ar, or, sr = class {
 	constructor({ root: t, defaultValue: n = "" } = {}) {
 		rr(this, q), rr(this, ar), rr(this, or, !0), this.addFeature = (e, t) => (e(K(this, q), t), this), this.create = () => K(this, q).create(), this.destroy = () => K(this, q).destroy(), this.setReadonly = (e) => (ir(this, or, !e), K(this, q).action((t) => {
-			K(this, q).status === Oe.Created && t.get(P).setProps({ editable: () => !e });
-		}), this), this.getMarkdown = () => K(this, q).action(Re()), this.on = (e) => K(this, q).status === Oe.Created ? (K(this, q).action((t) => {
+			K(this, q).status === Ee.Created && t.get(N).setProps({ editable: () => !e });
+		}), this), this.getMarkdown = () => K(this, q).action(Le()), this.on = (e) => K(this, q).status === Ee.Created ? (K(this, q).action((t) => {
 			e(t.get(Vn));
 		}), this) : (K(this, q).config((t) => {
 			e(t.get(Vn));
 		}), this), ir(this, ar, (typeof t == "string" ? document.querySelector(t) : t) ?? document.body), ir(this, q, Ce.make().config((e) => {
 			e.inject($n, this), e.inject(Qn, []);
 		}).config((t) => {
-			t.set(ie, K(this, ar)), t.set(he, n), t.set(ve, { editable: () => K(this, or) }), t.update(Ln.key, (e) => ({
+			t.set(ee, K(this, ar)), t.set(he, n), t.set(ve, { editable: () => K(this, or) }), t.update(Ln.key, (e) => ({
 				...e,
 				size: 4
 			})), t.update(Jn.key, (t) => ({
@@ -391,7 +391,7 @@ var tr = (e) => {
 					}));
 				}
 			}));
-		}).use(et).use(Un).use(Fn).use(zn).use(Kn).use(On).use(Xn).use(o));
+		}).use($e).use(Un).use(Fn).use(zn).use(Kn).use(On).use(Xn).use(o));
 	}
 	get editor() {
 		return K(this, q);
@@ -472,14 +472,14 @@ function hr(e, t) {
 	let { move: r } = n;
 	if (!r) return;
 	let i = e.state.selection;
-	if (!(i instanceof M)) return;
+	if (!(i instanceof de)) return;
 	let { from: a, to: o } = i;
 	return a <= t && t <= o;
 }
 function gr(e) {
 	let t;
-	return new F({
-		key: new I("prosemirror-drop-indicator"),
+	return new P({
+		key: new L("prosemirror-drop-indicator"),
 		view: (n) => (t = dr(n, e.onDrag), vr(n, t, e)),
 		props: { handleDrop(e, n, r, i) {
 			if (!t) return !1;
@@ -494,7 +494,7 @@ function gr(e) {
 			let c = s.mapping.map(o), l = r.openStart == 0 && r.openEnd == 0 && r.content.childCount == 1, u = s.doc;
 			if (l ? s.replaceRangeWith(c, c, r.content.firstChild) : s.replaceRange(c, c, r), s.doc.eq(u)) return !0;
 			let d = s.doc.resolve(c);
-			if (l && M.isSelectable(r.content.firstChild) && d.nodeAfter && d.nodeAfter.sameMarkup(r.content.firstChild)) s.setSelection(new M(d));
+			if (l && de.isSelectable(r.content.firstChild) && d.nodeAfter && d.nodeAfter.sameMarkup(r.content.firstChild)) s.setSelection(new de(d));
 			else {
 				let t = s.mapping.map(o);
 				s.mapping.maps[s.mapping.maps.length - 1].forEach((e, n, r, i) => t = i), s.setSelection(_r(e, d, s.doc.resolve(t)));
@@ -504,7 +504,7 @@ function gr(e) {
 	});
 }
 function _r(e, t, n, r) {
-	return e.someProp("createSelectionBetween", (r) => r(e, t, n)) || L.between(t, n, r);
+	return e.someProp("createSelectionBetween", (r) => r(e, t, n)) || R.between(t, n, r);
 }
 function vr(e, t, n) {
 	let r = e.dom, i, a, o, s = !1, c = () => {
@@ -552,7 +552,7 @@ var J = class e extends me {
 		return e.valid(r) ? new e(r) : me.near(r);
 	}
 	content() {
-		return k.empty;
+		return te.empty;
 	}
 	eq(t) {
 		return t instanceof e && t.head == this.head;
@@ -596,7 +596,7 @@ var J = class e extends me {
 			for (;;) {
 				let o = n > 0 ? a.firstChild : a.lastChild;
 				if (!o) {
-					if (a.isAtom && !a.isText && !M.isSelectable(a)) {
+					if (a.isAtom && !a.isText && !de.isSelectable(a)) {
 						t = t.doc.resolve(i + a.nodeSize * n), r = !1;
 						continue e;
 					}
@@ -651,7 +651,7 @@ function Sr(e) {
 	return !0;
 }
 function Cr() {
-	return new F({ props: {
+	return new P({ props: {
 		decorations: Or,
 		createSelectionBetween(e, t, n) {
 			return t.pos == n.pos && J.valid(n) ? new J(n) : null;
@@ -661,7 +661,7 @@ function Cr() {
 		handleDOMEvents: { beforeinput: Dr }
 	} });
 }
-var wr = ae({
+var wr = ne({
 	ArrowLeft: Tr("horiz", -1),
 	ArrowRight: Tr("horiz", 1),
 	ArrowUp: Tr("vert", -1),
@@ -671,7 +671,7 @@ function Tr(e, t) {
 	let n = e == "vert" ? t > 0 ? "down" : "up" : t > 0 ? "right" : "left";
 	return function(e, r, i) {
 		let a = e.selection, o = t > 0 ? a.$to : a.$from, s = a.empty;
-		if (a instanceof L) {
+		if (a instanceof R) {
 			if (!i.endOfTextblock(n) || o.depth == 0) return !1;
 			s = !1, o = e.doc.resolve(t > 0 ? o.after() : o.before());
 		}
@@ -687,16 +687,16 @@ function Er(e, t, n) {
 		left: n.clientX,
 		top: n.clientY
 	});
-	return i && i.inside > -1 && M.isSelectable(e.state.doc.nodeAt(i.inside)) ? !1 : (e.dispatch(e.state.tr.setSelection(new J(r))), !0);
+	return i && i.inside > -1 && de.isSelectable(e.state.doc.nodeAt(i.inside)) ? !1 : (e.dispatch(e.state.tr.setSelection(new J(r))), !0);
 }
 function Dr(e, t) {
 	if (t.inputType != "insertCompositionText" || !(e.state.selection instanceof J)) return !1;
 	let { $from: n } = e.state.selection, r = n.parent.contentMatchAt(n.index()).findWrapping(e.state.schema.nodes.text);
 	if (!r) return !1;
-	let i = A.empty;
-	for (let e = r.length - 1; e >= 0; e--) i = A.from(r[e].createAndFill(null, i));
-	let a = e.state.tr.replace(n.pos, n.pos, new k(i, 0, 0));
-	return a.setSelection(L.near(a.doc.resolve(n.pos + 1))), e.dispatch(a), !1;
+	let i = k.empty;
+	for (let e = r.length - 1; e >= 0; e--) i = k.from(r[e].createAndFill(null, i));
+	let a = e.state.tr.replace(n.pos, n.pos, new te(i, 0, 0));
+	return a.setSelection(R.near(a.doc.resolve(n.pos + 1))), e.dispatch(a), !1;
 }
 function Or(e) {
 	if (!(e.selection instanceof J)) return null;
@@ -710,15 +710,15 @@ function kr(e, t) {
 		...t
 	} }), e;
 }
-var Ar = R(null, "dropIndicatorState");
+var Ar = z(null, "dropIndicatorState");
 kr(Ar, { displayName: "Ctx<dropIndicatorState>" });
-var jr = R({
+var jr = z({
 	width: 2,
 	color: !1,
 	class: "milkdown-drop-indicator"
 }, "dropIndicatorConfig");
 kr(jr, { displayName: "Ctx<dropIndicatorConfig>" });
-var Mr = new I("MILKDOWN_DROP_INDICATOR_DOM"), Nr = B((e) => new F({
+var Mr = new L("MILKDOWN_DROP_INDICATOR_DOM"), Nr = V((e) => new P({
 	key: Mr,
 	view: (t) => {
 		let n = e.get(jr.key), r = document.createElement("div");
@@ -752,7 +752,7 @@ function Pr(e, t, n) {
 		transform: `translate(${p}px, ${f}px)`
 	});
 }
-var Fr = B((e) => gr({
+var Fr = V((e) => gr({
 	onShow: (t) => {
 		e.set(Ar.key, t);
 	},
@@ -762,7 +762,7 @@ var Fr = B((e) => gr({
 	onDrag: () => !0
 }));
 kr(Fr, { displayName: "Prose<dropIndicator>" });
-var Ir = B(() => Cr());
+var Ir = V(() => Cr());
 kr(Ir, { displayName: "Prose<gapCursor>" });
 var Lr = [
 	Ir,
@@ -774,7 +774,7 @@ var Lr = [
 // node_modules/.pnpm/prosemirror-virtual-cursor@0.4.2_prosemirror-model@1.25.12_prosemirror-state@1.4.4_prosemirror-view@1.42.8/node_modules/prosemirror-virtual-cursor/dist/index.js
 function Rr(e) {
 	let t = e?.skipWarning ?? !1, n = typeof document > "u" ? null : document.createElement("div");
-	return new F({
+	return new P({
 		key: zr,
 		view: (e) => {
 			t !== !0 && Gr(e.state.schema, t || []);
@@ -797,11 +797,11 @@ function Rr(e) {
 				let { selection: n } = e.state;
 				if (t.altKey || t.ctrlKey || t.metaKey || t.shiftKey || t.isComposing || !["ArrowLeft", "ArrowRight"].includes(t.key) || !Hr(n) || !n.empty) return !1;
 				let r = n.$head, [i, a] = Vr(r), o = e.state.storedMarks || r.marks();
-				if (i && a && !E.sameSet(i, a)) {
-					if (t.key === "ArrowLeft" && !E.sameSet(i, o)) return e.dispatch(e.state.tr.setStoredMarks(i)), !0;
-					if (t.key === "ArrowRight" && !E.sameSet(a, o)) return e.dispatch(e.state.tr.setStoredMarks(a)), !0;
+				if (i && a && !w.sameSet(i, a)) {
+					if (t.key === "ArrowLeft" && !w.sameSet(i, o)) return e.dispatch(e.state.tr.setStoredMarks(i)), !0;
+					if (t.key === "ArrowRight" && !w.sameSet(a, o)) return e.dispatch(e.state.tr.setStoredMarks(a)), !0;
 				}
-				return t.key === "ArrowLeft" && r.textOffset === 1 ? (e.dispatch(e.state.tr.setSelection(L.create(e.state.doc, r.pos - 1)).setStoredMarks(r.marks())), !0) : t.key === "ArrowRight" && r.textOffset + 1 === r.parent.maybeChild(r.index())?.nodeSize && (e.dispatch(e.state.tr.setSelection(L.create(e.state.doc, r.pos + 1)).setStoredMarks(r.marks())), !0);
+				return t.key === "ArrowLeft" && r.textOffset === 1 ? (e.dispatch(e.state.tr.setSelection(R.create(e.state.doc, r.pos - 1)).setStoredMarks(r.marks())), !0) : t.key === "ArrowRight" && r.textOffset + 1 === r.parent.maybeChild(r.index())?.nodeSize && (e.dispatch(e.state.tr.setSelection(R.create(e.state.doc, r.pos + 1)).setStoredMarks(r.marks())), !0);
 			},
 			decorations: (e) => {
 				if (n && Hr(e.selection) && e.selection.empty) return O.create(e.doc, [be.widget(0, n, { key: "prosemirror-virtual-cursor" })]);
@@ -810,7 +810,7 @@ function Rr(e) {
 		}
 	});
 }
-var zr = new I("prosemirror-virtual-cursor");
+var zr = new L("prosemirror-virtual-cursor");
 function Br(e, t) {
 	let n = window.getSelection();
 	if (!n || !n.rangeCount) return null;
@@ -834,7 +834,7 @@ function Ur(e, t) {
 	let a = Br(e, i.$head === i.$from);
 	if (!a) return t;
 	let o = r.getBoundingClientRect(), s = "prosemirror-virtual-cursor", c = n.selection.$head, [l, u] = Vr(c), d = n.storedMarks || c.marks();
-	i.$cursor && l && u && d && !E.sameSet(l, u) && (E.sameSet(l, d) ? s += " prosemirror-virtual-cursor-left" : E.sameSet(u, d) && (s += " prosemirror-virtual-cursor-right")), t.className = s, Wr(t, "prosemirror-virtual-cursor-animation"), t.style.height = `${a.bottom - a.top}px`, t.style.left = `${a.left - o.left}px`, t.style.top = `${a.top - o.top}px`;
+	i.$cursor && l && u && d && !w.sameSet(l, u) && (w.sameSet(l, d) ? s += " prosemirror-virtual-cursor-left" : w.sameSet(u, d) && (s += " prosemirror-virtual-cursor-right")), t.className = s, Wr(t, "prosemirror-virtual-cursor-animation"), t.style.height = `${a.bottom - a.top}px`, t.style.left = `${a.left - o.left}px`, t.style.top = `${a.top - o.top}px`;
 }
 function Wr(e, t) {
 	e.classList.remove(t), e.offsetWidth, e.classList.add(t);
@@ -842,7 +842,7 @@ function Wr(e, t) {
 function Gr(e, t) {
 	for (let [n, r] of Object.entries(e.marks)) r.spec.inclusive === !1 && !t.includes(n) && console.warn(`[prosemirror-virtual-cursor] Virtual cursor does not work well with marks that have inclusive set to false. Please consider removing the inclusive option from the "${n}" mark or adding it to the "skipWarning" option.`);
 }
-S([], "FeaturesCtx"), S({}, "CrepeCtx");
+I([], "FeaturesCtx"), I({}, "CrepeCtx");
 function Kr(e) {
 	return e.use("FeaturesCtx");
 }
@@ -860,9 +860,9 @@ var Jr = /* @__PURE__ */ ((e) => (e.CodeMirror = "code-mirror", e.ListItem = "li
 		}));
 	}).use(Lr), t?.virtual === !1) return;
 	let n = Rr({ skipWarning: ["inlineCode"] });
-	e.use(B(() => n));
+	e.use(V(() => n));
 };
-S([], "FeaturesCtx"), S({}, "CrepeCtx");
+I([], "FeaturesCtx"), I({}, "CrepeCtx");
 function Xr(e) {
 	return e.use("FeaturesCtx");
 }
@@ -884,7 +884,7 @@ var Qr = "\n  <svg\n    xmlns=\"http://www.w3.org/2000/svg\"\n    width=\"24\"\n
 		}));
 	}).use(h);
 };
-S([], "FeaturesCtx"), S({}, "CrepeCtx");
+I([], "FeaturesCtx"), I({}, "CrepeCtx");
 function ii(e) {
 	return e.get("CrepeCtx");
 }
@@ -910,18 +910,18 @@ function di(e, t) {
 	let { selection: n } = e;
 	if (!n.empty) return null;
 	let r = n.$anchor, i = r.parent;
-	if (i.content.size > 0 || Me((e) => e.type.name === "table")(r)) return null;
+	if (i.content.size > 0 || je((e) => e.type.name === "table")(r)) return null;
 	let a = r.before();
 	return be.node(a, a + i.nodeSize, {
 		class: "crepe-placeholder",
 		"data-placeholder": t
 	});
 }
-var fi = R({
+var fi = z({
 	text: "Please enter...",
 	mode: "block"
-}, "placeholderConfigCtx"), pi = B((e) => new F({
-	key: new I("CREPE_PLACEHOLDER"),
+}, "placeholderConfigCtx"), pi = V((e) => new P({
+	key: new L("CREPE_PLACEHOLDER"),
 	props: { decorations: (t) => {
 		if (ii(e).readonly) return null;
 		let n = e.get(fi.key);
@@ -954,7 +954,7 @@ var Si = Object.defineProperty, Ci = Object.getOwnPropertySymbols, wi = Object.p
 	configurable: !0,
 	writable: !0,
 	value: n
-}) : e[t] = n, Di = R(((e, t) => {
+}) : e[t] = n, Di = z(((e, t) => {
 	for (var n in t ||= {}) wi.call(t, n) && Ei(e, n, t[n]);
 	if (Ci) for (var n of Ci(t)) Ti.call(t, n) && Ei(e, n, t[n]);
 	return e;
@@ -976,10 +976,10 @@ xi(Di, {
 	group: "TableBlock"
 });
 function Oi({ icon: e, class: t, onClick: n }) {
-	return /* @__PURE__ */ H("span", {
-		class: St("milkdown-icon", t),
+	return /* @__PURE__ */ U("span", {
+		class: xt("milkdown-icon", t),
 		onPointerdown: n,
-		innerHTML: e ? Dt.sanitize(e.trim()) : void 0
+		innerHTML: e ? Et.sanitize(e.trim()) : void 0
 	});
 }
 Oi.props = {
@@ -1086,7 +1086,7 @@ function Pi(e, t, n, r) {
 	}, c.dataset.direction = e === "y" ? "vertical" : "horizontal";
 }
 function Fi(e, t, n, r) {
-	if (!n?.get(P)?.editable) return;
+	if (!n?.get(N)?.editable) return;
 	t.stopPropagation(), t.dataTransfer && (t.dataTransfer.effectAllowed = "move");
 	let i = ki(e);
 	i && requestAnimationFrame(() => {
@@ -1112,7 +1112,7 @@ function Ri(e, t) {
 		if (r == null || r < 0) return;
 		let i = t.state.doc.resolve(r), a = t.state.doc.nodeAt(r);
 		if (!a) return;
-		let o = ["table_cell", "table_header"], s = ["table_row", "table_header_row"], c = o.includes(a.type.name) ? a : Me((e) => o.includes(e.type.name))(i)?.node, l = Me((e) => s.includes(e.type.name))(i)?.node, u = Me((e) => e.type.name === "table")(i)?.node;
+		let o = ["table_cell", "table_header"], s = ["table_row", "table_header_row"], c = o.includes(a.type.name) ? a : je((e) => o.includes(e.type.name))(i)?.node, l = je((e) => s.includes(e.type.name))(i)?.node, u = je((e) => e.type.name === "table")(i)?.node;
 		if (!c || !l || !u) return;
 		let d = Li(l, c);
 		return [Li(u, l), d];
@@ -1139,8 +1139,8 @@ function zi(e, [t, n]) {
 function Bi(e, t, n) {
 	if (!n || !t) return;
 	let { selection: r } = t.state;
-	if (!(r instanceof mt)) return;
-	let { $from: i } = r, a = pt(i);
+	if (!(r instanceof pt)) return;
+	let { $from: i } = r, a = ft(i);
 	if (a && a.node === n) {
 		if (r.isColSelection()) {
 			let { $head: t } = r;
@@ -1153,7 +1153,7 @@ function Bi(e, t, n) {
 				}
 			});
 		} else if (r.isRowSelection()) {
-			let { $head: t } = r, n = Me((e) => e.type.name === "table_row" || e.type.name === "table_header_row")(t);
+			let { $head: t } = r, n = je((e) => e.type.name === "table_row" || e.type.name === "table_header_row")(t);
 			if (!n) return;
 			let i = Li(a.node, n.node);
 			Hi({
@@ -1174,7 +1174,7 @@ function Vi({ refs: e, index: t, before: n, after: r }) {
 	let c = zi(i, t);
 	if (!c) return;
 	let { headerCol: l } = c;
-	s.dataset.show = "true", n && n(s), xt(l, s, { placement: "top" }).then(({ x: e, y: t }) => {
+	s.dataset.show = "true", n && n(s), bt(l, s, { placement: "top" }).then(({ x: e, y: t }) => {
 		Object.assign(s.style, {
 			left: `${e}px`,
 			top: `${t}px`
@@ -1188,7 +1188,7 @@ function Hi({ refs: e, index: t, before: n, after: r }) {
 	let c = zi(i, t);
 	if (!c) return;
 	let { row: l } = c;
-	s.dataset.show = "true", n && n(s), xt(l, s, { placement: "left" }).then(({ x: e, y: t }) => {
+	s.dataset.show = "true", n && n(s), bt(l, s, { placement: "left" }).then(({ x: e, y: t }) => {
 		Object.assign(s.style, {
 			left: `${e}px`,
 			top: `${t}px`
@@ -1210,7 +1210,7 @@ function Gi(e, t) {
 	return Ui(Array.from(e.querySelectorAll("tr")), t, "y");
 }
 function Ki(e) {
-	return Ge((t) => {
+	return We((t) => {
 		let n = ki(e);
 		if (!n) return;
 		let { preview: r, content: i, contentRoot: a, xHandle: o, yHandle: s } = n, { dragInfo: c, hoverIndex: l } = e;
@@ -1228,9 +1228,9 @@ function Ki(e) {
 			let _ = Wi(a, t.clientX);
 			if (_) {
 				let [e, t] = _, n = s.getBoundingClientRect().width, r = i.getBoundingClientRect();
-				d.endIndex = t, xt(e, s, {
+				d.endIndex = t, bt(e, s, {
 					placement: h === "left" ? "left" : "right",
-					middleware: [vt(h === "left" ? -1 * n : 0)]
+					middleware: [_t(h === "left" ? -1 * n : 0)]
 				}).then(({ x: e }) => {
 					s.dataset.show = "true", Object.assign(s.style, {
 						height: `${r.height}px`,
@@ -1245,9 +1245,9 @@ function Ki(e) {
 			let v = Gi(a, t.clientY);
 			if (v) {
 				let [e, t] = v, n = o.getBoundingClientRect().height, r = i.getBoundingClientRect();
-				d.endIndex = t, xt(e, o, {
+				d.endIndex = t, bt(e, o, {
 					placement: g === "up" ? "top" : "bottom",
-					middleware: [vt(g === "up" ? -1 * n : 0)]
+					middleware: [_t(g === "up" ? -1 * n : 0)]
 				}).then(({ y: e }) => {
 					o.dataset.show = "true", Object.assign(o.style, {
 						width: `${r.width}px`,
@@ -1274,7 +1274,7 @@ function qi(e, t, n) {
 		if (!f) return;
 		let p = o.value;
 		if (!p || !t || s.dataset.show === "false" || !e.colHandleRef.value || !e.rowHandleRef.value || (u.dataset.show = "false", f.dataset.show = "false", p.startIndex === p.endIndex)) return;
-		let h = t.get(N), g = {
+		let h = t.get(M), g = {
 			from: p.startIndex,
 			to: p.endIndex,
 			pos: (n?.() ?? 0) + 1
@@ -1292,12 +1292,12 @@ function qi(e, t, n) {
 			refs: e,
 			index: [p.endIndex, 0]
 		})), requestAnimationFrame(() => {
-			t.get(P).focus();
+			t.get(N).focus();
 		});
 	}, h = Ki(e);
-	return Ct(() => {
+	return St(() => {
 		window.addEventListener("dragover", h), window.addEventListener("dragend", f), window.addEventListener("drop", p);
-	}), bt(() => {
+	}), yt(() => {
 		window.removeEventListener("dragover", h), window.removeEventListener("dragend", f), window.removeEventListener("drop", p);
 	}), {
 		dragRow: s,
@@ -1312,8 +1312,8 @@ function Ji(e, t, i) {
 			let e = o.value;
 			if (!e) return;
 			let [n] = m.value;
-			if (n < 0 || !t.get(P).editable) return;
-			let r = Array.from(s.value?.querySelectorAll("tr") ?? []), l = t.get(N), u = (i?.() ?? 0) + 1;
+			if (n < 0 || !t.get(N).editable) return;
+			let r = Array.from(s.value?.querySelectorAll("tr") ?? []), l = t.get(M), u = (i?.() ?? 0) + 1;
 			r.length === n ? (l.call(c.key, {
 				pos: u,
 				index: n - 1
@@ -1328,8 +1328,8 @@ function Ji(e, t, i) {
 		onAddCol: () => {
 			if (!t || !o.value) return;
 			let [e, n] = m.value;
-			if (n < 0 || !t.get(P).editable) return;
-			let a = Array.from(s.value?.querySelector("tr")?.children ?? []), c = t.get(N), u = (i?.() ?? 0) + 1;
+			if (n < 0 || !t.get(N).editable) return;
+			let a = Array.from(s.value?.querySelector("tr")?.children ?? []), c = t.get(M), u = (i?.() ?? 0) + 1;
 			a.length === n ? (c.call(l.key, {
 				pos: u,
 				index: n - 1
@@ -1343,7 +1343,7 @@ function Ji(e, t, i) {
 		},
 		selectCol: () => {
 			if (!t) return;
-			let [e, n] = f.value, r = t.get(N), a = (i?.() ?? 0) + 1;
+			let [e, n] = f.value, r = t.get(M), a = (i?.() ?? 0) + 1;
 			r.call(l.key, {
 				pos: a,
 				index: n
@@ -1353,7 +1353,7 @@ function Ji(e, t, i) {
 		},
 		selectRow: () => {
 			if (!t) return;
-			let [e, n] = f.value, r = t.get(N), a = (i?.() ?? 0) + 1;
+			let [e, n] = f.value, r = t.get(M), a = (i?.() ?? 0) + 1;
 			r.call(c.key, {
 				pos: a,
 				index: e
@@ -1362,19 +1362,19 @@ function Ji(e, t, i) {
 			o && e > 0 && (o.dataset.show = o.dataset.show === "true" ? "false" : "true");
 		},
 		deleteSelected: (e) => {
-			t && t.get(P).editable && (e.preventDefault(), e.stopPropagation(), t.get(N).call(v.key), requestAnimationFrame(() => {
-				t.get(P).focus();
+			t && t.get(N).editable && (e.preventDefault(), e.stopPropagation(), t.get(M).call(v.key), requestAnimationFrame(() => {
+				t.get(N).focus();
 			}));
 		},
 		onAlign: (e) => (r) => {
-			t && t.get(P).editable && (r.preventDefault(), r.stopPropagation(), t.get(N).call(n.key, e), requestAnimationFrame(() => {
-				t.get(P).focus();
+			t && t.get(N).editable && (r.preventDefault(), r.stopPropagation(), t.get(M).call(n.key, e), requestAnimationFrame(() => {
+				t.get(N).focus();
 			}));
 		}
 	};
 }
 function Yi(e, t) {
-	return Ge((n) => {
+	return We((n) => {
 		if (!t?.editable) return;
 		let { contentWrapperRef: r, yLineHandleRef: i, xLineHandleRef: a, colHandleRef: o, rowHandleRef: s, hoverIndex: c, lineHoverIndex: l } = e, u = i.value;
 		if (!u) return;
@@ -1395,17 +1395,17 @@ function Yi(e, t) {
 			let e = f.getBoundingClientRect();
 			p.dataset.show = "false", m.dataset.show = "false", d.dataset.displayType = "tool", u.dataset.displayType = "tool";
 			let t = u.getBoundingClientRect().width, n = d.getBoundingClientRect().height;
-			b || x ? (l.value[1] = b ? v : v + 1, xt(g.col, u, {
+			b || x ? (l.value[1] = b ? v : v + 1, bt(g.col, u, {
 				placement: b ? "left" : "right",
-				middleware: [vt(b ? -1 * t : 0)]
+				middleware: [_t(b ? -1 * t : 0)]
 			}).then(({ x: t }) => {
 				u.dataset.show = "true", Object.assign(u.style, {
 					height: `${e.height}px`,
 					left: `${t}px`
 				});
-			}).catch(console.error)) : u.dataset.show = "false", h[0] !== 0 && (S || C) ? (l.value[0] = S ? _ : _ + 1, xt(g.row, d, {
+			}).catch(console.error)) : u.dataset.show = "false", h[0] !== 0 && (S || C) ? (l.value[0] = S ? _ : _ + 1, bt(g.row, d, {
 				placement: S ? "top" : "bottom",
-				middleware: [vt(S ? -1 * n : 0)]
+				middleware: [_t(S ? -1 * n : 0)]
 			}).then(({ y: t }) => {
 				d.dataset.show = "true", Object.assign(d.style, {
 					width: `${e.width}px`,
@@ -1442,7 +1442,7 @@ function Zi(e, t) {
 		pointerLeave: Xi(e)
 	};
 }
-var Qi = Tt({
+var Qi = wt({
 	props: {
 		view: {
 			type: Object,
@@ -1470,9 +1470,9 @@ var Qi = Tt({
 		}
 	},
 	setup({ view: e, node: t, ctx: n, getPos: r, config: i, onMount: a }) {
-		let o = V(), s = (e) => {
+		let o = H(), s = (e) => {
 			e != null && (e instanceof HTMLElement ? (o.value = e, a(e)) : o.value = void 0);
-		}, c = V(), l = V(), u = V(), d = V(), f = V(), p = V(), m = {
+		}, c = H(), l = H(), u = H(), d = H(), f = H(), p = H(), m = {
 			dragPreviewRef: p,
 			tableWrapperRef: f,
 			contentWrapperRef: o,
@@ -1480,21 +1480,21 @@ var Qi = Tt({
 			xLineHandleRef: u,
 			colHandleRef: c,
 			rowHandleRef: l,
-			hoverIndex: V([0, 0]),
-			lineHoverIndex: V([-1, -1]),
-			dragInfo: V()
+			hoverIndex: H([0, 0]),
+			lineHoverIndex: H([-1, -1]),
+			dragInfo: H()
 		}, { pointerLeave: h, pointerMove: g } = Zi(m, e), { dragRow: _, dragCol: v } = qi(m, n, r), { onAddRow: y, onAddCol: b, selectCol: x, selectRow: S, deleteSelected: C, onAlign: w } = Ji(m, n, r);
-		return Ct(() => {
+		return St(() => {
 			requestAnimationFrame(() => {
 				e.editable && Bi(m, e, t.value);
 			});
-		}), () => /* @__PURE__ */ H("div", {
+		}), () => /* @__PURE__ */ U("div", {
 			onDragstart: (e) => e.preventDefault(),
 			onDragover: (e) => e.preventDefault(),
 			onDragleave: (e) => e.preventDefault(),
 			onPointermove: g,
 			onPointerleave: h
-		}, /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U("div", {
 			"data-show": "false",
 			contenteditable: "false",
 			draggable: "true",
@@ -1505,23 +1505,23 @@ var Qi = Tt({
 			onPointerdown: (e) => e.stopPropagation(),
 			onPointermove: (e) => e.stopPropagation(),
 			ref: c
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("col_drag_handle") }), /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("col_drag_handle") }), /* @__PURE__ */ U("div", {
 			"data-show": "false",
 			class: "button-group",
 			onPointermove: (e) => e.stopPropagation()
-		}, /* @__PURE__ */ H("button", {
+		}, /* @__PURE__ */ U("button", {
 			type: "button",
 			onPointerdown: w("left")
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("align_col_left") })), /* @__PURE__ */ H("button", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("align_col_left") })), /* @__PURE__ */ U("button", {
 			type: "button",
 			onPointerdown: w("center")
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("align_col_center") })), /* @__PURE__ */ H("button", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("align_col_center") })), /* @__PURE__ */ U("button", {
 			type: "button",
 			onPointerdown: w("right")
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("align_col_right") })), /* @__PURE__ */ H("button", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("align_col_right") })), /* @__PURE__ */ U("button", {
 			type: "button",
 			onPointerdown: C
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("delete_col") })))), /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("delete_col") })))), /* @__PURE__ */ U("div", {
 			"data-show": "false",
 			contenteditable: "false",
 			draggable: "true",
@@ -1532,22 +1532,22 @@ var Qi = Tt({
 			onPointerdown: (e) => e.stopPropagation(),
 			onPointermove: (e) => e.stopPropagation(),
 			ref: l
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("row_drag_handle") }), /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("row_drag_handle") }), /* @__PURE__ */ U("div", {
 			"data-show": "false",
 			class: "button-group",
 			onPointermove: (e) => e.stopPropagation()
-		}, /* @__PURE__ */ H("button", {
+		}, /* @__PURE__ */ U("button", {
 			type: "button",
 			onPointerdown: C
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("delete_row") })))), /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("delete_row") })))), /* @__PURE__ */ U("div", {
 			class: "table-wrapper",
 			ref: f
-		}, /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U("div", {
 			"data-show": "false",
 			class: "drag-preview",
 			"data-direction": "vertical",
 			ref: p
-		}, /* @__PURE__ */ H("table", null, /* @__PURE__ */ H("tbody", null))), /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U("table", null, /* @__PURE__ */ U("tbody", null))), /* @__PURE__ */ U("div", {
 			"data-show": "false",
 			contenteditable: "false",
 			"data-display-type": "tool",
@@ -1555,11 +1555,11 @@ var Qi = Tt({
 			class: "handle line-handle",
 			onPointermove: (e) => e.stopPropagation(),
 			ref: u
-		}, /* @__PURE__ */ H("button", {
+		}, /* @__PURE__ */ U("button", {
 			type: "button",
 			onClick: y,
 			class: "add-button"
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("add_row") }))), /* @__PURE__ */ H("div", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("add_row") }))), /* @__PURE__ */ U("div", {
 			"data-show": "false",
 			contenteditable: "false",
 			"data-display-type": "tool",
@@ -1567,11 +1567,11 @@ var Qi = Tt({
 			class: "handle line-handle",
 			onPointermove: (e) => e.stopPropagation(),
 			ref: d
-		}, /* @__PURE__ */ H("button", {
+		}, /* @__PURE__ */ U("button", {
 			type: "button",
 			onClick: b,
 			class: "add-button"
-		}, /* @__PURE__ */ H(Oi, { icon: i.renderButton("add_col") }))), /* @__PURE__ */ H("table", {
+		}, /* @__PURE__ */ U(Oi, { icon: i.renderButton("add_col") }))), /* @__PURE__ */ U("table", {
 			ref: s,
 			class: "children"
 		})));
@@ -1584,8 +1584,8 @@ var Qi = Tt({
 		let i = document.createElement("div");
 		i.className = "milkdown-table-block";
 		let a = document.createElement("tbody");
-		this.contentDOM = a, a.setAttribute("data-content-dom", "true"), a.classList.add("content-dom"), this.nodeRef = Et(t);
-		let o = wt(Qi, {
+		this.contentDOM = a, a.setAttribute("data-content-dom", "true"), a.classList.add("content-dom"), this.nodeRef = Tt(t);
+		let o = Ct(Qi, {
 			view: n,
 			ctx: e,
 			getPos: r,
@@ -1627,22 +1627,22 @@ ra = /* @__PURE__ */ new WeakSet(), ia = function(e) {
 		top: e.clientY
 	});
 	if (!i) return !1;
-	let a = n.doc.resolve(i.inside), o = Me((e) => e.type.name === "table_cell" || e.type.name === "table_header")(a);
-	if (!o || n.selection instanceof L && Me((e) => e.type.name === "table_cell" || e.type.name === "table_header")(n.selection.$from)?.node === o.node) return !1;
-	let { from: s } = o, c = M.create(n.doc, s + 1);
-	return !n.selection.eq(c) && (n.selection instanceof mt ? setTimeout(() => {
+	let a = n.doc.resolve(i.inside), o = je((e) => e.type.name === "table_cell" || e.type.name === "table_header")(a);
+	if (!o || n.selection instanceof R && je((e) => e.type.name === "table_cell" || e.type.name === "table_header")(n.selection.$from)?.node === o.node) return !1;
+	let { from: s } = o, c = de.create(n.doc, s + 1);
+	return !n.selection.eq(c) && (n.selection instanceof pt ? setTimeout(() => {
 		r(n.tr.setSelection(c).scrollIntoView());
 	}, 20) : requestAnimationFrame(() => {
 		r(n.tr.setSelection(c).scrollIntoView());
 	}), !0);
 };
-var oa = ze(i.node, (e) => (t, n, r) => new aa(e, t, n, r));
+var oa = Re(i.node, (e) => (t, n, r) => new aa(e, t, n, r));
 xi(oa, {
 	displayName: "NodeView<table-block>",
 	group: "TableBlock"
 });
 var sa = [Di, oa];
-S([], "FeaturesCtx"), S({}, "CrepeCtx");
+I([], "FeaturesCtx"), I({}, "CrepeCtx");
 function ca(e) {
 	return e.use("FeaturesCtx");
 }
@@ -2014,7 +2014,7 @@ function Ba(e, t, n) {
 	});
 }
 function Va(e, t, n) {
-	let r = e.parent.copy(A.from(e.node)), i = t.parent.copy(A.from(t.node)), a = new Se(0, r.content.size, new k(i.content, 0, 0));
+	let r = e.parent.copy(k.from(e.node)), i = t.parent.copy(k.from(t.node)), a = new Se(0, r.content.size, new te(i.content, 0, 0));
 	return Da.create(r, void 0, n.encoder).addSteps(i, [a.getMap()], null).changes.map((n) => Ba(n, e.abs, t.abs));
 }
 function Ha(e, t) {
@@ -2053,7 +2053,7 @@ function Wa(e, t, n) {
 	});
 }
 function Ga(e, t, n, r, i) {
-	let a = new Se(0, e.content.size, new k(t.content, 0, 0));
+	let a = new Se(0, e.content.size, new te(t.content, 0, 0));
 	return Da.create(e, void 0, i.encoder).addSteps(t, [a.getMap()], null).changes.map((e) => Ba(e, n, r));
 }
 function Ka(e, t, n, r, i) {
@@ -2130,12 +2130,12 @@ function Za(e, t, n) {
 	let d = Xa(e, t, l, u, r);
 	return Ka(d.oldCut, d.newCut, d.cutAbsStart, d.cutAbsStart, i);
 }
-var Qa = R({ ignoreAttrs: { heading: ["id"] } }, "diffConfig");
+var Qa = z({ ignoreAttrs: { heading: ["id"] } }, "diffConfig");
 Na(Qa, {
 	displayName: "Ctx<diffConfig>",
 	group: "Diff"
 });
-var X = new I("MILKDOWN_DIFF");
+var X = new L("MILKDOWN_DIFF");
 function $a(e, t, n) {
 	let r = Za(e, t.newDoc, n);
 	return {
@@ -2149,9 +2149,9 @@ function eo(e, t) {
 function to(e) {
 	return e.changes.filter((t) => !eo(t, e.rejectedRanges));
 }
-Na(B((e) => {
+Na(V((e) => {
 	let t = e.get(Qa.key);
-	return new F({
+	return new P({
 		key: X,
 		state: {
 			init: () => null,
@@ -2227,9 +2227,9 @@ function no(e, t) {
 	}
 	return e;
 }
-Na(z("StartDiffReview", (e) => (t) => (n, r) => {
+Na(B("StartDiffReview", (e) => (t) => (n, r) => {
 	if (t == null) return !1;
-	let i = e.get(T)(t);
+	let i = e.get(C)(t);
 	return i ? (r && r(n.tr.setMeta(X, {
 		type: "start",
 		newDoc: i
@@ -2238,14 +2238,14 @@ Na(z("StartDiffReview", (e) => (t) => (n, r) => {
 	displayName: "Command<startDiffReview>",
 	group: "Diff"
 });
-var ro = z("StartDiffReviewFromDoc", () => (e) => (t, n) => !e || e.type !== t.doc.type ? !1 : (n && n(t.tr.setMeta(X, {
+var ro = B("StartDiffReviewFromDoc", () => (e) => (t, n) => !e || e.type !== t.doc.type ? !1 : (n && n(t.tr.setMeta(X, {
 	type: "start",
 	newDoc: e
 })), !0));
 Na(ro, {
 	displayName: "Command<startDiffReviewFromDoc>",
 	group: "Diff"
-}), Na(z("AcceptDiffChunk", () => (e) => (t, n) => {
+}), Na(B("AcceptDiffChunk", () => (e) => (t, n) => {
 	if (e == null) return !1;
 	let r = X.getState(t);
 	if (!r) return !1;
@@ -2262,7 +2262,7 @@ Na(ro, {
 }), {
 	displayName: "Command<acceptDiffChunk>",
 	group: "Diff"
-}), Na(z("RejectDiffChunk", () => (e) => (t, n) => {
+}), Na(B("RejectDiffChunk", () => (e) => (t, n) => {
 	if (e == null) return !1;
 	let r = X.getState(t);
 	if (!r) return !1;
@@ -2275,7 +2275,7 @@ Na(ro, {
 }), {
 	displayName: "Command<rejectDiffChunk>",
 	group: "Diff"
-}), Na(z("AcceptDiffRange", () => (e) => (t, n) => {
+}), Na(B("AcceptDiffRange", () => (e) => (t, n) => {
 	if (!e) return !1;
 	let r = X.getState(t);
 	if (!r) return !1;
@@ -2290,19 +2290,19 @@ Na(ro, {
 }), {
 	displayName: "Command<acceptDiffRange>",
 	group: "Diff"
-}), Na(z("RejectDiffRange", () => (e) => (t, n) => !e || !X.getState(t) ? !1 : (n && n(t.tr.setMeta(X, {
+}), Na(B("RejectDiffRange", () => (e) => (t, n) => !e || !X.getState(t) ? !1 : (n && n(t.tr.setMeta(X, {
 	type: "rejectRange",
 	range: e
 })), !0)), {
 	displayName: "Command<rejectDiffRange>",
 	group: "Diff"
-}), Na(z("AcceptAllDiffs", () => () => (e, t) => {
+}), Na(B("AcceptAllDiffs", () => () => (e, t) => {
 	let n = X.getState(e);
 	return n ? (t && t((n.rejectedRanges.length === 0 ? e.tr.replaceWith(0, e.doc.content.size, n.newDoc.content) : no(e.tr, n)).setMeta(X, { type: "acceptAll" })), !0) : !1;
 }), {
 	displayName: "Command<acceptAllDiffs>",
 	group: "Diff"
-}), Na(z("ClearDiffReview", () => () => (e, t) => X.getState(e) ? (t && t(e.tr.setMeta(X, { type: "clear" })), !0) : !1), {
+}), Na(B("ClearDiffReview", () => () => (e, t) => X.getState(e) ? (t && t(e.tr.setMeta(X, { type: "clear" })), !0) : !1), {
 	displayName: "Command<clearDiffReview>",
 	group: "Diff"
 });
@@ -2313,7 +2313,7 @@ function io(e, t) {
 		...t
 	} }), e;
 }
-var ao = R({
+var ao = z({
 	throttleMs: 100,
 	scrollFollow: !0,
 	diffReviewOnEnd: !1,
@@ -2324,7 +2324,7 @@ io(ao, {
 	group: "Streaming"
 });
 function oo(e, t, n) {
-	let r = go(e.get(T), n);
+	let r = go(e.get(C), n);
 	if (!r) return {
 		tr: t,
 		newDoc: null
@@ -2396,14 +2396,14 @@ function go(e, t) {
 	}
 }
 function _o(e, t, n) {
-	if (!n) return A.empty;
-	if (!ho(t, n)) return A.from(t.text(n));
-	let r = go(e.get(T), n)?.firstChild;
-	if (r?.type.name !== "paragraph" || r.content.size === 0) return A.from(t.text(n));
+	if (!n) return k.empty;
+	if (!ho(t, n)) return k.from(t.text(n));
+	let r = go(e.get(C), n)?.firstChild;
+	if (r?.type.name !== "paragraph" || r.content.size === 0) return k.from(t.text(n));
 	let i = r.content, a = /^[ \t]+/.exec(n)?.[0];
-	a && (i = A.from(t.text(a)).append(i));
+	a && (i = k.from(t.text(a)).append(i));
 	let o = /[ \t]+$/.exec(n)?.[0];
-	return o && (i = i.append(A.from(t.text(o)))), i;
+	return o && (i = i.append(k.from(t.text(o)))), i;
 }
 function vo({ ctx: e, tr: t, buffer: n, from: r, to: i, resolved: a }) {
 	let o = t.doc.type.schema, s = n.indexOf("\n");
@@ -2415,7 +2415,7 @@ function vo({ ctx: e, tr: t, buffer: n, from: r, to: i, resolved: a }) {
 			insertEndPos: r + a.size
 		};
 	}
-	let c = n.substring(0, s), l = n.substring(s + 1), u = e.get(T), d = l.trim() ? go(u, l) : null, f = d ? co(d.content) : A.empty;
+	let c = n.substring(0, s), l = n.substring(s + 1), u = e.get(C), d = l.trim() ? go(u, l) : null, f = d ? co(d.content) : k.empty;
 	if (f.childCount === 0) {
 		let a = _o(e, o, n.replace(/\n/g, " "));
 		return t = t.replaceWith(r, i, a), {
@@ -2425,8 +2425,8 @@ function vo({ ctx: e, tr: t, buffer: n, from: r, to: i, resolved: a }) {
 		};
 	}
 	let p = a.depth, m = _o(e, o, c);
-	for (let e = p; e > 0; e--) m = A.from(a.node(e).copy(m));
-	let h = m.append(f), g = new k(h, p, 0), _ = t.doc.content.size, v = t.doc.resolve(Math.min(i, _)), y = i;
+	for (let e = p; e > 0; e--) m = k.from(a.node(e).copy(m));
+	let h = m.append(f), g = new te(h, p, 0), _ = t.doc.content.size, v = t.doc.resolve(Math.min(i, _)), y = i;
 	p > 0 && v.depth === p && v.parentOffset === v.parent.content.size && (y = v.after(p)), t = t.replace(r, y, g);
 	let b = h.size - p;
 	return {
@@ -2436,7 +2436,7 @@ function vo({ ctx: e, tr: t, buffer: n, from: r, to: i, resolved: a }) {
 	};
 }
 function yo({ ctx: e, tr: t, buffer: n, from: r, to: i }) {
-	let a = go(e.get(T), n);
+	let a = go(e.get(C), n);
 	if (!a) return {
 		tr: t,
 		applied: !1,
@@ -2447,7 +2447,7 @@ function yo({ ctx: e, tr: t, buffer: n, from: r, to: i }) {
 		tr: t,
 		applied: !1,
 		insertEndPos: i
-	} : (t = t.replace(r, i, new k(o, 0, 0)), {
+	} : (t = t.replace(r, i, new te(o, 0, 0)), {
 		tr: t,
 		applied: !0,
 		insertEndPos: r + o.size
@@ -2468,7 +2468,7 @@ function bo(e, t, n) {
 	}
 	return oo(e, t, n.buffer);
 }
-var Z = new I("MILKDOWN_STREAMING");
+var Z = new L("MILKDOWN_STREAMING");
 function xo(e, t) {
 	if (!e && t?.type !== "start") return null;
 	if (!t) return e;
@@ -2495,9 +2495,9 @@ function xo(e, t) {
 		default: return e;
 	}
 }
-io(B((e) => {
+io(V((e) => {
 	let t = e.get(ao.key);
-	return new F({
+	return new P({
 		key: Z,
 		state: {
 			init: () => null,
@@ -2546,7 +2546,7 @@ function So(e, t) {
 		}
 	};
 }
-var Co = z("StartStreaming", () => (e) => (t, n) => {
+var Co = B("StartStreaming", () => (e) => (t, n) => {
 	if (Z.getState(t)?.active) return !1;
 	if (n) {
 		let r, i;
@@ -2578,7 +2578,7 @@ io(Co, {
 	displayName: "Command<startStreaming>",
 	group: "Streaming"
 });
-var wo = z("PushChunk", () => (e) => (t, n) => e == null || !Z.getState(t)?.active ? !1 : (n && n(t.tr.setMeta(Z, {
+var wo = B("PushChunk", () => (e) => (t, n) => e == null || !Z.getState(t)?.active ? !1 : (n && n(t.tr.setMeta(Z, {
 	type: "push",
 	token: e
 })), !0));
@@ -2586,16 +2586,16 @@ io(wo, {
 	displayName: "Command<pushChunk>",
 	group: "Streaming"
 });
-var To = z("EndStreaming", (e) => (t) => (n, r) => {
+var To = B("EndStreaming", (e) => (t) => (n, r) => {
 	let i = Z.getState(n);
 	if (!i?.active) return !1;
 	if (r) {
 		let a = e.get(ao.key), o = t?.diffReview ?? a.diffReviewOnEnd, s = bo(e, n.tr, i), c = s.tr;
 		if (c = c.setMeta(Z, { type: "end" }), o && s.newDoc) {
 			let t = c.doc;
-			c = c.replace(0, c.doc.content.size, new k(i.originalDoc.content, 0, 0)), r(c);
+			c = c.replace(0, c.doc.content.size, new te(i.originalDoc.content, 0, 0)), r(c);
 			try {
-				e.get(N).call(ro.key, t);
+				e.get(M).call(ro.key, t);
 			} catch (e) {
 				console.warn("[milkdown/streaming] diff review handoff skipped:", e);
 			}
@@ -2609,19 +2609,19 @@ io(To, {
 	displayName: "Command<endStreaming>",
 	group: "Streaming"
 });
-var Eo = z("AbortStreaming", (e) => (t) => (n, r) => {
+var Eo = B("AbortStreaming", (e) => (t) => (n, r) => {
 	let i = Z.getState(n);
 	if (!i?.active) return !1;
 	if (r) {
 		let a = t?.keep ?? !1, o = n.tr;
-		o = a ? bo(e, o, i).tr : o.replace(0, n.doc.content.size, new k(i.originalDoc.content, 0, 0)), o = o.setMeta(Z, { type: "abort" }), r(o);
+		o = a ? bo(e, o, i).tr : o.replace(0, n.doc.content.size, new te(i.originalDoc.content, 0, 0)), o = o.setMeta(Z, { type: "abort" }), r(o);
 	}
 	return !0;
 });
 io(Eo, {
 	displayName: "Command<abortStreaming>",
 	group: "Streaming"
-}), S([], "FeaturesCtx"), S({}, "CrepeCtx");
+}), I([], "FeaturesCtx"), I({}, "CrepeCtx");
 function Do(e) {
 	return e.use("FeaturesCtx");
 }
@@ -2736,10 +2736,10 @@ function qo(e, t) {
 function Jo(e, t) {
 	if (!e.isInjected(t.slice)) return;
 	let n = e.get(t.slice)[t.entry], r = n ? [n.shortcuts].flat()[0] : void 0;
-	if (r) return qo(r, ee.mac);
+	if (r) return qo(r, E.mac);
 }
 function Yo(e, t) {
-	let n = e.get(P), r = e.get(C), { state: i } = n, a = r(i.doc), o = "";
+	let n = e.get(N), r = e.get(S), { state: i } = n, a = r(i.doc), o = "";
 	if (!i.selection.empty) {
 		let { from: e, to: t } = i.selection, n = i.doc.slice(e, t), { schema: a } = i.doc.type, s = a.topNodeType.createAndFill(null, n.content);
 		if (!s) {
@@ -2754,7 +2754,7 @@ function Yo(e, t) {
 		instruction: t
 	};
 }
-var Xo = R({
+var Xo = z({
 	provider: void 0,
 	buildContext: void 0,
 	diffReviewOnEnd: !0,
@@ -2762,7 +2762,7 @@ var Xo = R({
 		console.error(`[milkdown/ai] [${e.code}]`, e);
 	},
 	aiIcon: void 0
-}, "aiProviderConfig"), Zo = R({
+}, "aiProviderConfig"), Zo = z({
 	abortController: null,
 	label: "",
 	lastInstruction: "",
@@ -2789,7 +2789,7 @@ function $o(e) {
 }
 async function es(e, t, n, r) {
 	try {
-		let i = t(n, r.signal), a = e.get(N);
+		let i = t(n, r.signal), a = e.get(M);
 		for await (let e of i) {
 			if (r.signal.aborted) break;
 			a.call(wo.key, e);
@@ -2813,12 +2813,12 @@ async function es(e, t, n, r) {
 		}
 	} catch (t) {
 		if (r.signal.aborted) return;
-		Qo(e, we(t)), e.get(N).call(Eo.key, { keep: !1 });
+		Qo(e, Te(t)), e.get(M).call(Eo.key, { keep: !1 });
 	} finally {
 		e.get(Zo.key).abortController === r && $o(e);
 	}
 }
-z("RunAI", (e) => (t) => (n, r) => {
+B("RunAI", (e) => (t) => (n, r) => {
 	if (!t?.instruction) return !1;
 	let i = e.get(Xo.key);
 	if (!i.provider || e.get(Zo.key).abortController || Z.getState(n)?.active || X.getState(n)?.active) return !1;
@@ -2833,18 +2833,18 @@ z("RunAI", (e) => (t) => (n, r) => {
 		lastTo: s,
 		diffOwnedByAI: !1
 	});
-	let c = e.get(N), l = n.selection.empty ? "cursor" : "selection";
+	let c = e.get(M), l = n.selection.empty ? "cursor" : "selection";
 	if (!c.call(Co.key, { insertAt: l })) return $o(e), !1;
 	let u;
 	try {
 		u = (i.buildContext ?? Yo)(e, t.instruction);
 	} catch (t) {
-		return Qo(e, Ae(t)), c.call(Eo.key, { keep: !1 }), $o(e), !1;
+		return Qo(e, ue(t)), c.call(Eo.key, { keep: !1 }), $o(e), !1;
 	}
 	return es(e, i.provider, u, a), !0;
-}), z("AbortAI", (e) => (t) => (n, r) => {
+}), B("AbortAI", (e) => (t) => (n, r) => {
 	let i = e.get(Zo.key);
-	return r ? i.abortController ? (i.abortController.abort(), $o(e), Z.getState(n)?.active && e.get(N).call(Eo.key, t), !0) : !1 : !!i.abortController;
+	return r ? i.abortController ? (i.abortController.abort(), $o(e), Z.getState(n)?.active && e.get(M).call(Eo.key, t), !0) : !1 : !!i.abortController;
 });
 function ts(e, t) {
 	let n = t.trim();
@@ -2852,11 +2852,11 @@ function ts(e, t) {
 	let r = e.toLowerCase(), i = n.toLowerCase(), a = r.indexOf(i);
 	return a === -1 ? [e] : [
 		e.slice(0, a),
-		H("mark", null, e.slice(a, a + n.length)),
+		U("mark", null, e.slice(a, a + n.length)),
 		e.slice(a + n.length)
 	];
 }
-Tt({
+wt({
 	props: {
 		placeholder: {
 			type: Object,
@@ -2884,11 +2884,11 @@ Tt({
 		}
 	},
 	setup({ placeholder: e, resetSignal: t, suggestions: n, chrome: r, onConfirm: i, onCancel: a }) {
-		let o = V(""), s = V({ kind: "main" }), c = V(0), l = V(null), u = V(null), d = `ai-instruction-list-${Math.random().toString(36).slice(2, 9)}`, f = (e) => `${d}-opt-${e}`, p = `ai-instruction-input-${Math.random().toString(36).slice(2, 9)}`;
-		_t(t, () => {
+		let o = H(""), s = H({ kind: "main" }), c = H(0), l = H(null), u = H(null), d = `ai-instruction-list-${Math.random().toString(36).slice(2, 9)}`, f = (e) => `${d}-opt-${e}`, p = `ai-instruction-input-${Math.random().toString(36).slice(2, 9)}`;
+		gt(t, () => {
 			o.value = "", s.value = { kind: "main" }, c.value = 0;
 		});
-		let m = yt(() => {
+		let m = vt(() => {
 			if (s.value.kind === "submenu") {
 				let e = n.submenus[s.value.id];
 				return e ? e.items.map(({ id: e, item: t }) => ({
@@ -2917,11 +2917,11 @@ Tt({
 				label: e.def.label,
 				hasSubmenu: !0
 			});
-		}), h = yt(() => s.value.kind === "submenu" ? n.submenus[s.value.id]?.def ?? null : null), g = yt(() => {
+		}), h = vt(() => s.value.kind === "submenu" ? n.submenus[s.value.id]?.def ?? null : null), g = vt(() => {
 			let e = o.value.trim().toLowerCase();
 			return e ? m.value.filter((t) => t.label.toLowerCase().includes(e)) : m.value;
-		}), _ = yt(() => o.value.trim().length > 0), v = yt(() => g.value.length + +!!_.value);
-		_t([
+		}), _ = vt(() => o.value.trim().length > 0), v = vt(() => g.value.length + +!!_.value);
+		gt([
 			g,
 			s,
 			_
@@ -2929,7 +2929,7 @@ Tt({
 			c.value = _.value ? g.value.length : 0;
 		});
 		let y = () => {
-			gt(() => l.value?.focus());
+			ht(() => l.value?.focus());
 		}, b = (e) => {
 			s.value = {
 				kind: "submenu",
@@ -2946,7 +2946,7 @@ Tt({
 			let e = c.value, t = g.value;
 			e < t.length ? S(t[e]) : _.value && C();
 		}, T = () => {
-			gt(() => {
+			ht(() => {
 				let e = u.value;
 				e && e.querySelector(`[data-index="${c.value}"]`)?.scrollIntoView({ block: "nearest" });
 			});
@@ -2963,7 +2963,7 @@ Tt({
 		};
 		return () => {
 			let t = g.value, n = _.value, i = h.value;
-			return /* @__PURE__ */ H("div", { class: "ai-instruction" }, /* @__PURE__ */ H("div", { class: "ai-instruction-input" }, /* @__PURE__ */ H("span", { class: "ai-instruction-input-prefix" }, /* @__PURE__ */ H(Je, { icon: r.aiIcon })), /* @__PURE__ */ H("input", {
+			return /* @__PURE__ */ U("div", { class: "ai-instruction" }, /* @__PURE__ */ U("div", { class: "ai-instruction-input" }, /* @__PURE__ */ U("span", { class: "ai-instruction-input-prefix" }, /* @__PURE__ */ U(qe, { icon: r.aiIcon })), /* @__PURE__ */ U("input", {
 				ref: l,
 				id: p,
 				class: "ai-instruction-input-field",
@@ -2978,28 +2978,28 @@ Tt({
 					o.value = e.target.value;
 				},
 				onKeydown: E
-			}), /* @__PURE__ */ H("button", {
+			}), /* @__PURE__ */ U("button", {
 				type: "button",
 				class: "ai-instruction-submit",
 				"aria-label": r.submitButtonLabel,
 				disabled: !n,
 				onMousedown: D,
 				onClick: C
-			}, /* @__PURE__ */ H(Je, { icon: r.sendIcon }))), /* @__PURE__ */ H("div", {
+			}, /* @__PURE__ */ U(qe, { icon: r.sendIcon }))), /* @__PURE__ */ U("div", {
 				class: "ai-instruction-list",
 				ref: u,
 				id: d,
 				role: "listbox",
 				"aria-label": r.listboxLabel
-			}, i && /* @__PURE__ */ H("button", {
+			}, i && /* @__PURE__ */ U("button", {
 				type: "button",
 				class: "ai-instruction-back",
 				onMousedown: D,
 				onClick: x
-			}, /* @__PURE__ */ H("span", {
+			}, /* @__PURE__ */ U("span", {
 				class: "ai-instruction-back-icon",
 				"aria-hidden": "true"
-			}, /* @__PURE__ */ H(Je, { icon: r.chevronLeftIcon })), /* @__PURE__ */ H("span", null, i.title)), t.length > 0 && /* @__PURE__ */ H("div", { class: "ai-instruction-section" }, /* @__PURE__ */ H("div", { class: "ai-instruction-section-header" }, r.suggestionsHeaderLabel), t.map((e, t) => /* @__PURE__ */ H("div", {
+			}, /* @__PURE__ */ U(qe, { icon: r.chevronLeftIcon })), /* @__PURE__ */ U("span", null, i.title)), t.length > 0 && /* @__PURE__ */ U("div", { class: "ai-instruction-section" }, /* @__PURE__ */ U("div", { class: "ai-instruction-section-header" }, r.suggestionsHeaderLabel), t.map((e, t) => /* @__PURE__ */ U("div", {
 				key: e.id,
 				id: f(t),
 				"data-index": t,
@@ -3011,7 +3011,7 @@ Tt({
 				onPointerenter: () => {
 					c.value = t;
 				}
-			}, /* @__PURE__ */ H("span", { class: "ai-instruction-item-icon" }, /* @__PURE__ */ H(Je, { icon: e.icon })), /* @__PURE__ */ H("span", { class: "ai-instruction-item-label" }, ts(e.label, o.value)), e.hasSubmenu && /* @__PURE__ */ H("span", { class: "ai-instruction-item-arrow" }, /* @__PURE__ */ H(Je, { icon: r.chevronRightIcon }))))), n && /* @__PURE__ */ H("div", { class: "ai-instruction-section" }, /* @__PURE__ */ H("div", { class: "ai-instruction-section-header" }, r.sendAsPromptHeaderLabel), /* @__PURE__ */ H("div", {
+			}, /* @__PURE__ */ U("span", { class: "ai-instruction-item-icon" }, /* @__PURE__ */ U(qe, { icon: e.icon })), /* @__PURE__ */ U("span", { class: "ai-instruction-item-label" }, ts(e.label, o.value)), e.hasSubmenu && /* @__PURE__ */ U("span", { class: "ai-instruction-item-arrow" }, /* @__PURE__ */ U(qe, { icon: r.chevronRightIcon }))))), n && /* @__PURE__ */ U("div", { class: "ai-instruction-section" }, /* @__PURE__ */ U("div", { class: "ai-instruction-section-header" }, r.sendAsPromptHeaderLabel), /* @__PURE__ */ U("div", {
 				id: f(t.length),
 				"data-index": t.length,
 				role: "option",
@@ -3026,12 +3026,12 @@ Tt({
 				onPointerenter: () => {
 					c.value = t.length;
 				}
-			}, /* @__PURE__ */ H("span", { class: "ai-instruction-item-icon" }, /* @__PURE__ */ H(Je, { icon: r.sendPromptIcon })), /* @__PURE__ */ H("span", { class: "ai-instruction-item-label" }, r.sendAsPromptLabel, " ", /* @__PURE__ */ H("span", { class: "ai-instruction-item-quote" }, "\"", o.value, "\"")), /* @__PURE__ */ H("span", { class: "ai-instruction-item-shortcut" }, /* @__PURE__ */ H(Je, { icon: r.enterKeyIcon }))))));
+			}, /* @__PURE__ */ U("span", { class: "ai-instruction-item-icon" }, /* @__PURE__ */ U(qe, { icon: r.sendPromptIcon })), /* @__PURE__ */ U("span", { class: "ai-instruction-item-label" }, r.sendAsPromptLabel, " ", /* @__PURE__ */ U("span", { class: "ai-instruction-item-quote" }, "\"", o.value, "\"")), /* @__PURE__ */ U("span", { class: "ai-instruction-item-shortcut" }, /* @__PURE__ */ U(qe, { icon: r.enterKeyIcon }))))));
 		};
 	}
 });
-var ns = R({ show: () => {} }, "aiInstructionTooltipAPI");
-qe("CREPE_AI_INSTRUCTION");
+var ns = z({ show: () => {} }, "aiInstructionTooltipAPI");
+Ke("CREPE_AI_INSTRUCTION");
 var rs = "math_inline", is = "ToggleLatex";
 function as(e, t) {
 	var n;
@@ -3039,36 +3039,36 @@ function as(e, t) {
 	r.addGroup("formatting", "Formatting").addItem("bold", {
 		icon: e?.boldIcon ?? jo,
 		label: e?.boldLabel ?? "Bold",
-		keymap: Go(ft.key, "ToggleBold"),
-		active: (e) => e.get(N).call(rt.key, Qe.type(e)),
+		keymap: Go(dt.key, "ToggleBold"),
+		active: (e) => e.get(M).call(nt.key, Ze.type(e)),
 		onRun: (e) => {
-			e.get(N).call(it.key);
+			e.get(M).call(rt.key);
 		}
 	}).addItem("italic", {
 		icon: e?.italicIcon ?? No,
 		label: e?.italicLabel ?? "Italic",
-		keymap: Go(st.key, "ToggleEmphasis"),
-		active: (e) => e.get(N).call(rt.key, lt.type(e)),
+		keymap: Go(ot.key, "ToggleEmphasis"),
+		active: (e) => e.get(M).call(nt.key, ct.type(e)),
 		onRun: (e) => {
-			e.get(N).call(Ye.key);
+			e.get(M).call(Je.key);
 		}
 	}).addItem("strikethrough", {
 		icon: e?.strikethroughIcon ?? Fo,
 		label: e?.strikethroughLabel ?? "Strikethrough",
 		keymap: Go(y.key, "ToggleStrikethrough"),
-		active: (e) => e.get(N).call(rt.key, x.type(e)),
+		active: (e) => e.get(M).call(nt.key, x.type(e)),
 		onRun: (e) => {
-			e.get(N).call(b.key);
+			e.get(M).call(b.key);
 		}
 	});
 	let i = r.addGroup("function", "Function");
 	i.addItem("code", {
 		icon: e?.codeIcon ?? Mo,
 		label: e?.codeLabel ?? "Inline code",
-		keymap: Go(ct.key, "ToggleInlineCode"),
-		active: (e) => e.get(N).call(rt.key, ot.type(e)),
+		keymap: Go(st.key, "ToggleInlineCode"),
+		active: (e) => e.get(M).call(nt.key, at.type(e)),
 		onRun: (e) => {
-			e.get(N).call(Ze.key);
+			e.get(M).call(Xe.key);
 		}
 	});
 	let a = t && Do(t).get();
@@ -3076,18 +3076,18 @@ function as(e, t) {
 		icon: e?.latexIcon ?? Io,
 		label: e?.latexLabel ?? "Inline math",
 		active: (e) => {
-			let t = e.get(N), n = e.get(xe).nodes[rs];
-			return t.call(nt.key, n);
+			let t = e.get(M), n = e.get(xe).nodes[rs];
+			return t.call(tt.key, n);
 		},
 		onRun: (e) => {
-			e.get(N).call(is);
+			e.get(M).call(is);
 		}
 	}), i.addItem("link", {
 		icon: e?.linkIcon ?? Po,
 		label: e?.linkLabel ?? "Link",
-		active: (e) => e.get(N).call(rt.key, $e.type(e)),
+		active: (e) => e.get(M).call(nt.key, Qe.type(e)),
 		onRun: (e) => {
-			e.get(N).call(u.key);
+			e.get(M).call(u.key);
 		}
 	}), t && a?.includes(ko.AI)) {
 		let n = t.get(Xo.key);
@@ -3096,7 +3096,7 @@ function as(e, t) {
 			label: e?.aiLabel ?? "Ask AI",
 			active: () => !1,
 			onRun: (e) => {
-				let t = e.get(ns.key), { from: n, to: r } = e.get(P).state.selection;
+				let t = e.get(ns.key), { from: n, to: r } = e.get(N).state.selection;
 				t.show(n, r);
 			}
 		});
@@ -3110,7 +3110,7 @@ function as(e, t) {
 	}
 	return o;
 }
-var os = Tt({
+var os = wt({
 	props: {
 		ctx: {
 			type: Object,
@@ -3138,27 +3138,27 @@ var os = Tt({
 			n.preventDefault(), t && e?.(t);
 		};
 		function i(n) {
-			return e.selection.value, t.get(_e).status === Oe.Created && n(t);
+			return e.selection.value, t.get(_e).status === Ee.Created && n(t);
 		}
-		let a = yt(() => as(n, t));
+		let a = vt(() => as(n, t));
 		function o(e) {
 			if (e.label) return e.shortcut ? `${e.label} (${e.shortcut})` : e.label;
 		}
-		return () => /* @__PURE__ */ H(ht, null, a.value.map((e) => e.items.map((e) => /* @__PURE__ */ H("button", {
+		return () => /* @__PURE__ */ U(mt, null, a.value.map((e) => e.items.map((e) => /* @__PURE__ */ U("button", {
 			type: "button",
-			class: St("toolbar-item", t && i(e.active) && "active"),
+			class: xt("toolbar-item", t && i(e.active) && "active"),
 			"data-toolbar-item": e.key,
 			title: o(e),
 			"aria-label": e.label,
 			"aria-keyshortcuts": e.ariaKeyshortcuts,
 			onPointerdown: r(e.onRun)
-		}, /* @__PURE__ */ H(Je, { icon: e.icon })))).reduce((e, t, n) => (n === 0 ? e.push(...t) : e.push(/* @__PURE__ */ H("div", { class: "divider" }), ...t), e), []));
+		}, /* @__PURE__ */ U(qe, { icon: e.icon })))).reduce((e, t, n) => (n === 0 ? e.push(...t) : e.push(/* @__PURE__ */ U("div", { class: "divider" }), ...t), e), []));
 	}
 }), ss = (e) => {
 	throw TypeError(e);
-}, cs = (e, t, n) => t.has(e) || ss("Cannot " + n), Q = (e, t, n) => (cs(e, t, "read from private field"), n ? n.call(e) : t.get(e)), ls = (e, t, n) => t.has(e) ? ss("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, n), us = (e, t, n, r) => (cs(e, t, "write to private field"), t.set(e, n), n), ds, fs, ps, ms, hs, gs = qe("CREPE_TOOLBAR"), _s = class {
+}, cs = (e, t, n) => t.has(e) || ss("Cannot " + n), Q = (e, t, n) => (cs(e, t, "read from private field"), n ? n.call(e) : t.get(e)), ls = (e, t, n) => t.has(e) ? ss("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, n), us = (e, t, n, r) => (cs(e, t, "write to private field"), t.set(e, n), n), ds, fs, ps, ms, hs, gs = Ke("CREPE_TOOLBAR"), _s = class {
 	constructor(e, t, n) {
-		ls(this, ds), ls(this, fs), ls(this, ps), ls(this, ms), ls(this, hs, V(!1)), this.update = (e, t) => {
+		ls(this, ds), ls(this, fs), ls(this, ps), ls(this, ms), ls(this, hs, H(!1)), this.update = (e, t) => {
 			Q(this, ds).update(e, t), Q(this, ms).value = e.state.selection;
 		}, this.destroy = () => {
 			Q(this, ds).destroy(), Q(this, ps).unmount(), Q(this, fs).remove();
@@ -3166,20 +3166,20 @@ var os = Tt({
 			Q(this, ds).hide();
 		};
 		let r = document.createElement("div");
-		r.className = "milkdown-toolbar", us(this, ms, Et(t.state.selection));
-		let i = wt(os, {
+		r.className = "milkdown-toolbar", us(this, ms, Tt(t.state.selection));
+		let i = Ct(os, {
 			ctx: e,
 			hide: this.hide,
 			config: n,
 			selection: Q(this, ms),
 			show: Q(this, hs)
 		});
-		i.mount(r), us(this, fs, r), us(this, ps, i), us(this, ds, new Ke({
+		i.mount(r), us(this, fs, r), us(this, ps, i), us(this, ds, new Ge({
 			content: Q(this, fs),
 			debounce: 20,
 			offset: 10,
 			shouldShow(e) {
-				let { doc: t, selection: n } = e.state, { empty: i, from: a, to: o } = n, s = !t.textBetween(a, o).length && n instanceof L, c = !(n instanceof L), l = e.dom.getRootNode().activeElement, u = r.contains(l), d = !e.hasFocus() && !u, f = !e.editable;
+				let { doc: t, selection: n } = e.state, { empty: i, from: a, to: o } = n, s = !t.textBetween(a, o).length && n instanceof R, c = !(n instanceof R), l = e.dom.getRootNode().activeElement, u = r.contains(l), d = !e.hasFocus() && !u, f = !e.editable;
 				return !(d || c || i || s || f);
 			}
 		})), Q(this, ds).onShow = () => {
@@ -3258,7 +3258,7 @@ async function Ms(e, t = {}) {
 	let n = [...e.querySelectorAll("pre > code.language-mermaid")], r = [...e.querySelectorAll("[data-math]:not([data-math-rendered])")], i = n.map(async (e) => {
 		let n = e.parentElement;
 		try {
-			let r = await Ot(e.textContent ?? "", t.nonce ?? "", t.dark === !0, t.diagramLabel ?? "Diagram", t.allowRemoteImages === !0), i = document.createElement("figure");
+			let r = await Dt(e.textContent ?? "", t.nonce ?? "", t.dark === !0, t.diagramLabel ?? "Diagram", t.allowRemoteImages === !0), i = document.createElement("figure");
 			i.className = "nowo-md-mermaid", i.append(r), n.replaceWith(i);
 		} catch {
 			n.classList.add("nowo-md-mermaid--error");
@@ -3283,11 +3283,11 @@ async function Ms(e, t = {}) {
 }
 // src/Resources/assets/src/features.ts
 var Ns = {
-	code: () => import("./chunks/code-CAd81Ra3.js").then((e) => e.t),
-	math: () => import("./chunks/latex-C2cE7mvF.js"),
+	code: () => import("./chunks/code-DX72NPlr.js").then((e) => e.t),
+	math: () => import("./chunks/latex-BCzwdYzj.js"),
 	katex: () => import("./chunks/katex-DYrbUC6w.js"),
-	topBar: () => import("./chunks/top-bar-DAmPbr66.js"),
-	colors: () => import("./chunks/colors-B98wW9Pd.js").then((e) => e.t)
+	topBar: () => import("./chunks/top-bar-DkNzJlXi.js"),
+	colors: () => import("./chunks/colors-CUbAeFQg.js").then((e) => e.t)
 }, Ps = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 16l5-12 5 12\"/><path d=\"M9 11h6\"/><path d=\"M4 20h16\"/></svg>", Fs = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>";
 async function Is(e, t, n) {
 	let r = new Set(t.features), [i, a, o] = await Promise.all([
@@ -3296,7 +3296,7 @@ async function Is(e, t, n) {
 		r.has("top_bar") ? Ns.topBar() : null
 	]);
 	if (r.has("cursor") && e.addFeature(Yr), r.has("placeholder") && e.addFeature(mi, {
-		text: t.placeholder || U(n, "editor.placeholder"),
+		text: t.placeholder || W(n, "editor.placeholder"),
 		mode: "doc"
 	}), r.has("link_tooltip") && e.addFeature(ri), r.has("toolbar")) {
 		let i = r.has("comments") && t.comments?.canCreate === !0;
@@ -3305,20 +3305,20 @@ async function Is(e, t, n) {
 				if (e.key !== "link" || !e.onRun) continue;
 				let t = e.onRun;
 				e.onRun = (e) => {
-					n.openLinkPicker ? n.openLinkPicker(e.get(P)) : t(e);
+					n.openLinkPicker ? n.openLinkPicker(e.get(N)) : t(e);
 				};
 			}
-			r.has("colors") && e.addGroup("nowo-color", U(n, "menu.color")).addItem("color", {
+			r.has("colors") && e.addGroup("nowo-color", W(n, "menu.color")).addItem("color", {
 				icon: Ps,
-				label: U(n, "menu.color"),
+				label: W(n, "menu.color"),
 				active: () => !1,
 				onRun: (e) => {
-					let t = e.get(P);
+					let t = e.get(N);
 					Ns.colors().then((e) => e.openColorMenu(t, n));
 				}
-			}), i && e.addGroup("nowo-comment", U(n, "comments.action")).addItem("comment", {
+			}), i && e.addGroup("nowo-comment", W(n, "comments.action")).addItem("comment", {
 				icon: Fs,
-				label: U(n, "comments.action"),
+				label: W(n, "comments.action"),
 				active: () => !1,
 				onRun: () => n.comment?.()
 			});
@@ -3500,7 +3500,7 @@ function Qs(e) {
 		suggestions: n,
 		linkTitleUrl: $(t.linkTitleUrl),
 		iconSpriteUrl: $(t.iconSpriteUrl),
-		icons: Array.isArray(t.icons) ? t.icons.filter((e) => typeof e == "string" && kt(e)) : [],
+		icons: Array.isArray(t.icons) ? t.icons.filter((e) => typeof e == "string" && Ot(e)) : [],
 		iconCatalog: t.iconCatalog === !0,
 		toolbarIcons: t.toolbarIcons !== !1,
 		menuIcons: t.menuIcons !== !1,
@@ -3557,7 +3557,7 @@ function ec(e = document) {
 }
 // src/Resources/assets/src/icons/open.ts
 var tc = {
-	picker: () => import("./chunks/icon-picker-CoeU6-uN.js"),
+	picker: () => import("./chunks/icon-picker-DWOE2FUc.js"),
 	catalog: () => import("./chunks/catalog-DpB_Czb9.js")
 };
 async function nc(e) {
@@ -3581,7 +3581,7 @@ async function ic(e, t, n = "") {
 		query: n,
 		entries: () => nc(t),
 		onPick: (t) => {
-			e.focus(), a <= e.state.doc.content.size && e.state.selection.from !== a && e.dispatch(e.state.tr.setSelection(L.near(e.state.doc.resolve(a)))), t && rc(e, t);
+			e.focus(), a <= e.state.doc.content.size && e.state.selection.from !== a && e.dispatch(e.state.tr.setSelection(R.near(e.state.doc.resolve(a)))), t && rc(e, t);
 		},
 		onClose: (t) => {
 			t && e.focus();
@@ -3594,8 +3594,8 @@ function oc(e, t) {
 	let n = ac.get(e);
 	return n || (n = /* @__PURE__ */ new Set(), ac.set(e, n)), n.add(t), () => n.delete(t);
 }
-var sc = B(() => new F({
-	key: new I("nowo-editable-watch"),
+var sc = V(() => new P({
+	key: new L("nowo-editable-watch"),
 	view: (e) => {
 		let t = e.editable;
 		return { update: (e) => {
@@ -3605,7 +3605,7 @@ var sc = B(() => new F({
 			}
 		} };
 	}
-})), cc = (e) => typeof e.name == "string" && Jt(e.name) ? e.name : "div", lc = (e) => e?.type === "paragraph" && e.data?.directiveLabel === !0, uc = (e) => typeof e.value == "string" ? e.value : (e.children ?? []).map(uc).join(""), dc = Pe("containerDirective", () => ({
+})), cc = (e) => typeof e.name == "string" && Jt(e.name) ? e.name : "div", lc = (e) => e?.type === "paragraph" && e.data?.directiveLabel === !0, uc = (e) => typeof e.value == "string" ? e.value : (e.children ?? []).map(uc).join(""), dc = Ne("containerDirective", () => ({
 	group: "block",
 	content: "block+",
 	defining: !0,
@@ -3659,7 +3659,7 @@ var sc = B(() => new F({
 			}], void 0, { data: { directiveLabel: !0 } }), e.next(t.content).closeNode();
 		}
 	}
-})), fc = Pe("leafDirective", () => ({
+})), fc = Ne("leafDirective", () => ({
 	group: "block",
 	atom: !0,
 	selectable: !0,
@@ -3705,7 +3705,7 @@ var sc = B(() => new F({
 			});
 		}
 	}
-})), pc = Ne("textDirective", () => ({
+})), pc = Me("textDirective", () => ({
 	attrs: {
 		name: { default: "mark" },
 		attributes: { default: "{}" }
@@ -3776,7 +3776,7 @@ function hc(e, t, n, r) {
 }
 function gc(e, t, n, r) {
 	let i = Qt(t), a = document.createElement("button");
-	a.type = "button", a.className = "nowo-milkdown-directive__icon", a.setAttribute("aria-haspopup", "dialog"), a.setAttribute("aria-label", i ? U(e, "directive.callout_icon", { name: i.kind === "tabler" ? i.name : i.value }) : U(e, "directive.callout_icon_none")), a.disabled = !n.editable;
+	a.type = "button", a.className = "nowo-milkdown-directive__icon", a.setAttribute("aria-haspopup", "dialog"), a.setAttribute("aria-label", i ? W(e, "directive.callout_icon", { name: i.kind === "tabler" ? i.name : i.value }) : W(e, "directive.callout_icon_none")), a.disabled = !n.editable;
 	let o;
 	if (i?.kind === "emoji") o = document.createElement("span"), o.className = "nowo-milkdown-directive__emoji", o.textContent = i.value;
 	else if (i) {
@@ -3820,15 +3820,15 @@ function _c(e, t, n, r) {
 	let i = document.createElement("div");
 	i.className = "nowo-milkdown-directive__header", i.contentEditable = "false";
 	let a = G(t.attrs.attributes), o = t.attrs.name;
-	if (o === "callout") i.append(gc(e, a, n, r), mc(U(e, "directive.callout_type"), Zt, en(a), (t) => U(e, `directive.callout.${t}`), (e) => hc(n, r, "type", e)));
+	if (o === "callout") i.append(gc(e, a, n, r), mc(W(e, "directive.callout_type"), Zt, en(a), (t) => W(e, `directive.callout.${t}`), (e) => hc(n, r, "type", e)));
 	else if (o === "details") {
 		let t = document.createElement("label");
 		t.className = "nowo-milkdown-directive__field";
 		let o = document.createElement("span");
-		o.textContent = U(e, "directive.summary");
+		o.textContent = W(e, "directive.summary");
 		let s = document.createElement("input");
 		s.type = "text", s.value = a.summary ?? "", s.addEventListener("change", () => hc(n, r, "summary", s.value)), t.append(o, s), i.append(t);
-	} else o === "align" ? i.append(mc(U(e, "directive.align"), tn, Yt(a), (t) => U(e, `directive.align.${t}`), (e) => hc(n, r, "align", e))) : i.textContent = o;
+	} else o === "align" ? i.append(mc(W(e, "directive.align"), tn, Yt(a), (t) => W(e, `directive.align.${t}`), (e) => hc(n, r, "align", e))) : i.textContent = o;
 	return i;
 }
 function vc(e, t, n, r) {
@@ -3857,10 +3857,10 @@ function vc(e, t, n, r) {
 }
 var yc = [
 	dc,
-	ze(dc.node, (e) => (t, n, r) => {
-		let i = e.get(W.key), a = document.createElement("div"), o = document.createElement("div"), s = t, c = null, l = (e) => {
+	Re(dc.node, (e) => (t, n, r) => {
+		let i = e.get(jt.key), a = document.createElement("div"), o = document.createElement("div"), s = t, c = null, l = (e) => {
 			let t = G(e.attrs.attributes), s = e.attrs.name, l = s === "align" ? Xt(t) : null, u = s === "align" ? Gt(t) : null;
-			a.className = `nowo-milkdown-directive nowo-milkdown-directive--${s}${l ? ` nowo-milkdown-color--${l}` : ""}${u ? ` nowo-milkdown-bg--${u}` : ""}`, o.className = "nowo-milkdown-directive__content", a.dataset.directive = s, s === "callout" ? (a.dataset.type = en(t), a.setAttribute("role", "note"), a.setAttribute("aria-label", U(i, `directive.callout.${en(t)}`))) : s === "align" && (a.dataset.align = Yt(t));
+			a.className = `nowo-milkdown-directive nowo-milkdown-directive--${s}${l ? ` nowo-milkdown-color--${l}` : ""}${u ? ` nowo-milkdown-bg--${u}` : ""}`, o.className = "nowo-milkdown-directive__content", a.dataset.directive = s, s === "callout" ? (a.dataset.type = en(t), a.setAttribute("role", "note"), a.setAttribute("aria-label", W(i, `directive.callout.${en(t)}`))) : s === "align" && (a.dataset.align = Yt(t));
 			let d = n.editable ? _c(i, e, n, r) : vc(i, e, a, o);
 			c && c.remove(), c = d, c && a.insertBefore(c, o);
 		};
@@ -3874,15 +3874,15 @@ var yc = [
 		};
 	}),
 	fc,
-	ze(fc.node, (e) => (t) => {
-		let n = e.get(W.key);
+	Re(fc.node, (e) => (t) => {
+		let n = e.get(jt.key);
 		if (t.attrs.name === "file") {
 			let e = un(t.attrs.label, G(t.attrs.attributes), {
 				hostSchemes: n.hostSchemes,
 				previewSandbox: n.previewSandbox,
 				previewWrittenUrls: n.previewWrittenUrls,
 				previewTypes: n.previewTypes,
-				label: (e) => U(n, `file.${e}`),
+				label: (e) => W(n, `file.${e}`),
 				allowPreview: (e) => !n.previewFiles.has(e) && n.previewFiles.size >= n.maxPreviews ? !1 : (n.previewFiles.add(e), !0)
 			});
 			return e.contentEditable = "false", e.dataset.leafDirective = "file", {
@@ -3892,7 +3892,7 @@ var yc = [
 			};
 		}
 		let r = document.createElement("div");
-		r.className = "nowo-milkdown-leaf", r.contentEditable = "false", r.dataset.leafDirective = t.attrs.name, r.setAttribute("role", "group"), r.setAttribute("aria-label", U(n, "directive.block"));
+		r.className = "nowo-milkdown-leaf", r.contentEditable = "false", r.dataset.leafDirective = t.attrs.name, r.setAttribute("role", "group"), r.setAttribute("aria-label", W(n, "directive.block"));
 		let i = G(t.attrs.attributes), a = document.createElement("strong");
 		a.textContent = t.attrs.name;
 		let o = document.createElement("span");
@@ -3911,7 +3911,7 @@ function bc(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m) {
 		return e.enter(r), e.enter(i), e.consume(t), e.exit(i), v;
 	}
 	function v(t) {
-		return t === 35 ? (h = o, y(t)) : t === 46 ? (h = s, y(t)) : m && re(t) ? w(e, v, "whitespace")(t) : !m && D(t) ? te(e, v)(t) : t === null || j(t) || ne(t) || De(t) && t !== 45 && t !== 95 ? ae(t) : (e.enter(a), e.enter(c), e.consume(t), S);
+		return t === 35 ? (h = o, y(t)) : t === 46 ? (h = s, y(t)) : m && se(t) ? T(e, v, "whitespace")(t) : !m && D(t) ? re(e, v)(t) : t === null || F(t) || ce(t) || j(t) && t !== 45 && t !== 95 ? k(t) : (e.enter(a), e.enter(c), e.consume(t), S);
 	}
 	function y(t) {
 		let n = h + "Marker";
@@ -3931,30 +3931,30 @@ function bc(e, t, n, r, i, a, o, s, c, l, u, d, f, p, m) {
 		return e.consume(t), x;
 	}
 	function S(t) {
-		return t === null || j(t) || ne(t) || De(t) && t !== 45 && t !== 46 && t !== 58 && t !== 95 ? (e.exit(c), m && re(t) ? w(e, C, "whitespace")(t) : !m && D(t) ? te(e, C)(t) : C(t)) : (e.consume(t), S);
+		return t === null || F(t) || ce(t) || j(t) && t !== 45 && t !== 46 && t !== 58 && t !== 95 ? (e.exit(c), m && se(t) ? T(e, C, "whitespace")(t) : !m && D(t) ? re(e, C)(t) : C(t)) : (e.consume(t), S);
 	}
 	function C(t) {
-		return t === 61 ? (e.enter(l), e.consume(t), e.exit(l), T) : (e.exit(a), v(t));
+		return t === 61 ? (e.enter(l), e.consume(t), e.exit(l), w) : (e.exit(a), v(t));
 	}
-	function T(t) {
-		return t === null || t === 60 || t === 61 || t === 62 || t === 96 || t === 125 || m && j(t) ? n(t) : t === 34 || t === 39 ? (e.enter(u), e.enter(f), e.consume(t), e.exit(f), g = t, ee) : m && re(t) ? w(e, T, "whitespace")(t) : !m && D(t) ? te(e, T)(t) : (e.enter(d), e.enter(p), e.consume(t), g = void 0, E);
+	function w(t) {
+		return t === null || t === 60 || t === 61 || t === 62 || t === 96 || t === 125 || m && F(t) ? n(t) : t === 34 || t === 39 ? (e.enter(u), e.enter(f), e.consume(t), e.exit(f), g = t, O) : m && se(t) ? T(e, w, "whitespace")(t) : !m && D(t) ? re(e, w)(t) : (e.enter(d), e.enter(p), e.consume(t), g = void 0, E);
 	}
 	function E(t) {
 		return t === null || t === 34 || t === 39 || t === 60 || t === 61 || t === 62 || t === 96 ? n(t) : t === 125 || D(t) ? (e.exit(p), e.exit(d), e.exit(a), v(t)) : (e.consume(t), E);
 	}
-	function ee(t) {
-		return t === g ? (e.enter(f), e.consume(t), e.exit(f), e.exit(u), e.exit(a), k) : (e.enter(d), O(t));
-	}
 	function O(t) {
-		return t === g ? (e.exit(d), ee(t)) : t === null ? n(t) : j(t) ? m ? n(t) : te(e, O)(t) : (e.enter(p), e.consume(t), ie);
+		return t === g ? (e.enter(f), e.consume(t), e.exit(f), e.exit(u), e.exit(a), ne) : (e.enter(d), ee(t));
 	}
-	function ie(t) {
-		return t === g || t === null || j(t) ? (e.exit(p), O(t)) : (e.consume(t), ie);
+	function ee(t) {
+		return t === g ? (e.exit(d), O(t)) : t === null ? n(t) : F(t) ? m ? n(t) : re(e, ee)(t) : (e.enter(p), e.consume(t), te);
 	}
-	function k(e) {
-		return e === 125 || D(e) ? v(e) : ae(e);
+	function te(t) {
+		return t === g || t === null || F(t) ? (e.exit(p), ee(t)) : (e.consume(t), te);
 	}
-	function ae(a) {
+	function ne(e) {
+		return e === 125 || D(e) ? v(e) : k(e);
+	}
+	function k(a) {
 		return a === 125 ? (e.enter(i), e.consume(a), e.exit(i), e.exit(r), t) : n(a);
 	}
 }
@@ -3978,7 +3978,7 @@ function xc(e, t, n, r, i, a, o) {
 		return l && (l.next = n), l = n, p(t);
 	}
 	function p(t) {
-		return t === null || s > 999 || t === 91 && ++c > 32 ? n(t) : t === 93 && !c-- ? (e.exit("chunkText"), h(t)) : j(t) ? o ? n(t) : (e.consume(t), e.exit("chunkText"), f) : (e.consume(t), t === 92 ? m : p);
+		return t === null || s > 999 || t === 91 && ++c > 32 ? n(t) : t === 93 && !c-- ? (e.exit("chunkText"), h(t)) : F(t) ? o ? n(t) : (e.consume(t), e.exit("chunkText"), f) : (e.consume(t), t === 92 ? m : p);
 	}
 	function m(t) {
 		return t === 91 || t === 92 || t === 93 ? (e.consume(t), s++, p) : p(t);
@@ -3992,10 +3992,10 @@ function Sc(e, t, n, r) {
 	let i = this;
 	return a;
 	function a(t) {
-		return t === null || j(t) || De(t) || ne(t) ? n(t) : (e.enter(r), e.consume(t), o);
+		return t === null || F(t) || j(t) || ce(t) ? n(t) : (e.enter(r), e.consume(t), o);
 	}
 	function o(a) {
-		return a === null || j(a) || ne(a) || De(a) && a !== 45 && a !== 95 ? (e.exit(r), i.previous === 45 || i.previous === 95 ? n(a) : t(a)) : (e.consume(a), o);
+		return a === null || F(a) || ce(a) || j(a) && a !== 45 && a !== 95 ? (e.exit(r), i.previous === 45 || i.previous === 95 ? n(a) : t(a)) : (e.consume(a), o);
 	}
 }
 // node_modules/.pnpm/micromark-extension-directive@4.0.0/node_modules/micromark-extension-directive/lib/directive-container.js
@@ -4028,29 +4028,29 @@ function Dc(e, t, n) {
 		return t === 123 ? e.attempt(Tc, f, f)(t) : f(t);
 	}
 	function f(t) {
-		return w(e, p, "whitespace")(t);
+		return T(e, p, "whitespace")(t);
 	}
 	function p(i) {
-		return e.exit("directiveContainerFence"), i === null ? C(i) : j(i) ? r.interrupt ? t(i) : e.attempt(Ec, m, C)(i) : n(i);
+		return e.exit("directiveContainerFence"), i === null ? C(i) : F(i) ? r.interrupt ? t(i) : e.attempt(Ec, m, C)(i) : n(i);
 	}
 	function m(t) {
-		return t === null ? C(t) : j(t) ? e.check(Ec, y, C)(t) : (e.enter("directiveContainerContent"), h(t));
+		return t === null ? C(t) : F(t) ? e.check(Ec, y, C)(t) : (e.enter("directiveContainerContent"), h(t));
 	}
 	function h(t) {
 		return e.attempt({
-			tokenize: T,
+			tokenize: w,
 			partial: !0
-		}, S, a ? w(e, g, "linePrefix", a + 1) : g)(t);
+		}, S, a ? T(e, g, "linePrefix", a + 1) : g)(t);
 	}
 	function g(t) {
-		return t === null ? S(t) : j(t) ? e.check(Ec, v, S)(t) : v(t);
+		return t === null ? S(t) : F(t) ? e.check(Ec, v, S)(t) : v(t);
 	}
 	function _(t) {
 		if (t === null) {
 			let n = e.exit("chunkDocument");
 			return r.parser.lazy[n.start.line] = !1, S(t);
 		}
-		return j(t) ? e.check(Ec, b, x)(t) : (e.consume(t), _);
+		return F(t) ? e.check(Ec, b, x)(t) : (e.consume(t), _);
 	}
 	function v(t) {
 		let n = e.enter("chunkDocument", {
@@ -4077,17 +4077,17 @@ function Dc(e, t, n) {
 	function C(n) {
 		return e.exit("directiveContainer"), t(n);
 	}
-	function T(e, t, n) {
+	function w(e, t, n) {
 		let i = 0;
-		return w(e, a, "linePrefix", r.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4);
+		return T(e, a, "linePrefix", r.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4);
 		function a(t) {
 			return e.enter("directiveContainerFence"), e.enter("directiveContainerSequence"), s(t);
 		}
 		function s(t) {
-			return t === 58 ? (e.consume(t), i++, s) : i < o ? n(t) : (e.exit("directiveContainerSequence"), w(e, c, "whitespace")(t));
+			return t === 58 ? (e.consume(t), i++, s) : i < o ? n(t) : (e.exit("directiveContainerSequence"), T(e, c, "whitespace")(t));
 		}
 		function c(r) {
-			return r === null || j(r) ? (e.exit("directiveContainerFence"), t(r)) : n(r);
+			return r === null || F(r) ? (e.exit("directiveContainerFence"), t(r)) : n(r);
 		}
 	}
 }
@@ -4131,10 +4131,10 @@ function Pc(e, t, n) {
 		return t === 123 ? e.attempt(Nc, c, c)(t) : c(t);
 	}
 	function c(t) {
-		return w(e, l, "whitespace")(t);
+		return T(e, l, "whitespace")(t);
 	}
 	function l(r) {
-		return r === null || j(r) ? (e.exit("directiveLeaf"), t(r)) : n(r);
+		return r === null || F(r) ? (e.exit("directiveLeaf"), t(r)) : n(r);
 	}
 }
 function Fc(e, t, n) {
@@ -4267,12 +4267,12 @@ function Qc(e, t) {
 		for (l--; ++l <= e.length;) {
 			let t = e.charCodeAt(l);
 			if (!b(t)) break;
-			y += String.fromCharCode(t), u === "named" && Gc.includes(y) && (_ = y, v = oe(y));
+			y += String.fromCharCode(t), u === "named" && Gc.includes(y) && (_ = y, v = Oe(y));
 		}
 		let x = e.charCodeAt(l) === 59;
 		if (x) {
 			l++;
-			let e = u === "named" && oe(y);
+			let e = u === "named" && Oe(y);
 			e && (_ = y, v = e);
 		}
 		let S = 1 + l - o, C = "";
@@ -4333,7 +4333,7 @@ function $c(e) {
 function el(e) {
 	return e >= 1 && e <= 8 || e === 11 || e >= 13 && e <= 31 || e >= 127 && e <= 159 || e >= 64976 && e <= 65007 || (e & 65535) == 65535 || (e & 65535) == 65534;
 }
-// node_modules/.pnpm/stringify-entities@4.0.4/node_modules/stringify-entities/lib/core.js
+// node_modules/.pnpm/stringify-entities@4.0.5/node_modules/stringify-entities/lib/core.js
 var tl = /["&'<>`]/g, nl = /[\uD800-\uDBFF][\uDC00-\uDFFF]/g, rl = /[\x01-\t\v\f\x0E-\x1F\x7F\x81\x8D\x8F\x90\x9D\xA0-\uFFFF]/g, il = /[|\\{}()[\]^$+*?.]/g, al = /* @__PURE__ */ new WeakMap();
 function ol(e, t) {
 	return e = e.replace(t.subset ? sl(t.subset) : tl, r), t.subset || t.escapeOnly ? e : e.replace(nl, n).replace(rl, r);
@@ -4353,15 +4353,15 @@ function cl(e) {
 	for (; ++n < e.length;) t.push(e[n].replace(il, "\\$&"));
 	return RegExp("(?:" + t.join("|") + ")", "g");
 }
-// node_modules/.pnpm/stringify-entities@4.0.4/node_modules/stringify-entities/lib/util/format-basic.js
+// node_modules/.pnpm/stringify-entities@4.0.5/node_modules/stringify-entities/lib/util/format-basic.js
 function ll(e) {
 	return "&#x" + e.toString(16).toUpperCase() + ";";
 }
-// node_modules/.pnpm/stringify-entities@4.0.4/node_modules/stringify-entities/lib/index.js
+// node_modules/.pnpm/stringify-entities@4.0.5/node_modules/stringify-entities/lib/index.js
 function ul(e, t) {
 	return ol(e, Object.assign({ format: ll }, t));
 }
-// node_modules/.pnpm/mdast-util-directive@3.2.0/node_modules/mdast-util-directive/lib/index.js
+// node_modules/.pnpm/mdast-util-directive@3.2.1/node_modules/mdast-util-directive/lib/index.js
 var dl = {}.hasOwnProperty, fl = {}, pl = {}, ml = /^[^\t\n\r "#'.<=>`}]+$/, hl = /^[^\t\n\r "'<=>`}]+$/;
 function gl(e) {
 	let t = e || fl;
@@ -4493,7 +4493,7 @@ function _l(e) {
 				before: l,
 				after: "]"
 			})), l += a.move("]"), i(), t();
-		} else u || d !== 45 && d !== 95 && (De(d) || ne(d)) || (l += a.move("[]"));
+		} else u || d !== 45 && d !== 58 && d !== 95 && (j(d) || ce(d)) || (l += a.move("[]"));
 		return l += a.move(u || (d === 123 ? "{}" : "")), e.type === "containerDirective" && (s && (l += a.move("\n" + s)), l += a.move("\n" + c)), o(), l;
 	}
 	function i(e, t) {
@@ -4631,7 +4631,7 @@ function zl(e) {
 	let t = [], n = 0, r = e.indexOf("&");
 	for (; r !== -1;) {
 		let i = e.charCodeAt(r + 1);
-		(i === 35 || le(i)) && (t.push(e.slice(n, r), "&#x26;"), n = r + 1), r = e.indexOf("&", r + 1);
+		(i === 35 || ae(i)) && (t.push(e.slice(n, r), "&#x26;"), n = r + 1), r = e.indexOf("&", r + 1);
 	}
 	return t.push(e.slice(n)), t.join("");
 }
@@ -4762,7 +4762,7 @@ function nu(e) {
 		e.type === "text" && r?.type === "text" ? r.value = `${r.value ?? ""}${e.value ?? ""}` : t.push(e.type === "text" ? { ...e } : e);
 	}
 	let n = [];
-	for (let e of t) e.type === "text" && typeof e.value == "string" ? n.push(...jt(e.value)) : (nu(e), n.push(e));
+	for (let e of t) e.type === "text" && typeof e.value == "string" ? n.push(...At(e.value)) : (nu(e), n.push(e));
 	e.children = n;
 }
 var ru = /^ {0,3}(`{3,}|~{3,})/;
@@ -4790,9 +4790,9 @@ function cu() {
 		unsafe: eu,
 		handlers: {
 			...a.handlers,
-			wikiRef: (e) => At.wikiRef(e),
-			mention: (e) => At.mention(e),
-			tablerIcon: (e) => At.tablerIcon(e),
+			wikiRef: (e) => kt.wikiRef(e),
+			mention: (e) => kt.mention(e),
+			tablerIcon: (e) => kt.tablerIcon(e),
 			...Xl
 		}
 	}), (e, t) => {
@@ -4807,7 +4807,7 @@ function lu(e, t) {
 	let r = e.indexOf("#");
 	return `${r === -1 ? e : e.slice(0, r)}#${bn}${n}`;
 }
-var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
+var uu = Pe("nowoDialect", () => cu), du = Ne("wikiRef", () => ({
 	group: "inline",
 	inline: !0,
 	atom: !0,
@@ -4852,24 +4852,24 @@ var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
 			});
 		}
 	}
-})), fu = ze(du.node, (e) => (t) => {
-	let n = e.get(W.key), r = document.createElement("a");
+})), fu = Re(du.node, (e) => (t) => {
+	let n = e.get(jt.key), r = document.createElement("a");
 	r.className = "nowo-milkdown-ref", r.contentEditable = "false", r.dataset.wikiRef = t.attrs.pageId;
 	let i = Lt(t.attrs.anchor);
 	i && (r.dataset.anchor = i);
 	let a = Nt(n, "file-text");
 	a && r.append(a);
 	let o = document.createElement("span");
-	return o.className = "nowo-milkdown-ref__label", o.textContent = U(n, "ref.loading"), r.append(o), n.resolvePage(t.attrs.pageId).then((e) => {
+	return o.className = "nowo-milkdown-ref__label", o.textContent = W(n, "ref.loading"), r.append(o), n.resolvePage(t.attrs.pageId).then((e) => {
 		if (e.visible) {
 			let a = i ? n.sectionText?.(t.attrs.pageId, i) : void 0;
 			o.textContent = e.title + (i ? ` › ${a || `#${i}`}` : ""), e.url && (r.href = lu(e.url, i));
-		} else r.classList.add("nowo-milkdown-ref--hidden"), o.textContent = U(n, "ref.hidden"), r.removeAttribute("href");
+		} else r.classList.add("nowo-milkdown-ref--hidden"), o.textContent = W(n, "ref.hidden"), r.removeAttribute("href");
 	}), {
 		dom: r,
 		ignoreMutation: () => !0
 	};
-}), pu = Pe("mention", () => ({
+}), pu = Ne("mention", () => ({
 	group: "inline",
 	inline: !0,
 	atom: !0,
@@ -4902,15 +4902,15 @@ var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
 			e.addNode("mention", void 0, void 0, { handle: t.attrs.handle });
 		}
 	}
-})), mu = ze(pu.node, (e) => (t) => {
-	let n = e.get(W.key), r = String(t.attrs.handle), i = document.createElement("span");
+})), mu = Re(pu.node, (e) => (t) => {
+	let n = e.get(jt.key), r = String(t.attrs.handle), i = document.createElement("span");
 	return i.className = "nowo-milkdown-mention", i.dataset.mention = r, i.title = `@${r}`, i.textContent = `@${r}`, n.resolveUser(r).then((e) => {
 		e && (i.textContent = e);
 	}), {
 		dom: i,
 		ignoreMutation: () => !0
 	};
-}), hu = Pe("tablerIcon", () => ({
+}), hu = Ne("tablerIcon", () => ({
 	group: "inline",
 	inline: !0,
 	atom: !0,
@@ -4920,7 +4920,7 @@ var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
 		tag: "span[data-tabler]",
 		getAttrs: (e) => {
 			let t = e.dataset.tabler ?? "";
-			return kt(t) ? { name: t } : !1;
+			return Ot(t) ? { name: t } : !1;
 		}
 	}],
 	toDOM: (e) => [
@@ -4949,11 +4949,11 @@ var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
 	fu,
 	pu,
 	hu,
-	ze(hu.node, (e) => (t) => {
-		let n = e.get(W.key), r = document.createElement("span");
+	Re(hu.node, (e) => (t) => {
+		let n = e.get(jt.key), r = document.createElement("span");
 		r.className = "nowo-milkdown-tabler", r.dataset.tabler = t.attrs.name;
 		let i = String(t.attrs.name), a = () => {
-			r.replaceChildren(), r.removeAttribute("role"), r.removeAttribute("aria-label"), r.classList.add("nowo-milkdown-tabler--unknown"), r.title = U(n, "icon.unknown"), r.textContent = `:tabler-${i}:`;
+			r.replaceChildren(), r.removeAttribute("role"), r.removeAttribute("aria-label"), r.classList.add("nowo-milkdown-tabler--unknown"), r.title = W(n, "icon.unknown"), r.textContent = `:tabler-${i}:`;
 		}, o = Nt(n, i);
 		return o ? (r.setAttribute("role", "img"), r.setAttribute("aria-label", i), r.append(o), n.icons.has(i) && n.spriteUrl || tc.catalog().then((e) => {
 			e.hasIcon(i) || a();
@@ -4962,8 +4962,8 @@ var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
 			ignoreMutation: () => !0
 		};
 	})
-].flat(), _u = ze(dt.node, (e) => (t, n, r) => {
-	let i = e.get(W.key), a = document.createElement("li"), o = (e) => e.attrs.checked !== null && e.attrs.checked !== void 0;
+].flat(), _u = Re(ut.node, (e) => (t, n, r) => {
+	let i = e.get(jt.key), a = document.createElement("li"), o = (e) => e.attrs.checked !== null && e.attrs.checked !== void 0;
 	if (!o(t)) return {
 		dom: a,
 		contentDOM: a,
@@ -4971,7 +4971,7 @@ var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
 	};
 	a.className = "nowo-milkdown-task", a.dataset.itemType = "task";
 	let s = document.createElement("input");
-	s.type = "checkbox", s.className = "nowo-milkdown-task__box", s.setAttribute("aria-label", U(i, "task.toggle")), s.contentEditable = "false";
+	s.type = "checkbox", s.className = "nowo-milkdown-task__box", s.setAttribute("aria-label", W(i, "task.toggle")), s.contentEditable = "false";
 	let c = document.createElement("div");
 	c.className = "nowo-milkdown-task__content";
 	let l = (e) => {
@@ -5018,10 +5018,10 @@ var uu = Fe("nowoDialect", () => cu), du = Pe("wikiRef", () => ({
 function bu(e, t) {
 	let n = 0;
 	for (let [r, i] of vu) e.querySelectorAll(r).forEach((e) => {
-		e.getAttribute("aria-label") || e.textContent?.trim() || (e.setAttribute("aria-label", U(t, i)), e.tagName !== "BUTTON" && e.tagName !== "INPUT" && !e.getAttribute("role") && e.setAttribute("role", "button"), n++);
+		e.getAttribute("aria-label") || e.textContent?.trim() || (e.setAttribute("aria-label", W(t, i)), e.tagName !== "BUTTON" && e.tagName !== "INPUT" && !e.getAttribute("role") && e.setAttribute("role", "button"), n++);
 	});
 	return e.querySelectorAll("button, [role=\"button\"]").forEach((e) => {
-		yu(e) || (e.setAttribute("aria-label", U(t, "editor.button")), n++);
+		yu(e) || (e.setAttribute("aria-label", W(t, "editor.button")), n++);
 	}), n;
 }
 function xu(e, t) {
@@ -5094,7 +5094,7 @@ function ku(e, t) {
 	}), l || n.icons.length > 0 || r.catalogUrl) {
 		let e = Pt(r) ? [{
 			id: Du,
-			label: U(r, "icon.browse"),
+			label: W(r, "icon.browse"),
 			glyph: "search"
 		}] : [];
 		o.push({
@@ -5133,7 +5133,7 @@ function ku(e, t) {
 				if (n.id === "__browse_icons") {
 					let n = e.state.doc.textBetween(t.from, t.to).replace(/^:/, "");
 					e.dispatch(e.state.tr.delete(t.from, t.to)), ic(e, r, n);
-				} else n.id.startsWith("tabler-") && kt(n.id.slice(7)) ? Eu(e, t, e.state.schema.nodes.tablerIcon, { name: n.id.slice(7) }) : e.dispatch(e.state.tr.insertText(n.id, t.from, t.to).scrollIntoView());
+				} else n.id.startsWith("tabler-") && Ot(n.id.slice(7)) ? Eu(e, t, e.state.schema.nodes.tablerIcon, { name: n.id.slice(7) }) : e.dispatch(e.state.tr.insertText(n.id, t.from, t.to).scrollIntoView());
 			}
 		});
 	}
@@ -5159,11 +5159,11 @@ function Au(e, t, n) {
 	}, a = (e, t) => ({
 		item: {
 			id: e,
-			label: U(n, `slash.${e}`),
+			label: W(n, `slash.${e}`),
 			...n.menuIcons ? { glyph: nn(e) } : {}
 		},
 		run: t
-	}), o = (e, t) => i((n) => ge(r(n)[e], t)(n.state, n.dispatch)), c = (e) => (t) => t.dispatch(t.state.tr.insertText(e)), l = (e, t) => i((n) => Te(r(n).containerDirective, {
+	}), o = (e, t) => i((n) => ge(r(n)[e], t)(n.state, n.dispatch)), c = (e) => (t) => t.dispatch(t.state.tr.insertText(e)), l = (e, t) => i((n) => we(r(n).containerDirective, {
 		name: e,
 		label: "",
 		attributes: qt(t)
@@ -5188,15 +5188,15 @@ function Au(e, t, n) {
 				}
 			}
 		}),
-		a("quote", i((e) => Te(r(e).blockquote)(e.state, e.dispatch))),
+		a("quote", i((e) => we(r(e).blockquote)(e.state, e.dispatch))),
 		a("code", o("code_block", { language: "" })),
-		a("table", () => e.get(N).call(s.key, {
+		a("table", () => e.get(M).call(s.key, {
 			row: 3,
 			col: 3
 		})),
 		a("divider", (e) => e.dispatch(e.state.tr.replaceSelectionWith(r(e).hr.create()).scrollIntoView())),
 		a("callout", l("callout", { type: "info" })),
-		a("details", l("details", { summary: U(n, "directive.summary") }))
+		a("details", l("details", { summary: W(n, "directive.summary") }))
 	];
 	t.features.includes("mermaid") && u.push(a("mermaid", o("code_block", { language: "mermaid" }))), t.features.includes("math") && u.push(a("math", o("code_block", { language: "LaTeX" }))), t.suggestions["[["] && u.push(a("page_link", t.features.includes("link_picker") ? (e) => n.openLinkPicker ? n.openLinkPicker(e, { tab: "page" }) : c("[[")(e) : c("[["))), t.suggestions["@"] && u.push(a("mention", c("@")));
 	let d = n.pickFiles;
@@ -5316,17 +5316,17 @@ async function Bu(e, t, n, r, i, a = Ru, o = () => void 0, s = "card") {
 	}
 }
 // src/Resources/assets/src/plugins/file-drop.ts
-var Vu = new I("nowo-milkdown-file-drop"), Hu = 0, Uu = (e) => !!e && ((e.files?.length ?? 0) > 0 || Array.from(e.types ?? []).includes("Files"));
+var Vu = new L("nowo-milkdown-file-drop"), Hu = 0, Uu = (e) => !!e && ((e.files?.length ?? 0) > 0 || Array.from(e.types ?? []).includes("Files"));
 function Wu(e, t) {
 	let n = document.createElement("span");
 	n.className = "nowo-milkdown-upload", n.contentEditable = "false", n.dataset.state = "waiting", n.setAttribute("aria-hidden", "true");
 	let r = document.createElement("span");
 	r.className = "nowo-milkdown-upload__name", r.textContent = t;
 	let i = document.createElement("span");
-	return i.className = "nowo-milkdown-upload__progress", i.textContent = U(e, "upload.waiting"), n.append(r, i), n;
+	return i.className = "nowo-milkdown-upload__progress", i.textContent = W(e, "upload.waiting"), n.append(r, i), n;
 }
 function Gu(e) {
-	let { runtime: t, announce: n } = e, r = /* @__PURE__ */ new Map(), i = new F({
+	let { runtime: t, announce: n } = e, r = /* @__PURE__ */ new Map(), i = new P({
 		key: Vu,
 		state: {
 			init: () => O.empty,
@@ -5367,7 +5367,7 @@ function Gu(e) {
 		let i = document.createElement("span");
 		i.className = "nowo-milkdown-upload__message", i.textContent = e;
 		let o = document.createElement("button");
-		return o.type = "button", o.className = "nowo-milkdown-upload__dismiss", o.setAttribute("aria-label", U(t, "upload.dismiss")), o.textContent = "×", o.addEventListener("click", (e) => {
+		return o.type = "button", o.className = "nowo-milkdown-upload__dismiss", o.setAttribute("aria-label", W(t, "upload.dismiss")), o.textContent = "×", o.addEventListener("click", (e) => {
 			e.preventDefault(), n(), a?.focus();
 		}), r.append(i, o), r;
 	}, c = (e, t) => {
@@ -5401,7 +5401,7 @@ function Gu(e) {
 				id: a.id,
 				pos: f,
 				index: a.index,
-				message: U(t, d, { name: a.file.name })
+				message: W(t, d, { name: a.file.name })
 			} }), i.dispatch(p);
 		}
 	}
@@ -5439,10 +5439,10 @@ function Gu(e) {
 	};
 }
 // src/Resources/assets/src/plugins/insert-button.ts
-var Ku = new I("nowo-milkdown-insert-button");
+var Ku = new L("nowo-milkdown-insert-button");
 function qu(e) {
 	let { selection: t } = e.state;
-	if (!t.empty || !(t instanceof L)) return null;
+	if (!t.empty || !(t instanceof R)) return null;
 	let n = t.$from;
 	return n.depth !== 1 || n.parent.type.name !== "paragraph" || n.parent.content.size !== 0 ? null : n.before(1);
 }
@@ -5452,7 +5452,7 @@ var Ju = class {
 	host;
 	target = null;
 	constructor(e, t) {
-		this.view = e, this.host = e.dom.closest(".nowo-milkdown") ?? document.body, this.button = document.createElement("button"), this.button.type = "button", this.button.tabIndex = -1, this.button.className = "nowo-milkdown-insert-button", this.button.setAttribute("aria-label", U(t, "insert.button")), this.button.textContent = "+", this.button.hidden = !0, this.button.addEventListener("mousedown", (e) => e.preventDefault()), this.button.addEventListener("click", () => this.insert()), this.host.append(this.button), e.dom.addEventListener("focus", this.refresh), e.dom.addEventListener("blur", this.refresh), this.update(e);
+		this.view = e, this.host = e.dom.closest(".nowo-milkdown") ?? document.body, this.button = document.createElement("button"), this.button.type = "button", this.button.tabIndex = -1, this.button.className = "nowo-milkdown-insert-button", this.button.setAttribute("aria-label", W(t, "insert.button")), this.button.textContent = "+", this.button.hidden = !0, this.button.addEventListener("mousedown", (e) => e.preventDefault()), this.button.addEventListener("click", () => this.insert()), this.host.append(this.button), e.dom.addEventListener("focus", this.refresh), e.dom.addEventListener("blur", this.refresh), this.update(e);
 	}
 	update(e) {
 		this.target = e.editable && e.hasFocus() ? qu(e) : null;
@@ -5469,15 +5469,15 @@ var Ju = class {
 		if (this.target === null || !e.editable) return;
 		e.focus();
 		let t = this.target + 1;
-		e.dispatch(e.state.tr.setSelection(L.create(e.state.doc, t)).insertText("/", t).scrollIntoView());
+		e.dispatch(e.state.tr.setSelection(R.create(e.state.doc, t)).insertText("/", t).scrollIntoView());
 	}
 	refresh = () => this.update(this.view);
 	destroy() {
 		this.view.dom.removeEventListener("focus", this.refresh), this.view.dom.removeEventListener("blur", this.refresh), this.button.remove();
 	}
-}, Yu = B((e) => new F({
+}, Yu = V((e) => new P({
 	key: Ku,
-	view: (t) => new Ju(t, e.get(W.key))
+	view: (t) => new Ju(t, e.get(jt.key))
 })), Xu = "stable_heading_ids", Zu = [
 	1,
 	2,
@@ -5495,7 +5495,7 @@ function Qu(e, t) {
 var $u = (e) => bn + (gn(e.attrs.id) || yn(e.textContent));
 function ed(e) {
 	return (t) => {
-		let n = e(t), r = () => t.get(W.key).features.has(Xu);
+		let n = e(t), r = () => t.get(jt.key).features.has(Xu);
 		return {
 			...n,
 			parseDOM: Zu.map((e) => ({
@@ -5508,7 +5508,7 @@ function ed(e) {
 			toDOM: (e) => [
 				`h${e.attrs.level}`,
 				{
-					...t.get(tt.key)(e),
+					...t.get(et.key)(e),
 					id: $u(e)
 				},
 				0
@@ -5575,7 +5575,7 @@ function ud(e, t) {
 		status: i,
 		announce: (e, n, r = !1, l = !1) => {
 			c();
-			let u = U(t, e, n);
+			let u = W(t, e, n);
 			(r ? a : i).textContent = u, r || (a.textContent = ""), l && !r && (s = u, o = setTimeout(c, ad));
 		}
 	};
@@ -5616,7 +5616,7 @@ async function fd(e, t = {}) {
 	};
 	if (r.features.includes("link_picker") && !r.readonly) {
 		let t = r.suggestions["[["], n = t && Ys(t) ? t : null;
-		o.linkPickerPages = n !== null, o.openLinkPicker = (t, i, a) => void import("./chunks/link-DOMpnceF.js").then((s) => s.openLinkPicker(t, o, {
+		o.linkPickerPages = n !== null, o.openLinkPicker = (t, i, a) => void import("./chunks/link-CkKQL05F.js").then((s) => s.openLinkPicker(t, o, {
 			root: e,
 			candidatesUrl: n,
 			sectionsUrl: r.linkSections,
@@ -5626,7 +5626,7 @@ async function fd(e, t = {}) {
 	}
 	e.classList.add("nowo-milkdown"), e.dataset.theme = r.theme, e.style.setProperty("--nowo-milkdown-min-height", r.minHeight), n.hidden = !0, n.value = od(n.value);
 	let { bar: s, surface: c, status: l, announce: u } = ud(e, o);
-	r.version && e.insertBefore((await import("./chunks/version-C-f4sxlw.js")).versionBanner(e, r.version, o), s);
+	r.version && e.insertBefore((await import("./chunks/version-vTwRPReb.js")).versionBanner(e, r.version, o), s);
 	let d = ld(n), f = n.value;
 	r.upload && (r.upload.hostSchemes = r.hostSchemes);
 	let p = Gu({
@@ -5649,18 +5649,18 @@ async function fd(e, t = {}) {
 		root: c,
 		defaultValue: f
 	}), _ = g.editor;
-	await _.remove(Xe);
-	let v = r.collaboration ? await import("./chunks/collab-0zyoHnyk.js") : null, y = r.features.includes("context_menu") ? await import("./chunks/context-menu-DSlnxzo6.js") : null, b = r.features.includes("block_actions") ? await import("./chunks/block-actions-MbtUG4cB.js") : null, x = r.features.includes("colors") ? await import("./chunks/colors-B98wW9Pd.js").then((e) => e.t) : null, S = r.features.includes("markdown_clipboard") ? await import("./chunks/markdown-clipboard-D82atQO8.js") : null, C = r.comments ? await import("./chunks/comments-CCoTusnt.js") : null, w = null, T = null, E = r.comments ? {
+	await _.remove(Ye);
+	let v = r.collaboration ? await import("./chunks/collab-8-64aq0B.js") : null, y = r.features.includes("context_menu") ? await import("./chunks/context-menu-D--YkXCY.js") : null, b = r.features.includes("block_actions") ? await import("./chunks/block-actions-DGS4EPcT.js") : null, x = r.features.includes("colors") ? await import("./chunks/colors-CUbAeFQg.js").then((e) => e.t) : null, S = r.features.includes("markdown_clipboard") ? await import("./chunks/markdown-clipboard-puSFYZMr.js") : null, C = r.comments ? await import("./chunks/comments-BkE96oZt.js") : null, w = null, T = null, E = r.comments ? {
 		root: e,
 		announce: (e, t) => u(e, t),
 		yjs: () => w,
 		canCreate: r.comments.canCreate
 	} : null;
 	_.config((e) => {
-		if (e.set(W.key, o), e.set(at.key, (e) => bn + yn(e.textContent)), e.update(ut.key, ed), e.update(ve, (e) => ({
+		if (e.set(jt.key, o), e.set(it.key, (e) => bn + yn(e.textContent)), e.update(lt.key, ed), e.update(ve, (e) => ({
 			...e,
 			attributes: {
-				...Su(r.label || U(o, "editor.label"), d?.id ?? null, r.readonly),
+				...Su(r.label || W(o, "editor.label"), d?.id ?? null, r.readonly),
 				id: `nowo-milkdown-${++id}`
 			}
 		})), e.update(Jn.key, (e) => ({
@@ -5681,64 +5681,64 @@ async function fd(e, t = {}) {
 				transformPasted: (t, n, i) => S.cleanPasted(e.transformPasted ? e.transformPasted(t, n, i) : t, r.hostSchemes)
 			}));
 		}
-	}).use(W).use(gu).use(yc).use(mn).use(_u).use(sc).use(dn((e) => ku(e, {
+	}).use(jt).use(gu).use(yc).use(mn).use(_u).use(sc).use(dn((e) => ku(e, {
 		options: r,
 		runtime: o,
 		remember: i.remember,
 		rememberUser: a.remember
-	}))).use(pn).use(B(() => p.plugin)), r.mentionDisplay === "name" && _.use(mu);
+	}))).use(pn).use(V(() => p.plugin)), r.mentionDisplay === "name" && _.use(mu);
 	let D = Object.keys(r.hostSchemes).length > 0;
 	(D || r.features.includes("image_block")) && _.use(fn), D && _.use(cn), r.features.includes("image_block") && _.use(ln), r.features.includes("insert_button") && !r.readonly && _.use(Yu);
-	let ee = !1, te = !1, ne = () => void 0;
-	v && _.use(v.collab).use(B(() => v.waitPlugin(() => ee, () => ne()))), y && _.use(y.contextMenuPlugin), b && _.use(b.blockActionsPlugin(r.features.includes("block_drag"))), x && _.use(x.colorMenuPlugin), S && _.use(S.markdownClipboardPlugin((e, t) => u(e, {}, t, !0))), _.use((await import("./chunks/heading-ids-C62BgA81.js")).headingIdsPlugin), r.features.includes("stable_heading_ids") && _.use((await import("./chunks/heading-stable-ids-BYV2CJ4D.js")).stableIdsPlugin), o.openLinkPicker && _.use((await import("./chunks/link-trigger-BH3F4KSf.js")).linkTriggerPlugin), C && E && C.useComments(_, E, () => T), await Is(g, r, o);
-	let re = (e) => e;
+	let O = !1, ee = !1, te = () => void 0;
+	v && _.use(v.collab).use(V(() => v.waitPlugin(() => O, () => te()))), y && _.use(y.contextMenuPlugin), b && _.use(b.blockActionsPlugin(r.features.includes("block_drag"))), x && _.use(x.colorMenuPlugin), S && _.use(S.markdownClipboardPlugin((e, t) => u(e, {}, t, !0))), _.use((await import("./chunks/heading-ids-kD5Ox_mg.js")).headingIdsPlugin), r.features.includes("stable_heading_ids") && _.use((await import("./chunks/heading-stable-ids-CQmUVnb9.js")).stableIdsPlugin), o.openLinkPicker && _.use((await import("./chunks/link-trigger-BU-HVRq8.js")).linkTriggerPlugin), C && E && C.useComments(_, E, () => T), await Is(g, r, o);
+	let ne = (e) => e;
 	g.on((e) => e.markdownUpdated((e, t) => {
-		let r = re(t);
+		let r = ne(t);
 		r !== null && n.value !== r && (n.value = r, n.dispatchEvent(new Event("input", { bubbles: !0 })), n.dispatchEvent(new Event("change", { bubbles: !0 })));
-	})), (r.readonly || v) && g.setReadonly(!0), await g.create(), ee = v !== null;
-	let O = () => g.getMarkdown(), ie = () => {
-		let e = re(O());
+	})), (r.readonly || v) && g.setReadonly(!0), await g.create(), O = v !== null;
+	let re = () => g.getMarkdown(), k = () => {
+		let e = ne(re());
 		e !== null && (n.value = e);
-	}, k = n.form;
-	k?.addEventListener("submit", ie, !0), k?.addEventListener("formdata", ie, !0);
-	let ae = () => {
-		ee ? (te = !0, c.focus({ preventScroll: !0 })) : _.action((e) => e.get(P).focus());
+	}, A = n.form;
+	A?.addEventListener("submit", k, !0), A?.addEventListener("formdata", k, !0);
+	let ie = () => {
+		O ? (ee = !0, c.focus({ preventScroll: !0 })) : _.action((e) => e.get(N).focus());
 	};
-	d?.addEventListener("click", ae);
-	let oe = xu(c, o), A = o.topBar ? (await import("./chunks/top-bar-DAmPbr66.js")).watchTopBar(c, e, o.topBar, o, {
+	d?.addEventListener("click", ie);
+	let ae = xu(c, o), oe = o.topBar ? (await import("./chunks/top-bar-DkNzJlXi.js")).watchTopBar(c, e, o.topBar, o, {
 		run: (e) => _.action(e),
-		focusEditor: () => _.action((e) => e.get(P).focus())
-	}) : () => void 0, se = (e) => {
+		focusEditor: () => _.action((e) => e.get(N).focus())
+	}) : () => void 0, j = (e) => {
 		if (Pt(o)) {
 			ic(e, o);
 			return;
 		}
 		let { $from: t } = e.state.selection, n = t.parent.textBetween(0, t.parentOffset, void 0, "￼");
 		e.dispatch(e.state.tr.insertText(n === "" || /\s$/.test(n) ? ":" : " :")), e.focus();
-	}, ce = !!(r.suggestions[":"] || Pt(o));
-	if (m && r.actionBarInsert.includes("file") && dd(s, U(o, "upload.button"), () => _.action((e) => h(e.get(P))), r.toolbarIcons ? "file-upload" : null), ce && !r.readonly && r.actionBarInsert.includes("icon") && dd(s, U(o, "icon.button"), () => _.action((e) => se(e.get(P))), r.toolbarIcons ? "icons" : null), r.features.includes("insert_menu") && !r.readonly) {
+	}, se = !!(r.suggestions[":"] || Pt(o));
+	if (m && r.actionBarInsert.includes("file") && dd(s, W(o, "upload.button"), () => _.action((e) => h(e.get(N))), r.toolbarIcons ? "file-upload" : null), se && !r.readonly && r.actionBarInsert.includes("icon") && dd(s, W(o, "icon.button"), () => _.action((e) => j(e.get(N))), r.toolbarIcons ? "icons" : null), r.features.includes("insert_menu") && !r.readonly) {
 		let e = [];
 		m && e.push({
 			id: "file",
-			label: U(o, "menu.insert_file"),
+			label: W(o, "menu.insert_file"),
 			run: (e) => h(e)
-		}), ce && e.push({
+		}), se && e.push({
 			id: "icon",
-			label: U(o, "slash.icon"),
-			run: se,
+			label: W(o, "slash.icon"),
+			run: j,
 			inline: !0
 		}), _.action((t) => o.insert.push(...sn(Au(t, r, o), e)));
 	}
 	s.childElementCount || s.remove();
-	let le = null, ue = () => void 0, j = null;
+	let ce = null, le = () => void 0, ue = null;
 	if (v && r.collaboration) {
 		e.dataset.collab = "connecting", e.setAttribute("aria-busy", "true");
 		let t = r.collaboration.topic, i = v, a = [...s.querySelectorAll("button")];
 		a.forEach((e) => e.disabled = !0);
-		let d = O(), p = !1;
-		re = (e) => ee ? null : p && e === d ? f : e;
+		let d = re(), p = !1;
+		ne = (e) => O ? null : p && e === d ? f : e;
 		let m = null, h = (e) => {
-			if (!ee) return;
+			if (!O) return;
 			e.preventDefault(), e.stopImmediatePropagation();
 			let t = e.submitter ?? null;
 			m = {
@@ -5748,18 +5748,18 @@ async function fd(e, t = {}) {
 			}, u("collab.save_waiting", {});
 		}, y = () => {
 			let e = m;
-			if (m = null, !e || !k?.isConnected) return;
+			if (m = null, !e || !A?.isConnected) return;
 			let { submitter: t, name: n, value: r } = e;
-			if (t?.isConnected && !t.disabled && t.form === k) {
-				k.requestSubmit(t);
+			if (t?.isConnected && !t.disabled && t.form === A) {
+				A.requestSubmit(t);
 				return;
 			}
 			let i = null;
-			n && (i = document.createElement("input"), i.type = "hidden", i.name = n, i.value = r, k.append(i)), k.requestSubmit(), i?.remove();
+			n && (i = document.createElement("input"), i.type = "hidden", i.name = n, i.value = r, A.append(i)), A.requestSubmit(), i?.remove();
 		};
-		k?.addEventListener("submit", h, !0), c.setAttribute("tabindex", "-1");
+		A?.addEventListener("submit", h, !0), c.setAttribute("tabindex", "-1");
 		let b = () => {
-			te = !0, c.focus({ preventScroll: !0 });
+			ee = !0, c.focus({ preventScroll: !0 });
 		};
 		c.addEventListener("pointerdown", b);
 		let x = (e) => {
@@ -5773,61 +5773,61 @@ async function fd(e, t = {}) {
 		let T = () => {
 			c.removeEventListener("pointerdown", b), S.forEach((e) => c.removeEventListener(e, x, !0));
 		}, E = null, D = (e) => {
-			E || (E = document.createElement("div"), E.className = "nowo-milkdown__notice", E.setAttribute("role", "alert"), l.before(E)), E.textContent = U(o, e);
-		}, ie = () => {
+			E || (E = document.createElement("div"), E.className = "nowo-milkdown__notice", E.setAttribute("role", "alert"), l.before(E)), E.textContent = W(o, e);
+		}, k = () => {
 			if (e.querySelector(".nowo-milkdown__reload")) return;
 			let t = document.createElement("button");
-			t.type = "button", t.className = "nowo-milkdown__reload", t.textContent = U(o, "collab.reload"), t.addEventListener("click", () => i.page.reload()), l.after(t);
-		}, oe = n.defaultValue === "" ? f : od(n.defaultValue), A = v.startCollaboration(_, r.collaboration, oe, {
+			t.type = "button", t.className = "nowo-milkdown__reload", t.textContent = W(o, "collab.reload"), t.addEventListener("click", () => i.page.reload()), l.after(t);
+		}, ae = n.defaultValue === "" ? f : od(n.defaultValue), oe = v.startCollaboration(_, r.collaboration, ae, {
 			onStatus: (t) => {
 				e.dataset.collab = t, t === "online" && (p = !1, E?.remove(), E = null), t === "standalone" ? (p = !0, l.textContent = "", D("collab.standalone")) : u(`collab.${t}`, {});
 			},
 			onReloadPaused: () => {
-				u("collab.reset_paused", {}), ie();
+				u("collab.reset_paused", {}), k();
 			},
 			onReplaced: () => {
-				e.dataset.collab = "standalone", p = !0, l.textContent = "", D("collab.replaced"), ie();
+				e.dataset.collab = "standalone", p = !0, l.textContent = "", D("collab.replaced"), k();
 			},
 			onReady: () => {
-				ee = !1, g.setReadonly(r.readonly), e.removeAttribute("aria-busy"), a.forEach((e) => e.disabled = !1), T();
-				let t = (e) => !e || e === document.body || e === c, n = te && (t(document.activeElement) || c.contains(document.activeElement));
-				te = !1, window.setTimeout(() => {
-					c.removeAttribute("tabindex"), n && t(document.activeElement) && ae(), y();
+				O = !1, g.setReadonly(r.readonly), e.removeAttribute("aria-busy"), a.forEach((e) => e.disabled = !1), T();
+				let t = (e) => !e || e === document.body || e === c, n = ee && (t(document.activeElement) || c.contains(document.activeElement));
+				ee = !1, window.setTimeout(() => {
+					c.removeAttribute("tabindex"), n && t(document.activeElement) && ie(), y();
 				}, 0);
 			},
-			isUntouched: () => O() === d
+			isUntouched: () => re() === d
 		});
-		ne = A.edited, le = A.provider, j = A.ready, C && (w = v.yjsAnchors(() => _.action((e) => e.get(P).state)));
-		let se = le, ce = (e, t) => {
-			let n = k?.querySelector(`input[name="${e}"]`) ?? null;
-			t === null ? n?.remove() : (n || (n = document.createElement("input"), n.type = "hidden", n.name = e, k?.append(n)), n.value = t);
+		te = oe.edited, ce = oe.provider, ue = oe.ready, C && (w = v.yjsAnchors(() => _.action((e) => e.get(N).state)));
+		let j = ce, se = (e, t) => {
+			let n = A?.querySelector(`input[name="${e}"]`) ?? null;
+			t === null ? n?.remove() : (n || (n = document.createElement("input"), n.type = "hidden", n.name = e, A?.append(n)), n.value = t);
 		}, de = () => {
-			se.flush(!0);
-			let e = se.status === "online" && A.bound();
-			ce(td, e ? t : null);
-			let n = e ? se.includedSeq : null;
-			ce(nd, n === null ? null : String(n)), ce(rd, A.bound() ? se.epoch : null);
+			j.flush(!0);
+			let e = j.status === "online" && oe.bound();
+			se(td, e ? t : null);
+			let n = e ? j.includedSeq : null;
+			se(nd, n === null ? null : String(n)), se(rd, oe.bound() ? j.epoch : null);
 		};
-		k?.addEventListener("submit", de, !0);
-		let M = () => se.flush();
-		c.addEventListener("focusout", M), ue = () => {
-			k?.removeEventListener("submit", h, !0), c.removeEventListener("pointerdown", b), k?.removeEventListener("submit", de, !0), c.removeEventListener("focusout", M), A.stop();
+		A?.addEventListener("submit", de, !0);
+		let fe = () => j.flush();
+		c.addEventListener("focusout", fe), le = () => {
+			A?.removeEventListener("submit", h, !0), c.removeEventListener("pointerdown", b), A?.removeEventListener("submit", de, !0), c.removeEventListener("focusout", fe), oe.stop();
 		};
 	}
-	j && await j;
-	let de = !1, M = C && E ? C.commentsApi(_, E, () => T, () => !de) : void 0;
-	M && E?.canCreate && (o.comment = M.start);
-	let fe = () => void 0, pe = r.comments;
-	if (M && C && pe?.url && pe.panel !== "none") {
-		let t = pe.url, { mountThreadPanel: n } = await import("./chunks/thread-ui-B0LJXJBz.js"), i = n({
+	ue && await ue;
+	let de = !1, fe = C && E ? C.commentsApi(_, E, () => T, () => !de) : void 0;
+	fe && E?.canCreate && (o.comment = fe.start);
+	let pe = () => void 0, me = r.comments;
+	if (fe && C && me?.url && me.panel !== "none") {
+		let t = me.url, { mountThreadPanel: n } = await import("./chunks/thread-ui-CXdn-hd3.js"), i = n({
 			root: e,
 			surface: c,
 			options: {
-				...pe,
+				...me,
 				url: t
 			},
 			runtime: o,
-			api: () => M,
+			api: () => fe,
 			announce: u,
 			tops: () => C.threadTops(_, c),
 			hubUrl: r.collaboration?.hubUrl ?? null
@@ -5837,20 +5837,20 @@ async function fd(e, t = {}) {
 			open: (e) => i.open(e),
 			refresh: (e) => i.refresh(e),
 			mount: (e) => i.mount(e)
-		}, fe = () => i.destroy();
+		}, pe = () => i.destroy();
 	}
 	return {
 		root: e,
 		textarea: n,
 		options: r,
 		builder: g,
-		provider: le,
-		...M ? { comments: M } : {},
-		getMarkdown: O,
-		setMarkdown: (e) => _.action(Le(od(e))),
-		focus: ae,
+		provider: ce,
+		...fe ? { comments: fe } : {},
+		getMarkdown: re,
+		setMarkdown: (e) => _.action(Ie(od(e))),
+		focus: ie,
 		destroy: async () => {
-			de = !0, fe(), oe(), A(), ue(), k?.removeEventListener("submit", ie, !0), k?.removeEventListener("formdata", ie, !0), d?.removeEventListener("click", ae), await g.destroy(), e.querySelectorAll(".nowo-milkdown__version, .nowo-milkdown__actions, .nowo-milkdown__surface, .nowo-milkdown__status, .nowo-milkdown__alert, .nowo-milkdown__notice, .nowo-milkdown__reload").forEach((e) => e.remove()), n.hidden = !1;
+			de = !0, pe(), ae(), oe(), le(), A?.removeEventListener("submit", k, !0), A?.removeEventListener("formdata", k, !0), d?.removeEventListener("click", ie), await g.destroy(), e.querySelectorAll(".nowo-milkdown__version, .nowo-milkdown__actions, .nowo-milkdown__surface, .nowo-milkdown__status, .nowo-milkdown__alert, .nowo-milkdown__notice, .nowo-milkdown__reload").forEach((e) => e.remove()), n.hidden = !1;
 		}
 	};
 }
@@ -5907,7 +5907,7 @@ function vd(e) {
 	let n = t.__nowoScriptBannerNames;
 	return n.has(e) ? !0 : (n.add(e), !1);
 }
-_d("milkdown-editor", { buildTime: "2026-12-01 12:36 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
+_d("milkdown-editor", { buildTime: "2026-12-07 08:20 UTC" }).scriptLoaded(), bs(import.meta.url.replace(/[^/]*$/, ""));
 var yd = "[data-nowo-milkdown-options]", bd = /* @__PURE__ */ new WeakMap();
 function xd(e) {
 	let t = bd.get(e);
