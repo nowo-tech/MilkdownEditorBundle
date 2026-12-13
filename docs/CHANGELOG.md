@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file. The format foll
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.19.2] - 2026-12-13](#1192---2026-12-13)
 - [[1.19.1] - 2026-11-26](#1191---2026-11-26)
 - [[1.19.0] - 2026-11-23](#1190---2026-11-23)
 - [[1.18.2] - 2026-11-20](#1182---2026-11-20)
@@ -39,8 +40,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.19.2] - 2026-12-13
+
 ### Changed
 
+- Assets: rebuilt with Vite 8.4.0 (rolldown 1.3.4); the bundled @codemirror/view moves from 6.43.15 to 6.44.2 (style-mod 4.1.5) and the lazy chunks in src/Resources/public/chunks/ are re-split (262 → 242 files, new hashed names). No editor API or option change.
 - PHP 8.6: `composer.json` allows PHP below 8.7 (was below 8.6). CI adds a forward-compatibility workflow with a
   PHP 8.6 cell and a Symfony 8.2 cell (stable Symfony 8.2.0).
 - Demo: Symfony 8.2.
