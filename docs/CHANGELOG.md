@@ -40,6 +40,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- Dependency updates (2026-12): @milkdown/crepe, kit and plugin-collab 7.25.0, mdast-util-directive 3.2.1, @types/node 26.6.11; committed asset build rebuilt. No editor API or option change.
+
 ## [1.19.2] - 2026-12-13
 
 ### Changed
