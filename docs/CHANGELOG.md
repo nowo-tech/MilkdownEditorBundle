@@ -58,7 +58,9 @@ All notable changes to this project are documented in this file. The format foll
   origin are dropped, and the editor shows a link card when a frame URL is on `location.origin` (a same-origin frame
   could lift its sandbox). Ids are 1 to 128 characters, checked before the pattern, and never only dots; `{id}` only in
   the template's path or query; patterns refuse nested quantifiers, `\s` and `{,n}`; the editor's `createEditor({embeds})`
-  applies the same pattern checks; an id the browser cannot encode drops the embed.
+  applies the same pattern checks; an id the browser cannot encode drops the embed. Patterns hold at most 2 unbounded
+  quantifiers (`*`, `+`, `{n,}`; chained ones backtrack polynomially) and ports are written without leading zeros (audit
+  ZLN-v); SECURITY covers open redirects to the host's origin and the proxy dependency of the request-origin filter.
 
 ### Changed
 

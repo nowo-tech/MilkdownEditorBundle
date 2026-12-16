@@ -3061,25 +3061,26 @@ var ys = "embed", bs = [
 	"21/9",
 	"9/16",
 	"3/4"
-], xs = "allow-scripts allow-same-origin allow-presentation", Ss = /^[a-z][a-z0-9-]{0,40}$/, Cs = /^https:\/\/[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?\/[^\s"'<>\\^`{}|]*$/i, ws = /^[\x20-\x7e]{1,300}$/, Ts = "dDwW./-_~+?*()[]{}|^$\\=&%:";
+], xs = "allow-scripts allow-same-origin allow-presentation", Ss = /^[a-z][a-z0-9-]{0,40}$/, Cs = /^https:\/\/[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?\/[^\s"'<>\\^`{}|]*$/i, ws = /^[\x20-\x7e]{1,300}$/, Ts = "dDwW./-_~+?*()[]{}|^$\\=&%:";
 function Es(e) {
-	let t = !1, n = 0, r = !1, i = !1, a = [], o = (e) => {
-		e && a.length > 0 && (a[a.length - 1] = !0);
+	let t = !1, n = 0, r = !1, i = !1, a = 0, o = [], s = (e) => {
+		e && o.length > 0 && (o[o.length - 1] = !0);
 	};
-	for (let s = 0; s < e.length; s++) {
-		let c = e[s];
-		if (t) t = c !== "]";
-		else if (c === "[") t = !0;
-		else if (c === "(") a.push(!1), (e[s + 1] !== "?" || e.startsWith("(?<id>", s)) && n++, e[s + 1] === "?" && s++;
-		else if (c === ")") {
-			let t = a.pop() ?? !1, n = e[s + 1] ?? "", r = n === "*" || n === "+" || n === "{";
-			i ||= t && r, o(t || r || n === "?");
-		} else c === "|" ? (r ||= a.length === 0, o(!0)) : (c === "*" || c === "+" || c === "?" || c === "{") && o(!0);
+	for (let c = 0; c < e.length; c++) {
+		let l = e[c];
+		if (t) t = l !== "]";
+		else if (l === "[") t = !0;
+		else if (l === "(") o.push(!1), (e[c + 1] !== "?" || e.startsWith("(?<id>", c)) && n++, e[c + 1] === "?" && c++;
+		else if (l === ")") {
+			let t = o.pop() ?? !1, n = e[c + 1] ?? "", r = n === "*" || n === "+" || n === "{";
+			i ||= t && r, s(t || r || n === "?");
+		} else l === "|" ? (r ||= o.length === 0, s(!0)) : (l === "*" || l === "+" || l === "?" || l === "{") && ((l === "*" || l === "+" || /^\{\d+,\}/.test(e.slice(c))) && a++, s(!0));
 	}
 	return {
 		groups: n,
 		alternation: r,
-		nested: i
+		nested: i,
+		unbounded: a
 	};
 }
 function Ds(e, t) {
@@ -3087,8 +3088,8 @@ function Ds(e, t) {
 	for (let [, t] of e.matchAll(/\\([\s\S]?)/g)) if (!t || !Ts.includes(t)) return null;
 	let n = e.replace(/\\[\s\S]/g, "");
 	if (/\((?!\?:|\?<id>)\?/.test(n) || /\(\*|\[:|\[\]|\[\^\]|\{,/.test(n)) return null;
-	let { groups: r, alternation: i, nested: a } = Es(n);
-	if (a || t === "match" && (!e.startsWith("^https://") || r !== 1 || i) || t === "id" && r !== 0) return null;
+	let { groups: r, alternation: i, nested: a, unbounded: o } = Es(n);
+	if (a || o > 2 || t === "match" && (!e.startsWith("^https://") || r !== 1 || i) || t === "id" && r !== 0) return null;
 	try {
 		return new RegExp(t === "id" ? `^(?:${e})$` : e);
 	} catch {
@@ -5714,7 +5715,7 @@ function xd(e) {
 	let n = t.__nowoScriptBannerNames;
 	return n.has(e) ? !0 : (n.add(e), !1);
 }
-bd("milkdown-editor", { buildTime: "2026-12-16 18:52 UTC" }).scriptLoaded(), Ro(import.meta.url.replace(/[^/]*$/, ""));
+bd("milkdown-editor", { buildTime: "2026-12-16 19:06 UTC" }).scriptLoaded(), Ro(import.meta.url.replace(/[^/]*$/, ""));
 var Sd = "[data-nowo-milkdown-options]", Cd = /* @__PURE__ */ new WeakMap();
 function wd(e) {
 	let t = Cd.get(e);

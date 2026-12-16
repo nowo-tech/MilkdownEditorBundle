@@ -120,6 +120,11 @@ describe('providers', () => {
     ['a repeated alternation (?:a|aa)+', { ...YOUTUBE, id: '(?:a|aa)+' }],
     ['a bounded repeat of a quantifier', { ...YOUTUBE, id: '(?:\\w{1,5}-){1,9}' }],
     ['nested groups', { ...YOUTUBE, id: '(?:(?:\\w+)?)*' }],
+    // ZLN-v-L1: chained unbounded quantifiers (polynomial backtracking).
+    ['the ReDoS PoC \\w*\\w*…!', { ...YOUTUBE, id: '\\w*\\w*\\w*\\w*\\w*\\w*!' }],
+    ['three unbounded quantifiers in groups', { ...YOUTUBE, id: 'a+(?:b*)c{2,}' }],
+    ['chained quantifiers in match', { ...YOUTUBE, match: '^https://x\\.com/\\w*/\\w+/(\\w+)' }],
+    ['a template port with a leading zero', { ...YOUTUBE, template: 'https://a.example.com:0443/{id}' }],
     ['a nested quantifier in match', { ...YOUTUBE, match: '^https://x\\.com/((?:a+)*)' }],
     // ZLN-L2: {id} only in the path or query.
     ['{id} in the host', { ...YOUTUBE, template: 'https://{id}.example.com/x' }],
@@ -135,6 +140,8 @@ describe('providers', () => {
       expect(compileEmbedPattern(id, 'id'), id).toBeInstanceOf(RegExp);
     }
     expect(compileEmbedPattern(YOUTUBE.match, 'match')).toBeInstanceOf(RegExp);
+    expect(compileEmbedPattern('^https://(?:www\\.|m\\.)?youtube\\.com/watch\\?v=([\\w-]{11})', 'match')).toBeInstanceOf(RegExp);
+    expect(compileEmbedPattern('\\w+-\\w*', 'id')).toBeInstanceOf(RegExp);
     expect(compileEmbedPattern('(?<id>\\w+)', 'id')).toBeNull();
     expect(compileEmbedPattern(5, 'id')).toBeNull();
   });

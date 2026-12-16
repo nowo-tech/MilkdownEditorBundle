@@ -69,6 +69,9 @@ final readonly class EmbedProvider
     public const MAX_TITLE_LENGTH    = 120;
     public const MAX_ID_LENGTH       = 128;
 
+    /** At most this many unbounded quantifiers (`*`, `+`, `{n,}`) per pattern (audit ZLN-v-L1). */
+    public const MAX_UNBOUNDED = 2;
+
     /** Characters a pattern may escape with `\` (read the same way by PCRE and RegExp). */
     public const ESCAPES = 'dDwW./-_~+?*()[]{}|^$\\=&%:';
 
@@ -76,7 +79,7 @@ final readonly class EmbedProvider
     public const KEYS = ['name', 'match', 'id', 'template', 'aspect', 'title'];
 
     /** An https template: a host (optional port), then a path; `{id}` is replaced before this check. */
-    private const TEMPLATE_PATTERN = '~^https://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?/[^\s"\'<>\\\\^`{}|]*$~i';
+    private const TEMPLATE_PATTERN = '~^https://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?/[^\s"\'<>\\\\^`{}|]*$~i';
 
     private function __construct(
         public string $name,
@@ -152,7 +155,7 @@ final readonly class EmbedProvider
      */
     public static function normaliseOrigin(string $origin): ?string
     {
-        return preg_match('~^https?://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?/?$~i', $origin) === 1
+        return preg_match('~^https?://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?/?$~i', $origin) === 1
             ? self::origin($origin)
             : null;
     }
@@ -260,9 +263,12 @@ final readonly class EmbedProvider
         if (str_contains($bare, '{,')) {
             return '{,n} is read differently by PCRE and RegExp: write {0,n}';
         }
-        [$groups, $alternation, $nested] = self::scan($bare);
+        [$groups, $alternation, $nested, $unbounded] = self::scan($bare);
         if ($nested) {
             return 'a group repeated by *, + or {…} must not hold a quantifier or | (nested quantifiers backtrack exponentially)';
+        }
+        if ($unbounded > self::MAX_UNBOUNDED) {
+            return 'at most ' . self::MAX_UNBOUNDED . ' unbounded quantifiers (*, +, {n,}) (chained ones backtrack polynomially)';
         }
         if ($match && !str_starts_with($pattern, '^https://')) {
             return 'it must start with ^https://';
@@ -282,9 +288,10 @@ final readonly class EmbedProvider
 
     /**
      * In a pattern without its escapes: the capturing groups, whether a `|` stands outside every group and class, and
-     * whether a group repeated by `*`, `+` or `{…}` holds a quantifier or a `|` (nested quantifiers, audit ZLN-L3).
+     * whether a group repeated by `*`, `+` or `{…}` holds a quantifier or a `|` (nested quantifiers, audit ZLN-L3), and
+     * the number of unbounded quantifiers `*`, `+` and `{n,}`, in groups too (audit ZLN-v-L1).
      *
-     * @return array{int, bool, bool}
+     * @return array{int, bool, bool, int}
      */
     private static function scan(string $bare): array
     {
@@ -292,6 +299,7 @@ final readonly class EmbedProvider
         $groups      = 0;
         $alternation = false;
         $nested      = false;
+        $unbounded   = 0;
         /** @var list<bool> $risky Per open group: whether it holds a quantifier or a "|" so far */
         $risky = [];
         $len   = strlen($bare);
@@ -316,11 +324,12 @@ final readonly class EmbedProvider
                 $alternation = $alternation || $risky === [];
                 self::mark($risky, true);
             } elseif (in_array($char, ['*', '+', '?', '{'], true)) {
+                $unbounded += $char === '*' || $char === '+' || preg_match('/^\{\d+,\}/', substr($bare, $i)) === 1 ? 1 : 0;
                 self::mark($risky, true);
             }
         }
 
-        return [$groups, $alternation, $nested];
+        return [$groups, $alternation, $nested, $unbounded];
     }
 
     /**

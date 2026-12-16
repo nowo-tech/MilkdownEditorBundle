@@ -279,13 +279,24 @@ configuration, and a host resolver's answer is semi-trusted.
   card instead of a frame whenever the frame URL is on `location.origin`. **To embed your own files, serve them from a
   separate origin** (a sandbox domain without cookies or session, e.g. `https://files.example-usercontent.com`) and list
   that origin as the provider's template; never your application's origin.
+- **Open redirects (audit ZLN-v-I2).** A provider page that redirects to your own origin (an open redirect on the
+  provider, or on a separate origin you host) ends as a same-origin frame with the sandbox tokens above. Keep your own
+  origins out of `frame-src` (list only the providers' template origins): the browser then refuses the redirected frame.
+  Do not list `'self'` in `frame-src` only for embeds.
+- **The request-origin filter is defence in depth (audit ZLN-v-I3).** Dropping providers on the request's origin uses
+  `Request::getSchemeAndHttpHost()`; behind a reverse proxy it is right only when Symfony's `trusted_proxies` and
+  `trusted_headers` are set. The real controls are `embeds.own_origins` (checked when the configuration or the field is
+  built) and the browser's `location.origin` check in the editor.
 - **Provider validation.** Templates are https with a host, `{id}` in the path or query (no `javascript:`, `data:`,
   `http:` or user info); patterns must compile and stay in the subset PCRE and RegExp read alike; at most 20
   providers. Values from the host port are validated the same way and dropped when invalid. The editor (including
   `createEditor({embeds})`) applies the same pattern checks.
 - **Pattern cost (audit ZLN-L3).** A group repeated by `*`, `+` or `{…}` must not hold a quantifier or a `|`
   (`(?:a+)*`, `(a|aa)+`, `(?:\w{1,5}-){1,9}` are refused): nested quantifiers backtrack exponentially in both engines.
-  URLs read by `match` are at most 2048 characters and ids at most 128, checked before any pattern runs.
+  Chained unbounded quantifiers backtrack polynomially (`\w*\w*\w*\w*!` against a long id), so a pattern holds at
+  most 2 unbounded quantifiers (`*`, `+`, `{n,}`), counted inside groups too (audit ZLN-v-L1); bounded ones such as
+  `{1,40}` are not limited. URLs read by `match` are at most 2048 characters and ids at most 128, checked before any
+  pattern runs.
 - **Where PCRE and RegExp differ (audit ZLN-I1).** The same source can mean different things in the two engines, so the
   differences are refused or bounded: `\s` (different whitespace sets) is not an accepted escape; `{,n}` (a quantifier
   in PCRE2 10.43+, literal text in RegExp) is refused, write `{0,n}`; `.` does not match `\n` in either, but PCRE's `.`

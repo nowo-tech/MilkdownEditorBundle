@@ -86,6 +86,10 @@ final class EmbedProvidersTest extends TestCase
         yield 'ReDoS: alternation repeated' => [['id' => '(?:a|aa)+'] + self::YOUTUBE, 'nested quantifiers'];
         yield 'ReDoS: bounded repeat of a quantifier' => [['id' => '(?:\w{1,5}-){1,9}'] + self::YOUTUBE, 'nested quantifiers'];
         yield 'ReDoS: nested groups' => [['id' => '(?:(?:\w+)?)*'] + self::YOUTUBE, 'nested quantifiers'];
+        yield 'ReDoS PoC: chained \\w* in id' => [['id' => '\w*\w*\w*\w*\w*\w*!'] + self::YOUTUBE, 'at most 2 unbounded quantifiers'];
+        yield 'ReDoS: three unbounded quantifiers in groups' => [['id' => 'a+(?:b*)c{2,}'] + self::YOUTUBE, 'at most 2 unbounded quantifiers'];
+        yield 'ReDoS: chained quantifiers in match' => [['match' => '^https://x\.com/\w*/\w+/(\w+)'] + self::YOUTUBE, 'at most 2 unbounded quantifiers'];
+        yield 'template port with a leading zero' => [['template' => 'https://a.example.com:0443/{id}'] + self::YOUTUBE, 'Invalid "template"'];
         yield '{id} in the host' => [['template' => 'https://{id}.example.com/x'] + self::YOUTUBE, 'Invalid "template"'];
         yield '{id} in the port' => [['template' => 'https://a.example.com:{id}/x'] + self::YOUTUBE, 'Invalid "template"'];
         yield '{id} in the host and path' => [['template' => 'https://a{id}.example.com/{id}'] + self::YOUTUBE, 'Invalid "template"'];
@@ -183,6 +187,9 @@ final class EmbedProvidersTest extends TestCase
     #[Test]
     public function safeGroupsAreStillAccepted(): void
     {
+        $documented = '^https://(?:www\.|m\.)?youtube\.com/watch\?v=([\w-]{11})';
+        self::assertSame($documented, EmbedProvider::fromArray(['match' => $documented] + self::YOUTUBE)->match);
+        self::assertSame('\w+-\w*', EmbedProvider::fromArray(['id' => '\w+-\w*'] + self::YOUTUBE)->id);
         foreach (['(?:www\.|m\.)?y', '(?:ab)?c', '(?:[a-z]\.)+x', '[\w-]{11}', '(?:a|b)c', '\w+(?:-\w+)?'] as $id) {
             self::assertSame($id, EmbedProvider::fromArray(['id' => $id] + self::YOUTUBE)->id, $id);
         }
@@ -196,6 +203,8 @@ final class EmbedProvidersTest extends TestCase
         self::assertSame('http://a.example.com', EmbedProvider::normaliseOrigin('http://a.example.com:80'));
         self::assertNull(EmbedProvider::normaliseOrigin('https://a.example.com/path'));
         self::assertNull(EmbedProvider::normaliseOrigin('ftp://a.example.com'));
+        self::assertNull(EmbedProvider::normaliseOrigin('https://app.example.com:0443'));
+        self::assertNull(EmbedProvider::normaliseOrigin('https://app.example.com:0'));
         self::assertSame('https://viewer.example.com:8443', EmbedProvider::origin(self::DOCS['template']));
 
         $own = ['template' => 'https://App.example.com:443/files/{id}/raw'] + self::YOUTUBE;

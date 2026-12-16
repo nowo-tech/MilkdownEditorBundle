@@ -34,8 +34,10 @@ export type EmbedProvider = {
 export type EmbedRef = { provider: string; id: string };
 
 const NAME = /^[a-z][a-z0-9-]{0,40}$/;
-const TEMPLATE = /^https:\/\/[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?\/[^\s"'<>\\^`{}|]*$/i;
+const TEMPLATE = /^https:\/\/[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?\/[^\s"'<>\\^`{}|]*$/i;
 const PATTERN = /^[\x20-\x7e]{1,300}$/;
+/** At most this many unbounded quantifiers (`*`, `+`, `{n,}`) per pattern (audit ZLN-v-L1). */
+export const MAX_UNBOUNDED = 2;
 /** Characters a pattern may escape (no `\s`: PCRE and RegExp disagree on its characters). */
 const ESCAPES = 'dDwW./-_~+?*()[]{}|^$\\=&%:';
 
@@ -43,11 +45,12 @@ const ESCAPES = 'dDwW./-_~+?*()[]{}|^$\\=&%:';
  * In a pattern without its escapes: capturing groups, a `|` outside every group, and a group repeated by `*`, `+` or
  * `{…}` that holds a quantifier or a `|` (nested quantifiers backtrack exponentially: audit ZLN-L3).
  */
-function scan(bare: string): { groups: number; alternation: boolean; nested: boolean } {
+function scan(bare: string): { groups: number; alternation: boolean; nested: boolean; unbounded: number } {
   let inClass = false;
   let groups = 0;
   let alternation = false;
   let nested = false;
+  let unbounded = 0;
   const risky: boolean[] = [];
   const mark = (value: boolean): void => {
     if (value && risky.length > 0) risky[risky.length - 1] = true;
@@ -72,10 +75,11 @@ function scan(bare: string): { groups: number; alternation: boolean; nested: boo
       alternation ||= risky.length === 0;
       mark(true);
     } else if (char === '*' || char === '+' || char === '?' || char === '{') {
+      if (char === '*' || char === '+' || /^\{\d+,\}/.test(bare.slice(i))) unbounded++;
       mark(true);
     }
   }
-  return { groups, alternation, nested };
+  return { groups, alternation, nested, unbounded };
 }
 
 /**
@@ -91,8 +95,9 @@ export function compileEmbedPattern(source: unknown, kind: 'match' | 'id'): RegE
   }
   const bare = source.replace(/\\[\s\S]/g, '');
   if (/\((?!\?:|\?<id>)\?/.test(bare) || /\(\*|\[:|\[\]|\[\^\]|\{,/.test(bare)) return null;
-  const { groups, alternation, nested } = scan(bare);
-  if (nested) return null;
+  const { groups, alternation, nested, unbounded } = scan(bare);
+  // Nested quantifiers backtrack exponentially (ZLN-L3), chained unbounded ones polynomially (ZLN-v-L1).
+  if (nested || unbounded > MAX_UNBOUNDED) return null;
   if (kind === 'match' && (!source.startsWith('^https://') || groups !== 1 || alternation)) return null;
   if (kind === 'id' && groups !== 0) return null;
   try {

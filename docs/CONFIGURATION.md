@@ -270,7 +270,8 @@ Rules, checked when the container builds (configuration), when a field is create
 browser:
 
 - `name`: a letter, then lower-case letters, digits and `-` (at most 41 characters); unique; at most 20 providers.
-- `own_origins`: your application's origins (`https://app.example.com`). A template on one of them is refused, and so
+- `own_origins`: your application's origins (`https://app.example.com`; a port is 1 to 65535 written without leading
+  zeros). A template on one of them is refused, and so
   is one on the request's origin when the field is built: a same-origin frame can remove its sandbox (see
   [SECURITY](SECURITY.md#embeds-120)). Serve embeddable files of your own from a separate origin.
 - `match`: starts with `^https://` and captures the id in exactly one group, `(…)` or `(?<id>…)`.
@@ -279,7 +280,8 @@ browser:
   printable ASCII without `#`, at most 300 characters, escapes `\d \w` (and upper case) and of punctuation (no `\s`),
   groups `(…)`, `(?:…)` and `(?<id>…)` only (no lookaround, flags, verbs, backreferences or POSIX classes), no `{,n}`
   (write `{0,n}`), no `|` outside a group in `match`, no group repeated by `*`, `+` or `{…}` that holds a quantifier or
-  a `|` (nested quantifiers), and the pattern must compile.
+  a `|` (nested quantifiers), at most 2 unbounded quantifiers (`*`, `+`, `{n,}`, also inside groups), and the pattern
+  must compile.
 - `template`: an https URL (never `http:`, `javascript:` or `data:`) with a host (optional port), a path and `{id}` in
   the path or query only (not in the host, port or fragment), no user info, at most 500 characters.
 - `aspect`: one of the listed ratios (each is a stylesheet class; the editor never writes an inline style).
