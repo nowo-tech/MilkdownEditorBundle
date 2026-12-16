@@ -6,6 +6,7 @@ namespace Nowo\MilkdownEditorBundle\Tests\Unit\DependencyInjection;
 
 use Nowo\MilkdownEditorBundle\DependencyInjection\Configuration;
 use Nowo\MilkdownEditorBundle\Feature;
+use Nowo\MilkdownEditorBundle\Tests\Unit\Embed\EmbedProvidersTest;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -263,5 +264,59 @@ final class ConfigurationTest extends TestCase
         self::assertNull(Configuration::invalidHostSchemes(['app' => 'not an array']));
         self::assertNull(Configuration::invalidHostSchemes(['app' => ['file' => null]]));
         self::assertNotNull(Configuration::invalidHostSchemes(['app' => ['file' => 5]]));
+    }
+
+    /**
+     * 1.20 (ME-EMBEDS): `embeds.providers` per profile, none by default, validated like the form option.
+     */
+    #[Test]
+    public function embedProvidersAreValidatedPerProfile(): void
+    {
+        $c = $this->process([]);
+        /** @var array{embeds: array{providers: list<mixed>, own_origins: list<string>}} $default */
+        $default = $c['profiles']['default'];
+        self::assertSame([], $default['embeds']['providers']);
+        self::assertSame([], $default['embeds']['own_origins']);
+
+        // ZLN-M1: own origins are normalised, and a template on one of them is refused.
+        $c = $this->process(['profiles' => ['default' => ['embeds' => ['own_origins' => ['HTTPS://App.example.com:443/'], 'providers' => [EmbedProvidersTest::YOUTUBE]]]]]);
+        /** @var array{embeds: array{own_origins: list<string>}} $own */
+        $own = $c['profiles']['default'];
+        self::assertSame(['https://app.example.com'], $own['embeds']['own_origins']);
+        foreach ([
+            [['own_origins' => ['https://app.example.com'], 'providers' => [['template' => 'https://app.example.com/f/{id}'] + EmbedProvidersTest::YOUTUBE]], 'own origins'],
+            [['own_origins' => ['javascript:alert(1)']], 'Invalid embeds.own_origins entry "javascript:alert(1)"'],
+            [['own_origins' => [42]], 'Invalid embeds.own_origins entry "int"'],
+        ] as [$embeds, $message]) {
+            try {
+                $this->process(['profiles' => ['default' => ['embeds' => $embeds]]]);
+                self::fail('Expected an invalid configuration: ' . $message);
+            } catch (InvalidConfigurationException $e) {
+                self::assertStringContainsString($message, $e->getMessage());
+            }
+        }
+
+        $c = $this->process(['profiles' => ['default' => ['embeds' => ['providers' => [EmbedProvidersTest::YOUTUBE, EmbedProvidersTest::DOCS]]]]]);
+        /** @var array{embeds: array{providers: list<array<string, string>>}} $profile */
+        $profile = $c['profiles']['default'];
+        self::assertSame(EmbedProvidersTest::YOUTUBE, $profile['embeds']['providers'][0]);
+        self::assertSame('16/9', $profile['embeds']['providers'][1]['aspect']);
+        self::assertSame('docs', $profile['embeds']['providers'][1]['title']);
+
+        foreach ([
+            ['template' => 'javascript:alert({id})'] + EmbedProvidersTest::YOUTUBE,
+            ['template' => 'data:text/html,{id}'] + EmbedProvidersTest::YOUTUBE,
+            ['template' => 'http://www.youtube-nocookie.com/embed/{id}'] + EmbedProvidersTest::YOUTUBE,
+            ['template' => 'https://www.youtube-nocookie.com/embed/'] + EmbedProvidersTest::YOUTUBE,
+            ['match' => '^https://x\.com/(\w+'] + EmbedProvidersTest::YOUTUBE,
+            ['id' => '[a-'] + EmbedProvidersTest::YOUTUBE,
+        ] as $provider) {
+            try {
+                $this->process(['profiles' => ['default' => ['embeds' => ['providers' => [$provider]]]]]);
+                self::fail('Expected an invalid configuration');
+            } catch (InvalidConfigurationException $e) {
+                self::assertStringContainsString('embed provider', $e->getMessage());
+            }
+        }
     }
 }

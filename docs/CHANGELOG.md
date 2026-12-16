@@ -40,6 +40,28 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- **Embeds (ME-EMBEDS).** An `embed` node fed by an allowlist of providers the host supplies: profile key
+  `embeds.providers`, form option `embeds`, or the new host port `EmbedProviderSourceInterface` (runtime, e.g. an
+  instance setting). Each provider is `{name, match, id, template, aspect, title}`; the bundle ships none (the demo has
+  one example). The Markdown form is the leaf directive `::embed{provider=<name> id=<id>}` (provider and id only, never a
+  URL); a directive with an unknown provider, a refused id, a label or any other attribute stays plain text and never
+  becomes a frame. Pasting a provider URL offers *Embed* / *Keep as link*; `/embed` asks for a URL. The frame is
+  sandboxed (`allow-scripts allow-same-origin allow-presentation`), `referrerpolicy="no-referrer"`, `loading="lazy"`,
+  with a placeholder card and an aspect-ratio class. `Nowo\MilkdownEditorBundle\Embed\EmbedProviders` checks providers
+  and directives on the server (`resolveDirective()` refuses a labelled directive, as the editor does; reusable by a
+  host renderer). The host must add each template origin to its CSP `frame-src`. New UI strings `embed.*` and
+  `slash.embed` in the 7 locales.
+- **Embeds hardening (audit ZLN, before the first release).** No frame on the page's own origin: the new
+  `embeds.own_origins` (profile key and form option) refuses templates on the host's origins, providers on the request's
+  origin are dropped, and the editor shows a link card when a frame URL is on `location.origin` (a same-origin frame
+  could lift its sandbox). Ids are 1 to 128 characters, checked before the pattern, and never only dots; `{id}` only in
+  the template's path or query; patterns refuse nested quantifiers, `\s` and `{,n}`; the editor's `createEditor({embeds})`
+  applies the same pattern checks; an id the browser cannot encode drops the embed. Patterns hold at most 2 unbounded
+  quantifiers (`*`, `+`, `{n,}`; chained ones backtrack polynomially) and ports are written without leading zeros (audit
+  ZLN-v); SECURITY covers open redirects to the host's origin and the proxy dependency of the request-origin filter.
+
 ### Changed
 
 - Dependency updates (2026-12): @milkdown/crepe, kit and plugin-collab 7.25.0, mdast-util-directive 3.2.1, @types/node 26.6.11; committed asset build rebuilt. No editor API or option change.

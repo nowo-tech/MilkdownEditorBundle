@@ -260,6 +260,57 @@ configuration, and a host resolver's answer is semi-trusted.
 - **Context (1.13).** A `ContextualHostFileResolverInterface` gets the host's render context, so a host can refuse files
   outside it (e.g. an API token's reach). The bundle never reads or stores the context.
 
+### Embeds (1.20)
+
+- **No stored URL.** The Markdown keeps `::embed{provider=<name> id=<id>}` only. The frame URL is rebuilt from the
+  host's https template every time; a crafted directive with a URL, `src=`, `allow=`, any extra attribute, a label, an
+  unknown provider or an id its pattern refuses never becomes a frame (plain text in the editor; `null` from
+  `EmbedProviders::resolveAttributes()` on the server).
+- **Escaping.** The id must be 1 to 128 characters (checked before its pattern runs), not made only of dots, and match
+  the provider's whole-id pattern; then it is URL-encoded (`encodeURIComponent`; the PHP side encodes the same way) into
+  the template. `{id}` may stand only in the template's path or query (never in its scheme, host, port or fragment), and
+  the encoding turns `/`, `?`, `#`, `@` and `:` into escapes, so the id can neither change the origin nor add path
+  segments. Ids made only of dots are refused because `.` and `..` survive the encoding and a server would read them as
+  dot segments. An id the browser cannot encode (a lone surrogate) drops the embed.
+- **Never the host's own origin (audit ZLN-M1).** With `allow-scripts allow-same-origin`, a frame on the page's own
+  origin can reach into its parent and remove its own sandbox, so any HTML or SVG served on that origin (an uploaded
+  file, a preview) would run as the page: stored XSS. A template on one of `embeds.own_origins` is refused, providers
+  whose template is on the request's origin are dropped from the field, and the editor (also read-only) renders a link
+  card instead of a frame whenever the frame URL is on `location.origin`. **To embed your own files, serve them from a
+  separate origin** (a sandbox domain without cookies or session, e.g. `https://files.example-usercontent.com`) and list
+  that origin as the provider's template; never your application's origin.
+- **Open redirects (audit ZLN-v-I2).** A provider page that redirects to your own origin (an open redirect on the
+  provider, or on a separate origin you host) ends as a same-origin frame with the sandbox tokens above. Keep your own
+  origins out of `frame-src` (list only the providers' template origins): the browser then refuses the redirected frame.
+  Do not list `'self'` in `frame-src` only for embeds.
+- **The request-origin filter is defence in depth (audit ZLN-v-I3).** Dropping providers on the request's origin uses
+  `Request::getSchemeAndHttpHost()`; behind a reverse proxy it is right only when Symfony's `trusted_proxies` and
+  `trusted_headers` are set. The real controls are `embeds.own_origins` (checked when the configuration or the field is
+  built) and the browser's `location.origin` check in the editor.
+- **Provider validation.** Templates are https with a host, `{id}` in the path or query (no `javascript:`, `data:`,
+  `http:` or user info); patterns must compile and stay in the subset PCRE and RegExp read alike; at most 20
+  providers. Values from the host port are validated the same way and dropped when invalid. The editor (including
+  `createEditor({embeds})`) applies the same pattern checks.
+- **Pattern cost (audit ZLN-L3).** A group repeated by `*`, `+` or `{…}` must not hold a quantifier or a `|`
+  (`(?:a+)*`, `(a|aa)+`, `(?:\w{1,5}-){1,9}` are refused): nested quantifiers backtrack exponentially in both engines.
+  Chained unbounded quantifiers backtrack polynomially (`\w*\w*\w*\w*!` against a long id), so a pattern holds at
+  most 2 unbounded quantifiers (`*`, `+`, `{n,}`), counted inside groups too (audit ZLN-v-L1); bounded ones such as
+  `{1,40}` are not limited. URLs read by `match` are at most 2048 characters and ids at most 128, checked before any
+  pattern runs.
+- **Where PCRE and RegExp differ (audit ZLN-I1).** The same source can mean different things in the two engines, so the
+  differences are refused or bounded: `\s` (different whitespace sets) is not an accepted escape; `{,n}` (a quantifier
+  in PCRE2 10.43+, literal text in RegExp) is refused, write `{0,n}`; `.` does not match `\n` in either, but PCRE's `.`
+  matches `\r` (and other line breaks) where RegExp's does not, so prefer explicit classes (`[\w-]`) for ids. Patterns
+  are printable ASCII, so no Unicode case or property differences apply.
+- **The frame.** `sandbox="allow-scripts allow-same-origin allow-presentation"` (no popups, forms, top navigation or
+  downloads), `referrerpolicy="no-referrer"`, `loading="lazy"`, `allow="fullscreen"` only, and a `title`. The aspect
+  ratio is a class; no inline style is written.
+- **Where the list comes from.** The providers are read from a nonce'd `<script type="application/json">` inside the
+  widget, never from the widget's `data-nowo-milkdown-options` attribute, which a sanitizer may let through (as host
+  references, audit GX-L2).
+- **What remains.** A provider's own page runs its scripts in the frame, on its origin; list only providers you trust,
+  prefer their privacy-preserving hosts, and keep `frame-src` to those origins.
+
 ## Content Security Policy
 
 The widget works under `script-src 'self' 'nonce-…'` and `style-src-elem 'self' 'nonce-…'` with no `unsafe-inline`
@@ -283,6 +334,10 @@ for the demo content.
 
 With host previews, **`frame-src` is required**: list the preview origin (`'self'` if same-origin), and nothing broader. It
 is also what stops a frame on a page where HTML injection has already happened.
+
+With embed providers (1.20), **`frame-src` must list each provider's template origin** (for example
+`frame-src 'self' https://www.youtube-nocookie.com`), and nothing broader. The bundle never adds origins to the policy;
+a provider missing from `frame-src` shows its placeholder card and a CSP report instead of the frame.
 
 1.16 (`file_preview_written_urls`): previews of `url: written` pattern cards never frame the written URL. The frame
 source is the scheme's `preview` template with the id the anchored pattern matched (validated like every host id and

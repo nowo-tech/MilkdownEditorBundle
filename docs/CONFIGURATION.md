@@ -10,6 +10,7 @@
     - [Plain URLs as host references (1.13)](#plain-urls-as-host-references-113)
   - [Renderer limits](#renderer-limits)
 - [Form options](#form-options)
+- [Embeds (1.20)](#embeds-120)
 - [Icons](#icons)
 - [Theme tokens](#theme-tokens)
 - [Locales](#locales)
@@ -38,6 +39,9 @@ nowo_milkdown_editor:
             upload_accept_files: []     # 1.8: other types accepted as attachments (empty: none besides upload_accept)
             action_bar_insert: [file, icon]  # 1.8: action-bar buttons Insert file / Insert icon; [] hides both
             mention_display: handle     # handle | name: mention chips show @handle or the name (1.2.1)
+            embeds:
+                providers: []           # 1.20: the embed providers (none by default, see Embeds below)
+                own_origins: []         # 1.20: your own origins; templates on them (and on the request's) are refused
     markdown:
         html_input: escape              # escape | strip — raw HTML in Markdown is never rendered
         allow_unsafe_links: false       # javascript:, vbscript:, file:, data: links are dropped
@@ -236,10 +240,68 @@ With the defaults the worst input measured peaks at about 39 MB (process total) 
 | `csp_nonce` | `?string` | `null` | Null: `CspNonceProviderInterface`; stamped on the module `<script>` and `<link>` only |
 | `max_length` | `?int` | `markdown.max_input_length` | Bytes; adds a `Length` constraint when symfony/validator is installed (null: none) |
 | `comments` | `?array{url?, csrf_token?, can_create?, panel?, container?, topic?}` | `null` | With the `comments` feature (1.6): host endpoints of the thread component (a path or an http(s) URL on the page origin; null: events only), CSRF token, whether the viewer may start threads (default true), `margin` / `sidebar` / `container` / `none` (`margin` when `url` is set; `container` renders into `container`, a CSS selector of 1–200 characters of your drawer, or wherever `handle.comments.mount(el)` puts it, with no landmark, heading, layout or Escape handling of its own), private Mercure topic of thread ids |
+| `embeds` | `array{providers: list<array{name, match, id, template, aspect?, title?}>, own_origins?: list<string>}` | profile (or `EmbedProviderSourceInterface`) | 1.20: the embed providers of the field (see [Embeds](#embeds-120)); validated, sent in a nonce'd JSON script, not in the widget JSON |
 | `version` | `?array{label?, restore?, copy?}` | `null` | With `version_view` (1.6): banner text and whether *Restore* / *Copy to a new page* exist (default true; false removes the button) |
 
 `disabled: true` makes the editor read-only. `nowo_milkdown_view(markdown, options)` (1.6) renders the same widget
 read-only outside a form.
+
+## Embeds (1.20)
+
+The `embed` node (see [USAGE](USAGE.md#embeds-120)) is fed by an allowlist of providers per profile. The bundle ships
+**no provider**; this one is an example:
+
+```yaml
+nowo_milkdown_editor:
+    profiles:
+        wiki:
+            embeds:
+                providers:
+                    - name: youtube                                   # the provider= value
+                      match: '^https://(?:www\.|m\.)?youtube\.com/watch\?v=([\w-]{11})'  # pasted URL, captures the id
+                      id: '[\w-]{11}'                                 # the whole id (anchored by the bundle)
+                      template: 'https://www.youtube-nocookie.com/embed/{id}'  # https, with {id}
+                      aspect: '16/9'                                  # 16/9 (default), 4/3, 3/2, 1/1, 21/9, 9/16, 3/4
+                      title: Video                                    # the frame's accessible name (default: name)
+                own_origins: ['https://app.example.com']              # your own origins: templates there are refused
+```
+
+Rules, checked when the container builds (configuration), when a field is created (form option) and again in the
+browser:
+
+- `name`: a letter, then lower-case letters, digits and `-` (at most 41 characters); unique; at most 20 providers.
+- `own_origins`: your application's origins (`https://app.example.com`; a port is 1 to 65535 written without leading
+  zeros). A template on one of them is refused, and so
+  is one on the request's origin when the field is built: a same-origin frame can remove its sandbox (see
+  [SECURITY](SECURITY.md#embeds-120)). Serve embeddable files of your own from a separate origin.
+- `match`: starts with `^https://` and captures the id in exactly one group, `(…)` or `(?<id>…)`.
+- `id`: the pattern a whole id must match (no capturing group); ids are 1 to 128 characters and never only dots.
+- Both patterns are read by PCRE and by the browser's RegExp, so only the subset both read the same way is accepted:
+  printable ASCII without `#`, at most 300 characters, escapes `\d \w` (and upper case) and of punctuation (no `\s`),
+  groups `(…)`, `(?:…)` and `(?<id>…)` only (no lookaround, flags, verbs, backreferences or POSIX classes), no `{,n}`
+  (write `{0,n}`), no `|` outside a group in `match`, no group repeated by `*`, `+` or `{…}` that holds a quantifier or
+  a `|` (nested quantifiers), at most 2 unbounded quantifiers (`*`, `+`, `{n,}`, also inside groups), and the pattern
+  must compile.
+- `template`: an https URL (never `http:`, `javascript:` or `data:`) with a host (optional port), a path and `{id}` in
+  the path or query only (not in the host, port or fragment), no user info, at most 500 characters.
+- `aspect`: one of the listed ratios (each is a stylesheet class; the editor never writes an inline style).
+
+The host must also add each template origin to its CSP `frame-src` (see [SECURITY](SECURITY.md#content-security-policy)).
+
+**Per field and at runtime.** The form option `embeds` (`{providers: [...]}`) replaces the profile's list for one field.
+To serve the list at runtime (for example from an instance setting in the database), alias
+`Nowo\MilkdownEditorBundle\Embed\EmbedProviderSourceInterface` to a host service: it is asked on every form view with the
+field's profile name and returns the raw entries, or null to use the profile's. Entries from the port are validated the
+same way and an invalid one is dropped (it never becomes embeddable and never breaks the page).
+
+| Setting | Type | Default | Secret | Env-only | Source |
+|---|---|---|---|---|---|
+| `profiles.<name>.embeds.providers` | list of providers | `[]` | no | no | configuration, form option `embeds`, or `EmbedProviderSourceInterface` |
+| `profiles.<name>.embeds.own_origins` | list of origins | `[]` | no | no | configuration or form option `embeds` |
+
+The providers reach the editor in their own `<script type="application/json" data-nowo-milkdown-embeds>` inside the
+widget, with the CSP nonce, never in the `data-nowo-milkdown-options` attribute (an HTML sanitizer may let a data
+attribute through). A host mounting the editor from its own code passes `embeds` to `createEditor(root, { embeds })`.
 
 ## Icons
 

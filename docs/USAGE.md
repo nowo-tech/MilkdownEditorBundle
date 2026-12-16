@@ -28,6 +28,7 @@
   - [Explicit and stable ids (1.18)](#explicit-and-stable-ids-118)
   - [Section links in the read view (1.18)](#section-links-in-the-read-view-118)
 - [Link picker (1.18)](#link-picker-118)
+- [Embeds (1.20)](#embeds-120)
 - [Keyboard and accessibility](#keyboard-and-accessibility)
 - [Forms in Twig](#forms-in-twig)
 - [Overriding templates](#overriding-templates)
@@ -942,6 +943,78 @@ $builder->add('body', MilkdownEditorType::class, [
 - Collaboration: fold `CollabSchema::VERSION` into the log epoch unconditionally (see UPGRADING).
 - Without a candidates URL (or a cross-origin one) the picker offers external URLs only; without `link_sections` a page
   is linked without a section. Without the feature nothing changes: `[[` keeps the 1.0 suggestion list.
+
+## Embeds (1.20)
+
+An **embed** shows content of another site (a video, a diagram, a document viewer) in a sandboxed frame. The host lists
+the providers it allows (`embeds.providers`, see [CONFIGURATION](CONFIGURATION.md#embeds-120)); the bundle ships none.
+Without providers nothing changes.
+
+**Markdown form.** The leaf directive `::embed{provider=<name> id=<id>}` holds the provider and the id only, never a URL:
+
+```markdown
+::embed{provider=youtube id=dQw4w9WgXcQ}
+```
+
+The frame URL is always rebuilt from the provider's https template, with the id URL-encoded (`encodeURIComponent`)
+after it matched the provider's `id` pattern (1 to 128 characters, never only dots). A directive with an unknown provider, an id its pattern refuses, a label
+(`::embed[…]`) or any other attribute (`src=`, `url=`, `allow=`…) is shown as plain text in an editor with providers and
+never becomes a frame. An editor without providers keeps `::embed` as an inert block, so nothing is lost when a page is
+edited in a field that does not offer embeds.
+
+**Inserting.**
+
+- **Paste** a URL that a provider's `match` reads: it is inserted as a link and a dialog asks *Embed this link?* with
+  *Embed* (focused) and *Keep as link*; `Esc` keeps the link. Any other URL stays a link without a question. *Embed*
+  replaces the paragraph when the link is all it holds, otherwise the embed follows the paragraph (in a table cell the
+  link stays).
+- **`/embed`** (*Embed…* in the `/` menu and in the context menu's *Insert* group) asks for a URL and accepts only one a
+  provider reads; otherwise it names the accepted providers.
+
+Both dialogs are native modal `<dialog>` elements (`showModal()`: the browser moves the focus in and back and closes on
+`Esc`), named by their heading, inside the widget so they use its theme tokens.
+
+**Rendering in the editor.** An aspect-ratio box (one class per ratio, no inline style) with a placeholder card (the
+provider's title and *Loading…*) under the frame until it loads:
+
+```html
+<div class="nowo-milkdown-embed nowo-milkdown-embed--16-9" role="group" aria-label="Embedded content: Video" …>
+  <div class="nowo-milkdown-embed__box">
+    <div class="nowo-milkdown-embed__placeholder">…</div>
+    <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" sandbox="allow-scripts allow-same-origin allow-presentation"
+            referrerpolicy="no-referrer" loading="lazy" allow="fullscreen" title="Video"></iframe>
+  </div>
+</div>
+```
+
+The `sandbox` tokens are fixed: players need scripts and their own origin (storage, media); `allow-presentation` lets
+them cast. No popups, forms, top navigation or downloads. `allow="fullscreen"` is the only delegated feature (players go
+full screen); no camera, microphone, autoplay, clipboard or geolocation.
+
+**Server side.** `Nowo\MilkdownEditorBundle\Embed\EmbedProviders` applies the same rules in PHP, for a renderer of the
+`embed` leaf directive (a `DirectiveRendererInterface`) or any other server code:
+
+```php
+use Nowo\MilkdownEditorBundle\Embed\EmbedProviders;
+
+$providers = EmbedProviders::fromArray($config);          // strict: throws InvalidEmbedProviderException
+$providers = EmbedProviders::fromUntrusted($fromDatabase); // lenient: invalid entries dropped
+
+$providers = EmbedProviders::fromArray($config, ['https://app.example.com']); // + your own origins (refused)
+
+$embed = $providers->resolveDirective($node->label, $node->attributes); // no label, exactly provider + id, or null
+if ($embed !== null) {
+    // $embed->url (the https frame URL), $embed->provider->title, $embed->provider->aspectClass() (16-9)
+}
+$embed = $providers->match($pastedUrl);                    // the provider that reads a URL, or null
+```
+
+A frame is never rendered on the page's own origin: when the frame URL is on `location.origin` the editor (also
+read-only) shows a link card instead, and a provider whose template is on the request's origin is dropped from the
+field. Serve your own embeddable files from a separate origin (see [SECURITY](SECURITY.md#embeds-120)).
+
+The bundle's own renderer (`milkdown_markdown`) keeps `::embed` an empty inert block, as every leaf directive without a
+host renderer. A public page should render a link to the provider rather than a frame.
 
 ## Keyboard and accessibility
 

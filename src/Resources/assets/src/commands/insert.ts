@@ -16,7 +16,7 @@ export type InsertItem = {
 };
 
 /** Blocks of the `/` menu offered by *Insert*, in this order (the others turn the current block). */
-export const INSERT_BLOCKS = ['h1', 'h2', 'h3', 'bullet_list', 'ordered_list', 'task_list', 'table', 'code', 'callout', 'divider', 'math', 'mermaid'] as const;
+export const INSERT_BLOCKS = ['h1', 'h2', 'h3', 'bullet_list', 'ordered_list', 'task_list', 'table', 'code', 'callout', 'divider', 'math', 'mermaid', 'embed'] as const;
 
 /**
  * Puts the caret where a new block goes: an empty top-level paragraph is reused, otherwise an empty paragraph is

@@ -6,6 +6,10 @@ namespace Nowo\MilkdownEditorBundle\Form;
 
 use Nowo\MilkdownEditorBundle\Csp\CspNonceProviderInterface;
 use Nowo\MilkdownEditorBundle\DependencyInjection\Configuration;
+use Nowo\MilkdownEditorBundle\Embed\EmbedProvider;
+use Nowo\MilkdownEditorBundle\Embed\EmbedProviders;
+use Nowo\MilkdownEditorBundle\Embed\EmbedProviderSourceInterface;
+use Nowo\MilkdownEditorBundle\Embed\InvalidEmbedProviderException;
 use Nowo\MilkdownEditorBundle\Feature;
 use Nowo\MilkdownEditorBundle\Form\DataTransformer\MarkdownNewlineTransformer;
 use Nowo\MilkdownEditorBundle\Markdown\HostSchemes;
@@ -18,6 +22,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -52,7 +58,8 @@ use function strlen;
  * `csp_nonce`, `max_length` (bytes; with symfony/validator a `Length` constraint is
  * added, by default the renderer's `max_input_length`, so oversized Markdown is rejected when it is written),
  * `link_sections` and `link_schemes` (1.18, `link_picker`: the sections URL template with `{id}`, and the schemes an
- * external link may use, a subset of `http`, `https`, `mailto`).
+ * external link may use, a subset of `http`, `https`, `mailto`), `embeds` (1.20: `{providers: [...]}`, the allowlist of the
+ * `embed` node; default: the host's {@see EmbedProviderSourceInterface}, else the profile's `embeds.providers`).
  *
  * @extends AbstractType<string>
  *
@@ -156,6 +163,16 @@ final class MilkdownEditorType extends AbstractType
         ],
     ];
 
+    /**
+     * 1.20 (ME-EMBEDS): UI strings of the `embed` node, sent only to fields with embed providers.
+     *
+     * @var list<string>
+     */
+    public const EMBED_MESSAGE_KEYS = [
+        'embed.region', 'embed.loading', 'embed.choose', 'embed.choose_text', 'embed.embed', 'embed.keep_link',
+        'embed.prompt', 'embed.url', 'embed.insert', 'embed.cancel', 'embed.invalid', 'slash.embed',
+    ];
+
     /** Panels of the comment thread component (1.6). */
     public const COMMENT_PANELS = ['margin', 'sidebar', 'container', 'none'];
 
@@ -166,6 +183,8 @@ final class MilkdownEditorType extends AbstractType
      * @param int $maxInputLength Default `max_length` (the renderer's `max_input_length`)
      * @param list<string> $markColors The renderer's `mark_colors`: the colours the editor offers (1.4, audit DB-I7)
      * @param HostSchemes|null $hostSchemes The renderer's `host_schemes`: fields with them get the image placeholder text (1.9)
+     * @param EmbedProviderSourceInterface|null $embedSource 1.20: the host's runtime embed providers (null: the profile's)
+     * @param RequestStack|null $requestStack 1.20: providers on the request's own origin are dropped (audit ZLN-M1)
      */
     public function __construct(
         private readonly ProfileRegistry $profiles,
@@ -174,6 +193,8 @@ final class MilkdownEditorType extends AbstractType
         private readonly int $maxInputLength = MilkdownMarkdownRenderer::DEFAULT_MAX_INPUT_LENGTH,
         private readonly array $markColors = [],
         private readonly ?HostSchemes $hostSchemes = null,
+        private readonly ?EmbedProviderSourceInterface $embedSource = null,
+        private readonly ?RequestStack $requestStack = null,
     ) {
     }
 
@@ -189,7 +210,8 @@ final class MilkdownEditorType extends AbstractType
     }
 
     /**
-     * Exposes `milkdown_options` (the widget JSON) and `milkdown_nonce` to the form theme.
+     * Exposes `milkdown_options` (the widget JSON), `milkdown_nonce` and `milkdown_embeds` (1.20: the embed providers,
+     * written in their own nonce'd JSON script, never in the widget attribute: audit GX-L2) to the form theme.
      *
      * @param FormView $view The field view
      * @param FormInterface<mixed> $form The field
@@ -203,6 +225,14 @@ final class MilkdownEditorType extends AbstractType
         $locale = null;
         /** @var list<string> $features */
         $features = $options['features'];
+        /** @var array{providers: list<array<string, string>>, own_origins: list<string>} $option */
+        $option = $options['embeds'];
+        // A template on the request's own origin never frames (a same-origin frame can remove its sandbox: ZLN-M1).
+        $request = $this->requestStack?->getMainRequest();
+        $own     = $request instanceof Request ? EmbedProvider::origin($request->getSchemeAndHttpHost()) : null;
+        $embeds  = ['providers' => array_values(array_filter($option['providers'], static fn (array $p): bool => EmbedProvider::origin($p['template']) !== $own))];
+
+        $view->vars['milkdown_embeds'] = $embeds['providers'] !== [] ? $embeds : null;
 
         $view->vars['milkdown_nonce']   = $nonce;
         $view->vars['milkdown_theme']   = $options['theme'];
@@ -219,7 +249,7 @@ final class MilkdownEditorType extends AbstractType
             'icons'         => $options['icons'],
             'upload'        => $options['upload_url'] === null ? null : $this->upload($options),
             'collaboration' => $options['collaboration'],
-            'messages'      => (object) $this->messages($features, $options['collaboration'] !== null),
+            'messages'      => (object) $this->messages($features, $options['collaboration'] !== null, $embeds['providers'] !== []),
         ];
         // 1.2.1: only when set, so fields with the defaults keep the same widget JSON.
         // 1.4: the editor offers the colours the renderer accepts (only with the colors feature: same JSON otherwise).
@@ -319,7 +349,13 @@ final class MilkdownEditorType extends AbstractType
             'link_schemes'         => LinkUrl::SCHEMES,
             'comments'             => null,
             'version'              => null,
-            'attr'                 => ['rows' => 12],
+            'embeds'               => function (Options $o): array {
+                $name = is_string($o['profile']) ? $o['profile'] : $this->profiles->defaultName();
+                $own  = $this->profiles->get($name)['embeds']['own_origins'] ?? [];
+
+                return ['providers' => $this->embedProviders($name, $own), 'own_origins' => $own];
+            },
+            'attr' => ['rows' => 12],
         ]);
 
         $resolver->setAllowedTypes('profile', ['null', 'string']);
@@ -368,6 +404,8 @@ final class MilkdownEditorType extends AbstractType
 
             return $schemes;
         });
+        $resolver->setAllowedTypes('embeds', 'array');
+        $resolver->setNormalizer('embeds', static fn (Options $o, array $value): array => self::normaliseEmbeds($value));
         $resolver->setAllowedTypes('comments', ['null', 'array']);
         $resolver->setAllowedTypes('version', ['null', 'array']);
         $resolver->setNormalizer('version', static fn (Options $o, ?array $value): ?array => $value === null ? null : self::normaliseVersion($value));
@@ -457,6 +495,59 @@ final class MilkdownEditorType extends AbstractType
         }
 
         return ['url' => $url, 'csrf_token' => $token, 'can_create' => $canCreate, 'panel' => $panel, 'container' => $container, 'topic' => $topic];
+    }
+
+    /**
+     * Validates the `embeds` option (1.20): `{providers: [...], own_origins?: [...]}`, each provider checked by
+     * {@see EmbedProviders::fromArray()} (https template with `{id}` in its path or query and not on an own origin,
+     * patterns that compile in PCRE and RegExp, a known aspect).
+     *
+     * @param array<mixed> $value The option
+     *
+     * @return array{providers: list<array{name: string, match: string, id: string, template: string, aspect: string, title: string}>, own_origins: list<string>}
+     */
+    public static function normaliseEmbeds(array $value): array
+    {
+        foreach (array_keys($value) as $key) {
+            if ($key !== 'providers' && $key !== 'own_origins') {
+                throw new InvalidOptionsException(sprintf('Unknown "embeds" option key "%s". Allowed: providers, own_origins.', (string) $key));
+            }
+        }
+        $providers = $value['providers'] ?? [];
+        $origins   = $value['own_origins'] ?? [];
+        if (!is_array($providers) || !is_array($origins)) {
+            throw new InvalidOptionsException('The "embeds.providers" and "embeds.own_origins" options are lists.');
+        }
+        $own = [];
+        foreach ($origins as $origin) {
+            $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;
+            if ($normal === null) {
+                throw new InvalidOptionsException('The "embeds.own_origins" option lists http(s) origins such as https://app.example.com.');
+            }
+            $own[] = $normal;
+        }
+        try {
+            return ['providers' => EmbedProviders::fromArray($providers, $own)->toArray(), 'own_origins' => $own];
+        } catch (InvalidEmbedProviderException $e) {
+            throw new InvalidOptionsException('The "embeds" option is invalid: ' . $e->getMessage(), 0, $e);
+        }
+    }
+
+    /**
+     * 1.20: the embed providers of a profile: the host port's (invalid entries dropped), else the configuration's.
+     *
+     * @param list<string> $ownOrigins The profile's `embeds.own_origins`
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function embedProviders(string $profile, array $ownOrigins): array
+    {
+        $runtime = $this->embedSource?->embedProviders($profile);
+        if ($runtime !== null) {
+            return EmbedProviders::fromUntrusted($runtime, $ownOrigins)->toArray();
+        }
+
+        return $this->profiles->get($profile)['embeds']['providers'] ?? [];
     }
 
     /**
@@ -642,10 +733,11 @@ final class MilkdownEditorType extends AbstractType
      *
      * @param list<string> $features Enabled features (their extra strings are added)
      * @param bool $collaboration Whether the field has collaboration (the strings of its states are added)
+     * @param bool $embeds Whether the field has embed providers (1.20: the strings of the embed node are added)
      *
      * @return array<string, string>
      */
-    private function messages(array $features, bool $collaboration): array
+    private function messages(array $features, bool $collaboration, bool $embeds = false): array
     {
         if (!$this->translator instanceof TranslatorInterface) {
             return [];
@@ -656,6 +748,9 @@ final class MilkdownEditorType extends AbstractType
         }
         if ($collaboration) {
             $keys = [...$keys, ...self::COLLABORATION_MESSAGE_KEYS];
+        }
+        if ($embeds) {
+            $keys = [...$keys, ...self::EMBED_MESSAGE_KEYS];
         }
         // 1.9 (ME-5): the placeholder of an image that cannot be shown, only with host references.
         if ($this->hostSchemes instanceof HostSchemes && !$this->hostSchemes->isEmpty()) {

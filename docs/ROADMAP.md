@@ -105,7 +105,7 @@ Shipped, by area (each opt-in through `features` unless noted; see [USAGE](USAGE
 | Tables | Table toolbar, header conversion, copy as CSV | No | — | E | Later |
 | Embeds | Images with caption, size, alignment | Yes | Yes | — | Lightbox: **Next** |
 | Embeds | Host file cards and previews | Yes | Yes | — | — |
-| Embeds | External embeds from an allow-list | No | No | E + H | **Next** |
+| Embeds | External embeds from an allow-list | Yes (1.20) | Helper (1.20) | H | Server renderer in the host |
 | Embeds | Bookmark cards with link previews | No | No | E + H | **Next** |
 | Links | Page and section links by id, link picker | Yes | Yes | — | — |
 | Links | Smart paste of page URLs as page links | Partial (host file URLs) | — | E | Later |
@@ -201,9 +201,9 @@ Ordered by value. One line each: what it is and why it helps.
 
 ### Embeds and bookmarks
 
-- **Embeds:** providers from a host allow-list (D2); the bundle owns fixed URL → embed-URL transforms (no oEmbed
-  fetch) and renders `<iframe sandbox referrerpolicy="no-referrer" loading="lazy" title>` only when the provider is
-  allow-listed **and** the host CSP `frame-src` lists it; otherwise a link. Exports and search always see a link.
+- **Embeds (1.20, done in the editor):** providers from a host allow-list (`embeds.providers`, form option or
+  `EmbedProviderSourceInterface`), `::embed{provider id}` only, frames sandboxed, lazy, without referrer; paste chooser
+  and `/embed`. `EmbedProviders` checks directives on the server; the frame renderer of read pages belongs to the host.
 - **Bookmarks:** title, description and icon from a **host unfurl endpoint** (D3) that blocks private ranges,
   redirects to them, non-http(s) schemes and large bodies, with a cache; images proxied or omitted. Without the
   endpoint a bookmark renders as a link.

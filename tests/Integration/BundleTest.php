@@ -11,6 +11,7 @@ use Nowo\MilkdownEditorBundle\Diff\MarkdownDiffRendererInterface;
 use Nowo\MilkdownEditorBundle\Form\MilkdownEditorType;
 use Nowo\MilkdownEditorBundle\Markdown\MarkdownRendererInterface;
 use Nowo\MilkdownEditorBundle\NowoMilkdownEditorBundle;
+use Nowo\MilkdownEditorBundle\Tests\Unit\Embed\EmbedProvidersTest;
 use Nowo\MilkdownEditorBundle\Twig\MilkdownViewTwig;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -120,6 +121,33 @@ final class BundleTest extends TestCase
 
         $form->submit(['body' => "a\r\nb\rc"]);
         self::assertSame("a\nb\nc", $form->get('body')->getData());
+    }
+
+    /**
+     * 1.20 (ME-EMBEDS): the providers go in their own nonce'd JSON script inside the widget (never the widget JSON).
+     */
+    #[Test]
+    public function itRendersTheEmbedProvidersInANonceScript(): void
+    {
+        $container = $this->container(['profiles' => ['default' => ['embeds' => ['providers' => [['title' => 'Video </script><b>'] + EmbedProvidersTest::YOUTUBE]]]]]);
+        $request   = Request::create('/');
+        $request->attributes->set('csp_nonce', 'n0nce');
+        $this->service($container, 'request_stack', RequestStack::class)->push($request);
+        $twig    = $this->service($container, 'twig', Environment::class);
+        $factory = $this->service($container, FormFactoryInterface::class, FormFactoryInterface::class);
+        $html    = $twig->createTemplate('{{ form_widget(form) }}')->render(['form' => $factory->createNamed('body', MilkdownEditorType::class)->createView()]);
+
+        self::assertSame(1, preg_match('#<script type="application/json" data-nowo-milkdown-embeds nonce="n0nce">([^<]*)</script>#', $html, $m));
+        self::assertStringNotContainsString('</script><b>', $html);
+        /** @var array{providers: list<array<string, string>>} $embeds */
+        $embeds = json_decode($m[1], true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame('Video </script><b>', $embeds['providers'][0]['title']);
+        self::assertSame(EmbedProvidersTest::YOUTUBE['template'], $embeds['providers'][0]['template']);
+        self::assertSame(1, preg_match('/data-nowo-milkdown-options="([^"]+)"/', $html, $o));
+        self::assertStringNotContainsString('youtube', $o[1]);
+
+        $plain = $twig->createTemplate('{{ form_widget(form) }}')->render(['form' => $factory->createNamed('body', MilkdownEditorType::class, null, ['embeds' => ['providers' => []]])->createView()]);
+        self::assertStringNotContainsString('data-nowo-milkdown-embeds', $plain);
     }
 
     #[Test]

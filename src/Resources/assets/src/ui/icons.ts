@@ -60,6 +60,7 @@ export const ITEM_GLYPHS: Readonly<Record<string, string>> = {
   file_link: 'link',
   file_icon: 'file',
   file_preview: 'photo',
+  embed: 'movie',
   file_view: 'file',
   file_height: 'arrow-down',
   image_edit: 'photo',

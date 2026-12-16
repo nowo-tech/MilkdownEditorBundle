@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Nowo\MilkdownEditorBundle\DependencyInjection;
 
+use Nowo\MilkdownEditorBundle\Embed\EmbedProvider;
+use Nowo\MilkdownEditorBundle\Embed\EmbedProviders;
+use Nowo\MilkdownEditorBundle\Embed\InvalidEmbedProviderException;
 use Nowo\MilkdownEditorBundle\Feature;
 use Nowo\MilkdownEditorBundle\Markdown\DocumentProcessor;
 use Nowo\MilkdownEditorBundle\Markdown\FileCard;
@@ -20,6 +23,7 @@ use function array_filter;
 use function array_key_exists;
 use function array_map;
 use function count;
+use function get_debug_type;
 use function implode;
 use function in_array;
 use function is_array;
@@ -167,6 +171,7 @@ final class Configuration implements ConfigurationInterface
                             ->thenInvalid('action_bar_insert accepts file and icon only (%s).')
                         ->end()
                     ->end()
+                    ->append($this->embedsNode())
                 ->end()
             ->end();
 
@@ -440,6 +445,60 @@ final class Configuration implements ConfigurationInterface
         }
 
         return null;
+    }
+
+    /**
+     * 1.20 (ME-EMBEDS): `embeds.providers`, the allowlist of the `embed` node (none by default).
+     */
+    private function embedsNode(): ArrayNodeDefinition
+    {
+        $node = (new TreeBuilder('embeds'))->getRootNode();
+        $node
+            ->info('1.20: the `embed` node (`::embed{provider=<name> id=<id>}`). No provider by default: the host lists them. The host must also allow each template origin in its CSP frame-src.')
+            ->addDefaultsIfNotSet()
+            ->children()
+                ->arrayNode('providers')
+                    ->info('At most ' . EmbedProviders::MAX_PROVIDERS . ' entries {name, match, id, template, aspect, title}: match starts with ^https:// and captures the id, id is the whole-id pattern, template is an https URL with {id}, aspect one of ' . implode(', ', EmbedProvider::ASPECTS) . '.')
+                    ->arrayPrototype()
+                        ->children()
+                            ->scalarNode('name')->isRequired()->end()
+                            ->scalarNode('match')->isRequired()->end()
+                            ->scalarNode('id')->isRequired()->end()
+                            ->scalarNode('template')->isRequired()->end()
+                            ->scalarNode('aspect')->defaultValue('16/9')->end()
+                            ->scalarNode('title')->defaultNull()->end()
+                        ->end()
+                    ->end()
+                    ->defaultValue([])
+                ->end()
+                ->arrayNode('own_origins')
+                    ->info('1.20 (audit ZLN-M1): the host\'s own origins (https://app.example.com); a template on one of them is refused, as one on the request\'s origin. A same-origin frame can remove its sandbox: serve embeddable files from a separate origin.')
+                    ->scalarPrototype()->end()
+                    ->defaultValue([])
+                ->end()
+            ->end()
+            ->validate()
+                ->always(static function (array $v): array {
+                    /** @var array{providers: list<mixed>, own_origins: list<mixed>} $v */
+                    $origins = [];
+                    foreach ($v['own_origins'] as $origin) {
+                        $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;
+                        if ($normal === null) {
+                            throw new InvalidConfigurationException(sprintf('Invalid embeds.own_origins entry "%s": an http(s) origin such as https://app.example.com.', is_string($origin) ? $origin : get_debug_type($origin)));
+                        }
+                        $origins[] = $normal;
+                    }
+                    try {
+                        $providers = EmbedProviders::fromArray(array_map(static fn (mixed $e): mixed => is_array($e) ? array_filter($e, static fn (mixed $x): bool => $x !== null) : $e, $v['providers']), $origins)->toArray();
+                    } catch (InvalidEmbedProviderException $e) {
+                        throw new InvalidConfigurationException($e->getMessage(), 0, $e);
+                    }
+
+                    return ['providers' => $providers, 'own_origins' => $origins];
+                })
+            ->end();
+
+        return $node;
     }
 
     private function iconsNode(string $info): ArrayNodeDefinition

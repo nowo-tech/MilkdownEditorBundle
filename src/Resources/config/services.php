@@ -6,6 +6,7 @@ use Nowo\MilkdownEditorBundle\Csp\CspNonceProviderInterface;
 use Nowo\MilkdownEditorBundle\Csp\RequestAttributeCspNonceProvider;
 use Nowo\MilkdownEditorBundle\Diff\MarkdownDiffRenderer;
 use Nowo\MilkdownEditorBundle\Diff\MarkdownDiffRendererInterface;
+use Nowo\MilkdownEditorBundle\Embed\EmbedProviderSourceInterface;
 use Nowo\MilkdownEditorBundle\EventListener\WorkerBoundaryResetListener;
 use Nowo\MilkdownEditorBundle\Form\MilkdownEditorType;
 use Nowo\MilkdownEditorBundle\Markdown\Directive\DirectiveRendererInterface;
@@ -115,6 +116,9 @@ return static function (ContainerConfigurator $container): void {
             service('translator')->nullOnInvalid(),
         ])
         ->arg('$hostSchemes', service(HostSchemes::class))
+        // 1.20 (ME-EMBEDS): alias EmbedProviderSourceInterface to a host service to serve the embed providers at runtime.
+        ->arg('$embedSource', service(EmbedProviderSourceInterface::class)->nullOnInvalid())
+        ->arg('$requestStack', service('request_stack')->nullOnInvalid())
         ->tag('form.type');
 
     $services->set(MilkdownEditorTwig::class)

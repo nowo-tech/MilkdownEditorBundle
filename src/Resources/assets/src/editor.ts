@@ -16,7 +16,9 @@ import type { EditorView } from '@milkdown/kit/prose/view';
 import { addFeatures } from './features';
 import { createPageResolver } from './link-titles';
 import { createUserResolver } from './user-names';
-import { pageHostConfig, parseOptions, sameOrigin } from './options';
+import { pageHostConfig, pageNonce, parseOptions, sameOrigin } from './options';
+import { parseEmbedProviders, readEmbedProviders } from './embed/providers';
+import { embedPasteHandler } from './embed/commands';
 import { parsePreviewTypes, withUrlPatterns } from './host';
 import { directives } from './nodes/directives';
 import { hostLinkSchema, imageAttributesSchema, imageLiftRemark, imageView } from './nodes/image';
@@ -194,6 +196,8 @@ export async function createEditor(root: HTMLElement, overrides: Partial<EditorO
     previewWrittenUrls: options.previewWrittenUrls === true,
     previewTypes: parsePreviewTypes(options.previewTypes),
     maxPreviews: options.maxPreviews,
+    // 1.20 (ME-EMBEDS): the widget's nonce'd providers script, or the host's own `createEditor()` option.
+    embeds: options.embeds !== undefined ? parseEmbedProviders(options.embeds) : readEmbedProviders(root, pageNonce(root.ownerDocument)),
   };
   // 1.18 `link_picker`: one picker for the link button, Mod-k, `[[` and *Edit link* (a lazy chunk, loaded on first use).
   if (options.features.includes('link_picker') && !options.readonly) {
@@ -285,6 +289,14 @@ export async function createEditor(root: HTMLElement, overrides: Partial<EditorO
           handlePaste: (view, event, slice) => smart(view, event) || (prev.handlePaste?.(view, event, slice) ?? false),
           // DN-L1: every other paste path drops unsafe link and image targets the same way.
           transformPasted: (slice, view, plain) => clipboardModule.cleanPasted(prev.transformPasted ? prev.transformPasted(slice, view, plain) : slice, options.hostSchemes),
+        }));
+      }
+      // 1.20 (ME-EMBEDS): a pasted provider URL offers *Embed* / *Keep as link* (first: before the smart paste).
+      if (runtime.embeds.length > 0 && !options.readonly) {
+        const embedPaste = embedPasteHandler(runtime);
+        ctx.update(editorViewOptionsCtx, (prev) => ({
+          ...prev,
+          handlePaste: (view, event, slice) => embedPaste(view, event) || (prev.handlePaste?.(view, event, slice) ?? false),
         }));
       }
     })

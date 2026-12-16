@@ -1,6 +1,7 @@
 /**
  * Directive nodes of the FR-075 dialect: containers (callout, details, align and unknown names kept as is),
- * leaf directives (embedded host blocks such as `::beacon{type=issue …}`) and text directives (`:mark[…]`).
+ * leaf directives (embedded host blocks such as `::beacon{type=issue …}`; 1.20: `::embed`, see `embed.ts`) and text
+ * directives (`:mark[…]`).
  */
 import { $markSchema, $nodeSchema, $view } from '@milkdown/kit/utils';
 import type { Mark, Node as PmNode } from '@milkdown/kit/prose/model';
@@ -25,6 +26,8 @@ import { glyph } from '../ui/icons';
 import { catalogEntries, lazyIcons } from '../icons/open';
 import { fileCard } from '../dialect/file-card';
 import { onEditableChange } from '../plugins/editable';
+import { EMBED_DIRECTIVE } from '../embed/providers';
+import { embed, parseEmbedDirective } from './embed';
 
 const nameOf = (node: MdNode): string => (typeof node.name === 'string' && isDirectiveName(node.name) ? node.name : 'div');
 const isLabel = (node: MdNode | undefined): boolean => node?.type === 'paragraph' && node.data?.directiveLabel === true;
@@ -69,7 +72,7 @@ export const containerDirectiveSchema = $nodeSchema('containerDirective', () => 
   },
 }));
 
-export const leafDirectiveSchema = $nodeSchema('leafDirective', () => ({
+export const leafDirectiveSchema = $nodeSchema('leafDirective', (ctx) => ({
   group: 'block',
   atom: true,
   selectable: true,
@@ -88,6 +91,9 @@ export const leafDirectiveSchema = $nodeSchema('leafDirective', () => ({
   parseMarkdown: {
     match: ({ type }) => type === 'leafDirective',
     runner: (state, node, type) => {
+      // 1.20 (ME-EMBEDS): `::embed` becomes the embed node (or plain text) when the field has providers.
+      const md = node as MdNode;
+      if (md.name === EMBED_DIRECTIVE && parseEmbedDirective(ctx, state, textOf(md), md.attributes)) return;
       state.addNode(type, {
         name: nameOf(node as MdNode),
         label: textOf(node as MdNode),
@@ -424,4 +430,6 @@ export const directives = [
   leafDirectiveSchema,
   leafDirectiveView,
   textDirectiveSchema,
+  // 1.20 (ME-EMBEDS)
+  embed,
 ].flat();
