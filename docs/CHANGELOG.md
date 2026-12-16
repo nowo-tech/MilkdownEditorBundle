@@ -40,6 +40,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- **Embeds (ME-EMBEDS).** An `embed` node fed by an allowlist of providers the host supplies: profile key
+  `embeds.providers`, form option `embeds`, or the new host port `EmbedProviderSourceInterface` (runtime, e.g. an
+  instance setting). Each provider is `{name, match, id, template, aspect, title}`; the bundle ships none (the demo has
+  one example). The Markdown form is the leaf directive `::embed{provider=<name> id=<id>}` (provider and id only, never a
+  URL); a directive with an unknown provider, a refused id, a label or any other attribute stays plain text and never
+  becomes a frame. Pasting a provider URL offers *Embed* / *Keep as link*; `/embed` asks for a URL. The frame is
+  sandboxed (`allow-scripts allow-same-origin allow-presentation`), `referrerpolicy="no-referrer"`, `loading="lazy"`,
+  with a placeholder card and an aspect-ratio class. `Nowo\MilkdownEditorBundle\Embed\EmbedProviders` checks providers
+  and directives on the server (reusable by a host renderer). The host must add each template origin to its CSP
+  `frame-src`. New UI strings `embed.*` and `slash.embed` in the 7 locales.
+
 ### Changed
 
 - Dependency updates (2026-12): @milkdown/crepe, kit and plugin-collab 7.25.0, mdast-util-directive 3.2.1, @types/node 26.6.11; committed asset build rebuilt. No editor API or option change.

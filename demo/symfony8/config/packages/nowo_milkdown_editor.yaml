@@ -15,6 +15,16 @@ nowo_milkdown_editor:
             # 1.8: images become images, the other allowed types file cards (file_cards); the server decides the kind.
             upload_accept_images: ['image/png', 'image/jpeg', 'image/gif', 'image/webp']
             upload_accept_files: ['application/pdf', 'text/csv', '.csv', 'text/plain', '.txt', '.md', 'application/zip', '.docx', '.xlsx']
+            # 1.20 (ME-EMBEDS): one example provider. The bundle ships none: the host lists them (and allows each
+            # template origin in its CSP frame-src, see ContentSecurityPolicySubscriber). Paste a video URL or type /embed.
+            embeds:
+                providers:
+                    - name: youtube
+                      match: '^https://(?:www\.|m\.)?youtube\.com/watch\?v=([\w-]{11})'
+                      id: '[\w-]{11}'
+                      template: 'https://www.youtube-nocookie.com/embed/{id}'
+                      aspect: '16/9'
+                      title: Video
         # 1.9: host references (markdown.host_schemes), images with caption / width / alignment, file views, "+" button.
         files:
             features: [toolbar, link_tooltip, placeholder, cursor, slash_menu, context_menu, block_actions, image_block, insert_button, file_cards]

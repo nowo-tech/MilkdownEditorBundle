@@ -19,8 +19,9 @@ afterEach(async () => {
 
 const view = (h: MilkdownEditorHandle): EditorView => h.builder.editor.action((ctx) => ctx.get(editorViewCtx));
 const q = <T extends Element = HTMLElement>(h: MilkdownEditorHandle, selector: string): T | null => h.root.querySelector<T>(selector);
+// The lazy catalog chunk is transformed on first use: give it up to a second (it took longer once the module graph grew).
 const settle = async (): Promise<void> => {
-  for (let i = 0; i < 6; i++) await tick(40);
+  for (let i = 0; i < 25; i++) await tick(40);
 };
 
 describe('read-only callouts', () => {

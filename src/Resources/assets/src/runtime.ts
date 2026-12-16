@@ -53,6 +53,8 @@ export type Runtime = {
   openLinkPicker: ((view: import('@milkdown/kit/prose/view').EditorView, init?: import('./ui/link-picker').PickerInit, onCancel?: () => void) => void) | null;
   /** 1.18 `link_picker`: whether the picker offers wiki pages (the host gave a candidates URL). */
   linkPickerPages: boolean;
+  /** 1.20 (ME-EMBEDS): the field's embed providers (the host's allowlist); empty: no embed node, paste rule or `/embed`. */
+  embeds: readonly import('./embed/providers').EmbedProvider[];
   /** MUX-41 `top_bar`: the controls of Crepe's top bar (filled when it renders), null without the feature. */
   topBar: import('./features/top-bar').TopBarEntry[] | null;
 };
@@ -79,6 +81,7 @@ export const defaultRuntime = (): Runtime => ({
   maxPreviews: 500,
   previewFiles: new Set(),
   topBar: null,
+  embeds: [],
   ...sectionMemory(),
   openLinkPicker: null,
   linkPickerPages: false,

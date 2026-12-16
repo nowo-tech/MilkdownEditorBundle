@@ -189,4 +189,10 @@ export type EditorOptions = {
   linkSchemes: string[];
   nonce: string;
   messages: Messages;
+  /**
+   * 1.20 (ME-EMBEDS) `embeds.providers`: `{name, match, id, template, aspect, title}` entries (or `{providers: [...]}`).
+   * Read from the widget's nonce'd `script[data-nowo-milkdown-embeds]` (never from the widget's JSON attribute), or
+   * passed by a host's own `createEditor()` call.
+   */
+  embeds?: unknown;
 };

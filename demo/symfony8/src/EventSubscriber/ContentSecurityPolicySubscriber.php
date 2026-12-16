@@ -45,7 +45,8 @@ final class ContentSecurityPolicySubscriber implements EventSubscriberInterface
             "form-action 'self'",
             "font-src 'self' data:",
             "img-src 'self' data: blob:",
-            "frame-src 'self'",
+            // 1.20 (ME-EMBEDS): every embed provider's template origin (the demo's one example provider).
+            "frame-src 'self' https://www.youtube-nocookie.com",
             "style-src-elem 'self' 'nonce-{$nonce}'",
             "style-src-attr 'unsafe-inline'",
             "script-src 'self' 'nonce-{$nonce}'",

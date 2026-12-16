@@ -15,6 +15,7 @@ import { isHandle, isIconName, isUuid } from './dialect/patterns';
 import { safeUrl } from './link-titles';
 import { pickerAvailable, t, type PageInfo, type Runtime } from './runtime';
 import { glyphFor } from './ui/icons';
+import { promptAndInsert } from './embed/commands';
 import { catalogEntries, openPickerAtCaret } from './icons/open';
 import { mergeEntries, searchIcons } from './icons/search';
 import type { Range, SuggestItem, SuggestTrigger } from './plugins/suggest';
@@ -210,6 +211,8 @@ export function slashItems(ctx: Ctx, options: EditorOptions, runtime: Runtime): 
   // 1.7: *Icon…* opens the picker at the caret (inline) when there are icons to pick; otherwise it types `:`.
   if (pickerAvailable(runtime)) out.push(block('icon', (view) => void openPickerAtCaret(view, runtime)));
   else if (options.suggestions[':']) out.push(block('icon', text(':')));
+  // 1.20 (ME-EMBEDS): *Embed…* asks for a URL a provider reads.
+  if (runtime.embeds.length > 0 && !options.readonly) out.push(block('embed', (view) => void promptAndInsert(view, runtime)));
   // 1.9 (ME-6): the same picker with another view of the files (with `file_cards`), after *Icon…* so `/icon` keeps its item.
   if (pick && options.features.includes('file_cards')) {
     for (const view of ['link', 'icon', 'preview'] as const) out.push(block(`file_${view}`, (v) => pick(v, view)));

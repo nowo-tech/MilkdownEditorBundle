@@ -6,6 +6,7 @@
 import { directive } from 'micromark-extension-directive';
 import { directiveFromMarkdown, directiveToMarkdown } from 'mdast-util-directive';
 import { serialise, splitText } from './patterns';
+import { serialiseEmbed, type EmbedRef } from '../embed/providers';
 import { headingIdHandlers, resolveHeadings, takeSuffixes } from './heading-id';
 
 export type MdNode = {
@@ -141,6 +142,8 @@ export function remarkNowoDialect(this: Processor): (tree: MdNode, file?: { valu
       wikiRef: (n: { pageId: string; anchor?: string }) => serialise.wikiRef(n),
       mention: (n: { handle: string }) => serialise.mention(n),
       tablerIcon: (n: { name: string }) => serialise.tablerIcon(n),
+      // 1.20 (ME-EMBEDS): `::embed{provider=… id=…}`, always `id=` (mdast-util-directive would write `{#id …}`).
+      nowoEmbed: (n: EmbedRef) => serialiseEmbed(n),
       // 1.18: the `{#id}` heading suffix, written verbatim.
       ...headingIdHandlers,
     },

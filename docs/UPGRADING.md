@@ -4,6 +4,7 @@
 
 - [General procedure](#general-procedure)
 - [Unreleased](#unreleased)
+- [To 1.20.0](#to-1200)
 - [To 1.19.2](#to-1192)
 - [To 1.19.1](#to-1191)
 - [To 1.19.0](#to-1190)
@@ -49,6 +50,29 @@ names, the form theme block, the `--nowo-milkdown-*` tokens, the Markdown dialec
 interfaces and `window.NowoMilkdownEditor`.
 
 ## Unreleased
+
+## To 1.20.0
+
+From **1.19.2**:
+
+```bash
+composer update nowo-tech/milkdown-editor-bundle
+php bin/console assets:install
+```
+
+Nothing changes until you list embed providers (`embeds.providers` in a profile, the `embeds` form option, or an alias
+of `EmbedProviderSourceInterface`). To offer embeds:
+
+1. List the providers (see [CONFIGURATION](CONFIGURATION.md#embeds-120)); the bundle ships none.
+2. Add each template origin to your CSP `frame-src` (see [SECURITY](SECURITY.md#content-security-policy)).
+3. If you override `Form/milkdown_editor_theme.html.twig`, copy the new `data-nowo-milkdown-embeds` script block into
+   your copy: without it the editor gets no providers.
+4. Rendering on the server: `::embed` stays an empty inert block in `milkdown_markdown`; render it yourself with a
+   `DirectiveRendererInterface` for `embed` and `EmbedProviders::resolveAttributes()` (see
+   [USAGE](USAGE.md#embeds-120)).
+
+If you already stored `::embed` leaf directives for your own renderer, editors with providers now read them with the
+embed rules (exactly `provider` and `id`); other forms show as text there.
 
 ## To 1.19.2
 

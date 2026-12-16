@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace Nowo\MilkdownEditorBundle\Tests\Unit\Form;
 
 use Nowo\MilkdownEditorBundle\Csp\CspNonceProviderInterface;
+use Nowo\MilkdownEditorBundle\Embed\EmbedProviderSourceInterface;
 use Nowo\MilkdownEditorBundle\Feature;
 use Nowo\MilkdownEditorBundle\Form\DataTransformer\MarkdownNewlineTransformer;
 use Nowo\MilkdownEditorBundle\Form\MilkdownEditorType;
 use Nowo\MilkdownEditorBundle\Markdown\HostSchemes;
 use Nowo\MilkdownEditorBundle\ProfileRegistry;
+use Nowo\MilkdownEditorBundle\Tests\Unit\Embed\EmbedProvidersTest;
 use Nowo\MilkdownEditorBundle\Theme;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -440,5 +442,85 @@ final class MilkdownEditorTypeTest extends TypeTestCase
         self::assertSame('T:collab.standalone', ((array) $collab['messages'])['collab.standalone'] ?? null);
         self::assertSame('T:collab.save_waiting', ((array) $collab['messages'])['collab.save_waiting'] ?? null);
         self::assertSame(1500, ((array) $collab['collaboration'])['connectTimeout'] ?? null);
+    }
+
+    /**
+     * 1.20 (ME-EMBEDS): the `embeds` option — validated, sent apart from the widget JSON, with its strings.
+     */
+    #[Test]
+    public function embedProvidersAreValidatedAndExposedApartFromTheWidgetJson(): void
+    {
+        $none = $this->factory->create(MilkdownEditorType::class)->createView()->vars;
+        self::assertNull($none['milkdown_embeds']);
+
+        $view = $this->factory->create(MilkdownEditorType::class, null, ['embeds' => ['providers' => [EmbedProvidersTest::YOUTUBE]]])->createView()->vars;
+        self::assertSame(['providers' => [EmbedProvidersTest::YOUTUBE]], $view['milkdown_embeds']);
+        /** @var array<string, mixed> $options */
+        $options = $view['milkdown_options'];
+        self::assertArrayNotHasKey('embeds', $options);
+
+        self::assertSame(['providers' => []], MilkdownEditorType::normaliseEmbeds([]));
+        foreach ([
+            [['src' => []], 'Unknown "embeds" option key "src"'],
+            [['providers' => 'x'], 'is a list of providers'],
+            [['providers' => [['template' => 'javascript:alert({id})'] + EmbedProvidersTest::YOUTUBE]], 'The "embeds" option is invalid: Invalid "template"'],
+        ] as [$value, $message]) {
+            try {
+                $this->factory->create(MilkdownEditorType::class, null, ['embeds' => $value]);
+                self::fail('Expected invalid options: ' . $message);
+            } catch (InvalidOptionsException $e) {
+                self::assertStringContainsString($message, $e->getMessage());
+            }
+        }
+    }
+
+    #[Test]
+    public function embedProvidersComeFromTheProfileOrTheHostPort(): void
+    {
+        $profiles   = new ProfileRegistry(['default' => self::PROFILE, 'wiki' => ['embeds' => ['providers' => [EmbedProvidersTest::YOUTUBE]]] + self::PROFILE], 'default');
+        $translator = new class implements TranslatorInterface {
+            /**
+             * @param array<string, mixed> $parameters
+             */
+            public function trans(?string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
+            {
+                return 'T:' . $id;
+            }
+
+            public function getLocale(): string
+            {
+                return 'en';
+            }
+        };
+        $factory = Forms::createFormFactoryBuilder()->addExtension(new PreloadedExtension([new MilkdownEditorType($profiles, null, $translator)], []))->getFormFactory();
+        $view    = $factory->create(MilkdownEditorType::class, null, ['profile' => 'wiki'])->createView()->vars;
+        self::assertSame(['providers' => [EmbedProvidersTest::YOUTUBE]], $view['milkdown_embeds']);
+        /** @var array{messages: object} $options */
+        $options  = $view['milkdown_options'];
+        $messages = (array) $options['messages'];
+        self::assertSame('T:embed.embed', $messages['embed.embed']);
+        self::assertSame('T:slash.embed', $messages['slash.embed']);
+        /** @var array{messages: object} $plainOptions */
+        $plainOptions = $factory->create(MilkdownEditorType::class)->createView()->vars['milkdown_options'];
+        $plain        = (array) $plainOptions['messages'];
+        self::assertArrayNotHasKey('embed.embed', $plain);
+
+        $source = new class implements EmbedProviderSourceInterface {
+            /** @var list<string> */
+            public array $asked = [];
+
+            public function embedProviders(string $profile): ?array
+            {
+                $this->asked[] = $profile;
+
+                return $profile === 'wiki' ? null : [EmbedProvidersTest::DOCS, ['name' => 'bad'], 'x'];
+            }
+        };
+        $factory = Forms::createFormFactoryBuilder()->addExtension(new PreloadedExtension([new MilkdownEditorType($profiles, null, null, 10, [], null, $source)], []))->getFormFactory();
+        /** @var array{providers: list<array<string, string>>} $runtime */
+        $runtime = $factory->create(MilkdownEditorType::class)->createView()->vars['milkdown_embeds'];
+        self::assertSame(['docs'], array_column($runtime['providers'], 'name'));
+        self::assertSame(['providers' => [EmbedProvidersTest::YOUTUBE]], $factory->create(MilkdownEditorType::class, null, ['profile' => 'wiki'])->createView()->vars['milkdown_embeds']);
+        self::assertSame(['default', 'wiki'], $source->asked);
     }
 }

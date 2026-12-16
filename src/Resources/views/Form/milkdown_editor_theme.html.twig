@@ -8,6 +8,10 @@
 {% block milkdown_editor_widget %}
     <div class="nowo-milkdown" data-theme="{{ milkdown_theme|default('auto') }}" data-controller="nowo--milkdown-editor" data-nowo-milkdown-options="{{ milkdown_options|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE')) }}">
         {{- block('textarea_widget') -}}
+        {#- 1.20 (ME-EMBEDS): the embed providers in a nonce'd JSON script, never in the widget attribute (audit GX-L2). -#}
+        {%- if milkdown_embeds|default(null) is not empty %}
+        <script type="application/json" data-nowo-milkdown-embeds{% if milkdown_nonce|default(null) %} nonce="{{ milkdown_nonce }}"{% endif %}>{{ milkdown_embeds|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}</script>
+        {%- endif %}
     </div>
     {{ nowo_milkdown_editor_assets(milkdown_nonce|default(null)) }}
 {% endblock %}

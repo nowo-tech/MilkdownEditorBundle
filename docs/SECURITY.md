@@ -260,6 +260,27 @@ configuration, and a host resolver's answer is semi-trusted.
 - **Context (1.13).** A `ContextualHostFileResolverInterface` gets the host's render context, so a host can refuse files
   outside it (e.g. an API token's reach). The bundle never reads or stores the context.
 
+### Embeds (1.20)
+
+- **No stored URL.** The Markdown keeps `::embed{provider=<name> id=<id>}` only. The frame URL is rebuilt from the
+  host's https template every time; a crafted directive with a URL, `src=`, `allow=`, any extra attribute, a label, an
+  unknown provider or an id its pattern refuses never becomes a frame (plain text in the editor; `null` from
+  `EmbedProviders::resolveAttributes()` on the server).
+- **Escaping.** The id must match the provider's whole-id pattern first, then it is URL-encoded
+  (`encodeURIComponent`; the PHP side encodes the same way) into the template, so it can never change the origin or the
+  path segments of the template.
+- **Provider validation.** Templates are https with a host and `{id}` (no `javascript:`, `data:`, `http:` or user info);
+  patterns must compile and stay in the subset PCRE and RegExp read alike; at most 20 providers. Values from the host
+  port are validated the same way and dropped when invalid. The editor checks them again.
+- **The frame.** `sandbox="allow-scripts allow-same-origin allow-presentation"` (no popups, forms, top navigation or
+  downloads), `referrerpolicy="no-referrer"`, `loading="lazy"`, `allow="fullscreen"` only, and a `title`. The aspect
+  ratio is a class; no inline style is written.
+- **Where the list comes from.** The providers are read from a nonce'd `<script type="application/json">` inside the
+  widget, never from the widget's `data-nowo-milkdown-options` attribute, which a sanitizer may let through (as host
+  references, audit GX-L2).
+- **What remains.** A provider's own page runs its scripts in the frame, on its origin; list only providers you trust,
+  prefer their privacy-preserving hosts, and keep `frame-src` to those origins.
+
 ## Content Security Policy
 
 The widget works under `script-src 'self' 'nonce-…'` and `style-src-elem 'self' 'nonce-…'` with no `unsafe-inline`
@@ -283,6 +304,10 @@ for the demo content.
 
 With host previews, **`frame-src` is required**: list the preview origin (`'self'` if same-origin), and nothing broader. It
 is also what stops a frame on a page where HTML injection has already happened.
+
+With embed providers (1.20), **`frame-src` must list each provider's template origin** (for example
+`frame-src 'self' https://www.youtube-nocookie.com`), and nothing broader. The bundle never adds origins to the policy;
+a provider missing from `frame-src` shows its placeholder card and a CSP report instead of the frame.
 
 1.16 (`file_preview_written_urls`): previews of `url: written` pattern cards never frame the written URL. The frame
 source is the scheme's `preview` template with the id the anchored pattern matched (validated like every host id and
