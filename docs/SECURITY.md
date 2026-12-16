@@ -266,12 +266,31 @@ configuration, and a host resolver's answer is semi-trusted.
   host's https template every time; a crafted directive with a URL, `src=`, `allow=`, any extra attribute, a label, an
   unknown provider or an id its pattern refuses never becomes a frame (plain text in the editor; `null` from
   `EmbedProviders::resolveAttributes()` on the server).
-- **Escaping.** The id must match the provider's whole-id pattern first, then it is URL-encoded
-  (`encodeURIComponent`; the PHP side encodes the same way) into the template, so it can never change the origin or the
-  path segments of the template.
-- **Provider validation.** Templates are https with a host and `{id}` (no `javascript:`, `data:`, `http:` or user info);
-  patterns must compile and stay in the subset PCRE and RegExp read alike; at most 20 providers. Values from the host
-  port are validated the same way and dropped when invalid. The editor checks them again.
+- **Escaping.** The id must be 1 to 128 characters (checked before its pattern runs), not made only of dots, and match
+  the provider's whole-id pattern; then it is URL-encoded (`encodeURIComponent`; the PHP side encodes the same way) into
+  the template. `{id}` may stand only in the template's path or query (never in its scheme, host, port or fragment), and
+  the encoding turns `/`, `?`, `#`, `@` and `:` into escapes, so the id can neither change the origin nor add path
+  segments. Ids made only of dots are refused because `.` and `..` survive the encoding and a server would read them as
+  dot segments. An id the browser cannot encode (a lone surrogate) drops the embed.
+- **Never the host's own origin (audit ZLN-M1).** With `allow-scripts allow-same-origin`, a frame on the page's own
+  origin can reach into its parent and remove its own sandbox, so any HTML or SVG served on that origin (an uploaded
+  file, a preview) would run as the page: stored XSS. A template on one of `embeds.own_origins` is refused, providers
+  whose template is on the request's origin are dropped from the field, and the editor (also read-only) renders a link
+  card instead of a frame whenever the frame URL is on `location.origin`. **To embed your own files, serve them from a
+  separate origin** (a sandbox domain without cookies or session, e.g. `https://files.example-usercontent.com`) and list
+  that origin as the provider's template; never your application's origin.
+- **Provider validation.** Templates are https with a host, `{id}` in the path or query (no `javascript:`, `data:`,
+  `http:` or user info); patterns must compile and stay in the subset PCRE and RegExp read alike; at most 20
+  providers. Values from the host port are validated the same way and dropped when invalid. The editor (including
+  `createEditor({embeds})`) applies the same pattern checks.
+- **Pattern cost (audit ZLN-L3).** A group repeated by `*`, `+` or `{…}` must not hold a quantifier or a `|`
+  (`(?:a+)*`, `(a|aa)+`, `(?:\w{1,5}-){1,9}` are refused): nested quantifiers backtrack exponentially in both engines.
+  URLs read by `match` are at most 2048 characters and ids at most 128, checked before any pattern runs.
+- **Where PCRE and RegExp differ (audit ZLN-I1).** The same source can mean different things in the two engines, so the
+  differences are refused or bounded: `\s` (different whitespace sets) is not an accepted escape; `{,n}` (a quantifier
+  in PCRE2 10.43+, literal text in RegExp) is refused, write `{0,n}`; `.` does not match `\n` in either, but PCRE's `.`
+  matches `\r` (and other line breaks) where RegExp's does not, so prefer explicit classes (`[\w-]`) for ids. Patterns
+  are printable ASCII, so no Unicode case or property differences apply.
 - **The frame.** `sandbox="allow-scripts allow-same-origin allow-presentation"` (no popups, forms, top navigation or
   downloads), `referrerpolicy="no-referrer"`, `loading="lazy"`, `allow="fullscreen"` only, and a `title`. The aspect
   ratio is a class; no inline style is written.

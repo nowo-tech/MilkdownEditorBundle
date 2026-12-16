@@ -12,6 +12,8 @@ import type { MilkdownEditorHandle } from '../src/editor';
 import {
   EMBED_SANDBOX,
   acceptsId,
+  compileEmbedPattern,
+  isOwnOrigin,
   directiveSource,
   embedUrl,
   matchEmbedUrl,
@@ -101,8 +103,66 @@ describe('providers', () => {
     ['a long title', { ...YOUTUBE, title: 'x'.repeat(121) }],
     ['a control character in the title', { ...YOUTUBE, title: 'a\u0007b' }],
     ['a DEL in the title', { ...YOUTUBE, title: 'a\u007fb' }],
+    // ZLN-I3: the same pattern subset as the PHP side.
+    ['a match with a lookahead', { ...YOUTUBE, match: '^https://x\\.com/(?=a)(\\w+)' }],
+    ['a match with two groups', { ...YOUTUBE, match: '^https://x\\.com/(\\w+)/(\\w+)' }],
+    ['a match with top-level alternation', { ...YOUTUBE, match: '^https://x\\.com/(\\w+)|https://e\\.com/' }],
+    ['a match with a backreference', { ...YOUTUBE, match: '^https://x\\.com/(\\w)\\1' }],
+    ['a match with \\s', { ...YOUTUBE, match: '^https://x\\.com/([\\s\\w]+)' }],
+    ['a match with {,n}', { ...YOUTUBE, match: '^https://x\\.com/(\\w{,3})' }],
+    ['a match with a POSIX class', { ...YOUTUBE, match: '^https://x\\.com/([[:alpha:]]+)' }],
+    ['a match with a verb', { ...YOUTUBE, match: '^https://x\\.com/(*ACCEPT)(\\w+)' }],
+    ['a trailing backslash', { ...YOUTUBE, match: '^https://x\\.com/(\\w+)\\' }],
+    ['an unbalanced parenthesis', { ...YOUTUBE, id: 'a)b' }],
+    ['an id with a capturing group', { ...YOUTUBE, id: '(\\w+)' }],
+    // ZLN-L3: nested quantifiers (the PoC pattern and its friends).
+    ['the ReDoS PoC (?:a+)*', { ...YOUTUBE, id: '(?:a+)*b' }],
+    ['a repeated alternation (?:a|aa)+', { ...YOUTUBE, id: '(?:a|aa)+' }],
+    ['a bounded repeat of a quantifier', { ...YOUTUBE, id: '(?:\\w{1,5}-){1,9}' }],
+    ['nested groups', { ...YOUTUBE, id: '(?:(?:\\w+)?)*' }],
+    ['a nested quantifier in match', { ...YOUTUBE, match: '^https://x\\.com/((?:a+)*)' }],
+    // ZLN-L2: {id} only in the path or query.
+    ['{id} in the host', { ...YOUTUBE, template: 'https://{id}.example.com/x' }],
+    ['{id} in the port', { ...YOUTUBE, template: 'https://a.example.com:{id}/x' }],
+    ['{id} in the host and the path', { ...YOUTUBE, template: 'https://a{id}.example.com/{id}' }],
+    ['{id} in the fragment', { ...YOUTUBE, template: 'https://a.example.com/x#{id}' }],
   ])('refuses %s', (_label, entry) => {
     expect(parseEmbedProvider(entry)).toBeNull();
+  });
+
+  it('keeps the safe groups of the subset', () => {
+    for (const id of ['(?:www\\.|m\\.)?y', '(?:ab)?c', '(?:[a-z]\\.)+x', '[\\w-]{11}', '(?:a|b)c', '\\w+(?:-\\w+)?', '[(|*]+']) {
+      expect(compileEmbedPattern(id, 'id'), id).toBeInstanceOf(RegExp);
+    }
+    expect(compileEmbedPattern(YOUTUBE.match, 'match')).toBeInstanceOf(RegExp);
+    expect(compileEmbedPattern('(?<id>\\w+)', 'id')).toBeNull();
+    expect(compileEmbedPattern(5, 'id')).toBeNull();
+  });
+
+  it('refuses ids made only of dots, and ids longer than 128 before the pattern runs', () => {
+    const docs = parseEmbedProvider(DOCS)!;
+    for (const id of ['.', '..', '...']) {
+      expect(acceptsId(docs, id), id).toBe(false);
+      expect(embedUrl(docs, id), id).toBeNull();
+    }
+    expect(embedUrl(docs, '.a.')).toBe('https://viewer.example.com/v?doc=.a.&mode=embed');
+    const long = parseEmbedProvider({ ...DOCS, id: '\\w{1,300}' })!;
+    const test = vi.spyOn(long.id, 'test');
+    expect(acceptsId(long, 'a'.repeat(128))).toBe(true);
+    expect(acceptsId(long, 'a'.repeat(129))).toBe(false);
+    expect(test).toHaveBeenCalledTimes(1);
+  });
+
+  it('drops the embed when the id cannot be encoded (a lone surrogate)', () => {
+    const loose = parseEmbedProvider({ ...DOCS, id: '[^/]{1,10}' })!;
+    expect(embedUrl(loose, 'a\ud800')).toBeNull();
+    expect(embedUrl(loose, 'ab')).toBe('https://viewer.example.com/v?doc=ab&mode=embed');
+  });
+
+  it('reads an unreadable or own-origin frame URL as own', () => {
+    expect(isOwnOrigin('not a url')).toBe(true);
+    expect(isOwnOrigin(`${location.origin}/x`)).toBe(true);
+    expect(isOwnOrigin('https://www.youtube-nocookie.com/embed/x')).toBe(false);
   });
 
   it('keeps valid entries, unique names, at most 20, from a list or {providers}', () => {
@@ -119,7 +179,7 @@ describe('providers', () => {
     expect(embedUrl(docs, 'a b~c')).toBe('https://viewer.example.com/v?doc=a%20b~c&mode=embed');
     expect(embedUrl(docs, 'a/b')).toBeNull();
     expect(embedUrl(docs, '')).toBeNull();
-    expect(acceptsId(docs, 'x'.repeat(201))).toBe(false);
+    expect(acceptsId(docs, 'x'.repeat(129))).toBe(false);
     const loose = parseEmbedProvider({ ...DOCS, id: '.{1,60}' })!;
     expect(embedUrl(loose, '../x?y#z&"<a>')).toBe('https://viewer.example.com/v?doc=..%2Fx%3Fy%23z%26%22%3Ca%3E&mode=embed');
   });

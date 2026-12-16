@@ -79,6 +79,17 @@ final class EmbedProvidersTest extends TestCase
         yield 'template with userinfo' => [['template' => 'https://a@b.example.com/{id}'] + self::YOUTUBE, 'Invalid "template"'];
         yield 'template too long' => [['template' => 'https://a.example.com/' . str_repeat('x', 500) . '{id}'] + self::YOUTUBE, 'Invalid "template"'];
         yield 'template not a string' => [['template' => ['x']] + self::YOUTUBE, 'Invalid "template"'];
+        yield 'match with \\s' => [['match' => '^https://x\.com/([\s\w]+)'] + self::YOUTUBE, 'no \\s'];
+        yield 'match with {,n}' => [['match' => '^https://x\.com/(\w{,3})'] + self::YOUTUBE, '{,n}'];
+        yield 'ReDoS PoC: nested quantifier in match' => [['match' => '^https://x\.com/((?:a+)*)'] + self::YOUTUBE, 'nested quantifiers'];
+        yield 'ReDoS PoC: (?:a+)* id' => [['id' => '(?:a+)*b'] + self::YOUTUBE, 'nested quantifiers'];
+        yield 'ReDoS: alternation repeated' => [['id' => '(?:a|aa)+'] + self::YOUTUBE, 'nested quantifiers'];
+        yield 'ReDoS: bounded repeat of a quantifier' => [['id' => '(?:\w{1,5}-){1,9}'] + self::YOUTUBE, 'nested quantifiers'];
+        yield 'ReDoS: nested groups' => [['id' => '(?:(?:\w+)?)*'] + self::YOUTUBE, 'nested quantifiers'];
+        yield '{id} in the host' => [['template' => 'https://{id}.example.com/x'] + self::YOUTUBE, 'Invalid "template"'];
+        yield '{id} in the port' => [['template' => 'https://a.example.com:{id}/x'] + self::YOUTUBE, 'Invalid "template"'];
+        yield '{id} in the host and path' => [['template' => 'https://a{id}.example.com/{id}'] + self::YOUTUBE, 'Invalid "template"'];
+        yield '{id} in the fragment' => [['template' => 'https://a.example.com/x#{id}'] + self::YOUTUBE, 'Invalid "template"'];
         yield 'unknown aspect' => [['aspect' => '5/4'] + self::YOUTUBE, 'Invalid "aspect"'];
         yield 'empty title' => [['title' => ''] + self::YOUTUBE, 'Invalid "title"'];
         yield 'title with a control character' => [['title' => "a\nb"] + self::YOUTUBE, 'Invalid "title"'];
@@ -150,9 +161,66 @@ final class EmbedProvidersTest extends TestCase
         self::assertSame('https://viewer.example.com:8443/v?doc=a%20b~c.d-e&mode=embed', $docs->embedUrl('a b~c.d-e'));
         self::assertNull($docs->embedUrl('a/b'));
         self::assertNull($docs->embedUrl(''));
-        self::assertFalse($docs->acceptsId(str_repeat('a', 201)));
+        self::assertTrue($docs->acceptsId(str_repeat('a', 40)));
+        $long = EmbedProvider::fromArray(['id' => '\w{1,300}'] + self::DOCS);
+        self::assertTrue($long->acceptsId(str_repeat('a', 128)));
+        self::assertFalse($long->acceptsId(str_repeat('a', 129)));
         $loose = EmbedProvider::fromArray(['id' => '.{1,60}'] + self::DOCS);
         self::assertSame('https://viewer.example.com:8443/v?doc=..%2Fx%3Fy%23z%26%22%3Ca%3E!*\'()&mode=embed', $loose->embedUrl('../x?y#z&"<a>!*\'()'));
+    }
+
+    #[Test]
+    public function idsMadeOnlyOfDotsAreRefused(): void
+    {
+        $docs = EmbedProvider::fromArray(self::DOCS);
+        foreach (['.', '..', '...'] as $id) {
+            self::assertFalse($docs->acceptsId($id), $id);
+            self::assertNull($docs->embedUrl($id), $id);
+        }
+        self::assertSame('https://viewer.example.com:8443/v?doc=.a.&mode=embed', $docs->embedUrl('.a.'));
+    }
+
+    #[Test]
+    public function safeGroupsAreStillAccepted(): void
+    {
+        foreach (['(?:www\.|m\.)?y', '(?:ab)?c', '(?:[a-z]\.)+x', '[\w-]{11}', '(?:a|b)c', '\w+(?:-\w+)?'] as $id) {
+            self::assertSame($id, EmbedProvider::fromArray(['id' => $id] + self::YOUTUBE)->id, $id);
+        }
+    }
+
+    #[Test]
+    public function templatesOnTheHostsOwnOriginsAreRefused(): void
+    {
+        self::assertSame('https://app.example.com', EmbedProvider::normaliseOrigin('HTTPS://App.Example.com:443/'));
+        self::assertSame('http://localhost:8000', EmbedProvider::normaliseOrigin('http://localhost:8000'));
+        self::assertSame('http://a.example.com', EmbedProvider::normaliseOrigin('http://a.example.com:80'));
+        self::assertNull(EmbedProvider::normaliseOrigin('https://a.example.com/path'));
+        self::assertNull(EmbedProvider::normaliseOrigin('ftp://a.example.com'));
+        self::assertSame('https://viewer.example.com:8443', EmbedProvider::origin(self::DOCS['template']));
+
+        $own = ['template' => 'https://App.example.com:443/files/{id}/raw'] + self::YOUTUBE;
+        try {
+            EmbedProviders::fromArray([$own], ['https://app.example.com']);
+            self::fail('A template on an own origin must be refused');
+        } catch (InvalidEmbedProviderException $e) {
+            self::assertStringContainsString('own origins', $e->getMessage());
+        }
+        self::assertTrue(EmbedProviders::fromUntrusted([$own], ['https://app.example.com/', 42, 'not an origin'])->isEmpty());
+        self::assertFalse(EmbedProviders::fromArray([$own], ['https://other.example.com'])->isEmpty());
+
+        $providers = EmbedProviders::fromArray([$own, self::DOCS]);
+        self::assertSame(['docs'], array_column($providers->withoutOrigins(['https://app.example.com'])->toArray(), 'name'));
+        self::assertCount(2, $providers->withoutOrigins([])->all());
+    }
+
+    #[Test]
+    public function aLabelledDirectiveIsRefusedLikeTheEditorDoes(): void
+    {
+        $providers  = EmbedProviders::fromArray([self::YOUTUBE]);
+        $attributes = ['provider' => 'youtube', 'id' => 'dQw4w9WgXcQ'];
+        self::assertSame('dQw4w9WgXcQ', $providers->resolveDirective('', $attributes)?->id);
+        self::assertNull($providers->resolveDirective('Watch', $attributes));
+        self::assertNull($providers->resolveDirective('', ['src' => 'x'] + $attributes));
     }
 
     #[Test]

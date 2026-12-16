@@ -957,7 +957,7 @@ Without providers nothing changes.
 ```
 
 The frame URL is always rebuilt from the provider's https template, with the id URL-encoded (`encodeURIComponent`)
-after it matched the provider's `id` pattern. A directive with an unknown provider, an id its pattern refuses, a label
+after it matched the provider's `id` pattern (1 to 128 characters, never only dots). A directive with an unknown provider, an id its pattern refuses, a label
 (`::embed[…]`) or any other attribute (`src=`, `url=`, `allow=`…) is shown as plain text in an editor with providers and
 never becomes a frame. An editor without providers keeps `::embed` as an inert block, so nothing is lost when a page is
 edited in a field that does not offer embeds.
@@ -1000,12 +1000,18 @@ use Nowo\MilkdownEditorBundle\Embed\EmbedProviders;
 $providers = EmbedProviders::fromArray($config);          // strict: throws InvalidEmbedProviderException
 $providers = EmbedProviders::fromUntrusted($fromDatabase); // lenient: invalid entries dropped
 
-$embed = $providers->resolveAttributes($node->attributes); // exactly provider + id, or null
-if ($embed !== null && $node->label === '') {
+$providers = EmbedProviders::fromArray($config, ['https://app.example.com']); // + your own origins (refused)
+
+$embed = $providers->resolveDirective($node->label, $node->attributes); // no label, exactly provider + id, or null
+if ($embed !== null) {
     // $embed->url (the https frame URL), $embed->provider->title, $embed->provider->aspectClass() (16-9)
 }
 $embed = $providers->match($pastedUrl);                    // the provider that reads a URL, or null
 ```
+
+A frame is never rendered on the page's own origin: when the frame URL is on `location.origin` the editor (also
+read-only) shows a link card instead, and a provider whose template is on the request's origin is dropped from the
+field. Serve your own embeddable files from a separate origin (see [SECURITY](SECURITY.md#embeds-120)).
 
 The bundle's own renderer (`milkdown_markdown`) keeps `::embed` an empty inert block, as every leaf directive without a
 host renderer. A public page should render a link to the provider rather than a frame.

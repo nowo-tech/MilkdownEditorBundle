@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Nowo\MilkdownEditorBundle\Embed;
 
+use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_values;
 use function count;
+use function in_array;
 use function is_array;
 use function is_string;
 use function sort;
@@ -50,11 +52,13 @@ final readonly class EmbedProviders
      * Strict: the configuration or a form option. Every entry must be valid and names unique.
      *
      * @param array<mixed> $entries The `embeds.providers` list
+     * @param array<mixed> $ownOrigins The host's own origins (`embeds.own_origins`): templates on them are refused; invalid entries are ignored
      *
      * @throws InvalidEmbedProviderException When an entry is invalid, a name repeats or there are too many
      */
-    public static function fromArray(array $entries): self
+    public static function fromArray(array $entries, array $ownOrigins = []): self
     {
+        $ownOrigins = self::origins($ownOrigins);
         if (count($entries) > self::MAX_PROVIDERS) {
             throw new InvalidEmbedProviderException(sprintf('At most %d embed providers are accepted.', self::MAX_PROVIDERS));
         }
@@ -63,7 +67,7 @@ final readonly class EmbedProviders
             if (!is_array($entry)) {
                 throw new InvalidEmbedProviderException('Each embed provider is a map with name, match, id, template, aspect and title.');
             }
-            $provider = EmbedProvider::fromArray($entry);
+            $provider = EmbedProvider::fromArray($entry, $ownOrigins);
             if (isset($providers[$provider->name])) {
                 throw new InvalidEmbedProviderException(sprintf('The embed provider "%s" is defined twice.', $provider->name));
             }
@@ -77,16 +81,19 @@ final readonly class EmbedProviders
      * Lenient (REQ-RUNTIME-004 rule 9): values from a host port. Invalid entries, repeated names and entries past
      * {@see self::MAX_PROVIDERS} are dropped, so a bad stored value never makes anything embeddable and never breaks
      * the page.
+     *
+     * @param array<mixed> $ownOrigins The host's own origins: templates on them are dropped; invalid entries are ignored
      */
-    public static function fromUntrusted(mixed $entries): self
+    public static function fromUntrusted(mixed $entries, array $ownOrigins = []): self
     {
-        $providers = [];
+        $ownOrigins = self::origins($ownOrigins);
+        $providers  = [];
         foreach (is_array($entries) ? $entries : [] as $entry) {
             if (count($providers) >= self::MAX_PROVIDERS) {
                 break;
             }
             try {
-                $provider = is_array($entry) ? EmbedProvider::fromArray($entry) : null;
+                $provider = is_array($entry) ? EmbedProvider::fromArray($entry, $ownOrigins) : null;
             } catch (InvalidEmbedProviderException) {
                 $provider = null;
             }
@@ -96,6 +103,19 @@ final readonly class EmbedProviders
         }
 
         return new self($providers);
+    }
+
+    /**
+     * The same providers without those whose template is on one of `$origins` (e.g. the request's own origin, known
+     * only at request time: audit ZLN-M1).
+     *
+     * @param array<mixed> $origins Origins (`https://host[:port]`); invalid entries are ignored
+     */
+    public function withoutOrigins(array $origins): self
+    {
+        $origins = self::origins($origins);
+
+        return new self(array_filter($this->providers, static fn (EmbedProvider $p): bool => !in_array(EmbedProvider::origin($p->template), $origins, true)));
     }
 
     /**
@@ -176,5 +196,37 @@ final readonly class EmbedProviders
         }
 
         return $this->resolve($provider, $id);
+    }
+
+    /**
+     * The embed of a whole leaf directive, as the editor reads it: no label (`::embed[…]{…}` is refused) and exactly
+     * `provider` and `id` (audit ZLN-I2). A renderer calls this for `::embed`; null means text or a link, never a frame.
+     *
+     * @param string $label The `[…]` label ('' when there is none)
+     * @param array<array-key, mixed> $attributes The `{…}` attributes
+     */
+    public function resolveDirective(string $label, array $attributes): ?ResolvedEmbed
+    {
+        return $label === '' ? $this->resolveAttributes($attributes) : null;
+    }
+
+    /**
+     * Valid origins in {@see EmbedProvider::origin()} form; others are ignored.
+     *
+     * @param array<mixed> $origins
+     *
+     * @return list<string>
+     */
+    private static function origins(array $origins): array
+    {
+        $out = [];
+        foreach ($origins as $origin) {
+            $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;
+            if ($normal !== null) {
+                $out[] = $normal;
+            }
+        }
+
+        return $out;
     }
 }

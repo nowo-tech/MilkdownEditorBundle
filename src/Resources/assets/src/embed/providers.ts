@@ -15,7 +15,7 @@ export const EMBED_ASPECTS = ['16/9', '4/3', '3/2', '1/1', '21/9', '9/16', '3/4'
 /** At most this many providers, URL length read by `match`, id length. */
 export const MAX_PROVIDERS = 20;
 export const MAX_URL_LENGTH = 2048;
-export const MAX_ID_LENGTH = 200;
+export const MAX_ID_LENGTH = 128;
 
 /** The `sandbox` tokens of every embed frame (fixed: never configurable). */
 export const EMBED_SANDBOX = 'allow-scripts allow-same-origin allow-presentation';
@@ -36,15 +36,80 @@ export type EmbedRef = { provider: string; id: string };
 const NAME = /^[a-z][a-z0-9-]{0,40}$/;
 const TEMPLATE = /^https:\/\/[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?\/[^\s"'<>\\^`{}|]*$/i;
 const PATTERN = /^[\x20-\x7e]{1,300}$/;
+/** Characters a pattern may escape (no `\s`: PCRE and RegExp disagree on its characters). */
+const ESCAPES = 'dDwW./-_~+?*()[]{}|^$\\=&%:';
 
-const compile = (source: unknown, anchored: boolean): RegExp | null => {
+/**
+ * In a pattern without its escapes: capturing groups, a `|` outside every group, and a group repeated by `*`, `+` or
+ * `{…}` that holds a quantifier or a `|` (nested quantifiers backtrack exponentially: audit ZLN-L3).
+ */
+function scan(bare: string): { groups: number; alternation: boolean; nested: boolean } {
+  let inClass = false;
+  let groups = 0;
+  let alternation = false;
+  let nested = false;
+  const risky: boolean[] = [];
+  const mark = (value: boolean): void => {
+    if (value && risky.length > 0) risky[risky.length - 1] = true;
+  };
+  for (let i = 0; i < bare.length; i++) {
+    const char = bare[i];
+    if (inClass) {
+      inClass = char !== ']';
+    } else if (char === '[') {
+      inClass = true;
+    } else if (char === '(') {
+      risky.push(false);
+      if (bare[i + 1] !== '?' || bare.startsWith('(?<id>', i)) groups++;
+      if (bare[i + 1] === '?') i++; // the "?" of "(?:" and "(?<id>" is not a quantifier
+    } else if (char === ')') {
+      const inner = risky.pop() ?? false;
+      const next = bare[i + 1] ?? '';
+      const repeated = next === '*' || next === '+' || next === '{';
+      nested ||= inner && repeated;
+      mark(inner || repeated || next === '?');
+    } else if (char === '|') {
+      alternation ||= risky.length === 0;
+      mark(true);
+    } else if (char === '*' || char === '+' || char === '?' || char === '{') {
+      mark(true);
+    }
+  }
+  return { groups, alternation, nested };
+}
+
+/**
+ * The same subset as the PHP `EmbedProvider` (audit ZLN-I3): a `createEditor({embeds})` caller gets the same checks.
+ *
+ * @param source - The pattern
+ * @param kind - `match` (starts with ^https://, one capturing group) or `id` (no capturing group, anchored)
+ */
+export function compileEmbedPattern(source: unknown, kind: 'match' | 'id'): RegExp | null {
   if (typeof source !== 'string' || !PATTERN.test(source) || source.includes('#')) return null;
+  for (const [, escaped] of source.matchAll(/\\([\s\S]?)/g)) {
+    if (!escaped || !ESCAPES.includes(escaped)) return null;
+  }
+  const bare = source.replace(/\\[\s\S]/g, '');
+  if (/\((?!\?:|\?<id>)\?/.test(bare) || /\(\*|\[:|\[\]|\[\^\]|\{,/.test(bare)) return null;
+  const { groups, alternation, nested } = scan(bare);
+  if (nested) return null;
+  if (kind === 'match' && (!source.startsWith('^https://') || groups !== 1 || alternation)) return null;
+  if (kind === 'id' && groups !== 0) return null;
   try {
-    return new RegExp(anchored ? `^(?:${source})$` : source);
+    return new RegExp(kind === 'id' ? `^(?:${source})$` : source);
   } catch {
     return null;
   }
-};
+}
+
+/** An https template with `{id}` only in its path or query (never scheme, host, port or fragment: audit ZLN-L2). */
+function isTemplate(template: unknown): template is string {
+  if (typeof template !== 'string' || template.length > 500 || !template.startsWith('https://')) return false;
+  const path = template.indexOf('/', 8);
+  const first = template.indexOf('{id}');
+  const fragment = template.indexOf('#');
+  return path !== -1 && first > path && (fragment === -1 || !template.includes('{id}', fragment)) && TEMPLATE.test(template.split('{id}').join('id'));
+}
 
 /**
  * One provider entry, or null when it breaks the contract (the server validated it already: this is a second check).
@@ -59,11 +124,9 @@ export function parseEmbedProvider(value: unknown): EmbedProvider | null {
   const aspect = entry.aspect ?? '16/9';
   const title = entry.title ?? name;
   if (typeof name !== 'string' || !NAME.test(name)) return null;
-  if (typeof entry.match !== 'string' || !entry.match.startsWith('^https://')) return null;
-  const match = compile(entry.match, false);
-  const id = compile(entry.id, true);
-  if (!match || !id) return null;
-  if (typeof template !== 'string' || template.length > 500 || !template.includes('{id}') || !TEMPLATE.test(template.split('{id}').join('id'))) return null;
+  const match = compileEmbedPattern(entry.match, 'match');
+  const id = compileEmbedPattern(entry.id, 'id');
+  if (!match || !id || !isTemplate(template)) return null;
   if (!(EMBED_ASPECTS as readonly unknown[]).includes(aspect)) return null;
   if (typeof title !== 'string' || title === '' || title.length > 120 || [...title].some((c) => c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f)) return null;
   return { name, match, id, template, aspect: aspect as EmbedProvider['aspect'], title };
@@ -84,16 +147,37 @@ export function parseEmbedProviders(value: unknown): EmbedProvider[] {
   return out;
 }
 
-/** Whether a whole id matches the provider's `id` pattern. */
-export const acceptsId = (provider: EmbedProvider, id: string): boolean => id !== '' && id.length <= MAX_ID_LENGTH && provider.id.test(id);
+/**
+ * Whether a whole id matches the provider's `id` pattern: 1 to {@link MAX_ID_LENGTH} characters (checked before the
+ * pattern runs) and not only dots (`.` / `..` would be path segments: audit ZLN-L1).
+ */
+export const acceptsId = (provider: EmbedProvider, id: string): boolean =>
+  id !== '' && id.length <= MAX_ID_LENGTH && !/^\.+$/.test(id) && provider.id.test(id);
 
 /**
  * The frame URL of an id: the template with the id URL-encoded (`encodeURIComponent`), only after the id passed its
  * pattern; null otherwise.
  */
 export function embedUrl(provider: EmbedProvider, id: string): string | null {
-  // encodeURIComponent escapes "/", "?", "#", "@" and ":": the id can never change the template's origin or path.
-  return acceptsId(provider, id) ? provider.template.split('{id}').join(encodeURIComponent(id)) : null;
+  if (!acceptsId(provider, id)) return null;
+  try {
+    // encodeURIComponent escapes "/", "?", "#", "@" and ":": the id can never change the template's origin or path.
+    return provider.template.split('{id}').join(encodeURIComponent(id));
+  } catch {
+    return null; // a lone surrogate (URIError): no embed (audit ZLN-I4)
+  }
+}
+
+/**
+ * Whether a frame URL is on the page's own origin (or unreadable). Such a frame is never rendered: with
+ * `allow-scripts allow-same-origin` it could remove its own sandbox (audit ZLN-M1).
+ */
+export function isOwnOrigin(url: string): boolean {
+  try {
+    return new URL(url).origin === globalThis.location?.origin;
+  } catch {
+    return true;
+  }
 }
 
 /** The provider named `name`, or undefined. */

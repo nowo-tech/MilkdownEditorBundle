@@ -6,6 +6,7 @@ namespace Nowo\MilkdownEditorBundle\Form;
 
 use Nowo\MilkdownEditorBundle\Csp\CspNonceProviderInterface;
 use Nowo\MilkdownEditorBundle\DependencyInjection\Configuration;
+use Nowo\MilkdownEditorBundle\Embed\EmbedProvider;
 use Nowo\MilkdownEditorBundle\Embed\EmbedProviders;
 use Nowo\MilkdownEditorBundle\Embed\EmbedProviderSourceInterface;
 use Nowo\MilkdownEditorBundle\Embed\InvalidEmbedProviderException;
@@ -21,6 +22,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -181,6 +184,7 @@ final class MilkdownEditorType extends AbstractType
      * @param list<string> $markColors The renderer's `mark_colors`: the colours the editor offers (1.4, audit DB-I7)
      * @param HostSchemes|null $hostSchemes The renderer's `host_schemes`: fields with them get the image placeholder text (1.9)
      * @param EmbedProviderSourceInterface|null $embedSource 1.20: the host's runtime embed providers (null: the profile's)
+     * @param RequestStack|null $requestStack 1.20: providers on the request's own origin are dropped (audit ZLN-M1)
      */
     public function __construct(
         private readonly ProfileRegistry $profiles,
@@ -190,6 +194,7 @@ final class MilkdownEditorType extends AbstractType
         private readonly array $markColors = [],
         private readonly ?HostSchemes $hostSchemes = null,
         private readonly ?EmbedProviderSourceInterface $embedSource = null,
+        private readonly ?RequestStack $requestStack = null,
     ) {
     }
 
@@ -220,8 +225,12 @@ final class MilkdownEditorType extends AbstractType
         $locale = null;
         /** @var list<string> $features */
         $features = $options['features'];
-        /** @var array{providers: list<array<string, string>>} $embeds */
-        $embeds = $options['embeds'];
+        /** @var array{providers: list<array<string, string>>, own_origins: list<string>} $option */
+        $option = $options['embeds'];
+        // A template on the request's own origin never frames (a same-origin frame can remove its sandbox: ZLN-M1).
+        $request = $this->requestStack?->getMainRequest();
+        $own     = $request instanceof Request ? EmbedProvider::origin($request->getSchemeAndHttpHost()) : null;
+        $embeds  = ['providers' => array_values(array_filter($option['providers'], static fn (array $p): bool => EmbedProvider::origin($p['template']) !== $own))];
 
         $view->vars['milkdown_embeds'] = $embeds['providers'] !== [] ? $embeds : null;
 
@@ -340,8 +349,13 @@ final class MilkdownEditorType extends AbstractType
             'link_schemes'         => LinkUrl::SCHEMES,
             'comments'             => null,
             'version'              => null,
-            'embeds'               => fn (Options $o): array => ['providers' => $this->embedProviders(is_string($o['profile']) ? $o['profile'] : $this->profiles->defaultName())],
-            'attr'                 => ['rows' => 12],
+            'embeds'               => function (Options $o): array {
+                $name = is_string($o['profile']) ? $o['profile'] : $this->profiles->defaultName();
+                $own  = $this->profiles->get($name)['embeds']['own_origins'] ?? [];
+
+                return ['providers' => $this->embedProviders($name, $own), 'own_origins' => $own];
+            },
+            'attr' => ['rows' => 12],
         ]);
 
         $resolver->setAllowedTypes('profile', ['null', 'string']);
@@ -484,26 +498,36 @@ final class MilkdownEditorType extends AbstractType
     }
 
     /**
-     * Validates the `embeds` option (1.20): `{providers: [...]}`, each provider checked by {@see EmbedProviders::fromArray()}
-     * (https template with `{id}`, patterns that compile in PCRE and RegExp, a known aspect).
+     * Validates the `embeds` option (1.20): `{providers: [...], own_origins?: [...]}`, each provider checked by
+     * {@see EmbedProviders::fromArray()} (https template with `{id}` in its path or query and not on an own origin,
+     * patterns that compile in PCRE and RegExp, a known aspect).
      *
      * @param array<mixed> $value The option
      *
-     * @return array{providers: list<array{name: string, match: string, id: string, template: string, aspect: string, title: string}>}
+     * @return array{providers: list<array{name: string, match: string, id: string, template: string, aspect: string, title: string}>, own_origins: list<string>}
      */
     public static function normaliseEmbeds(array $value): array
     {
         foreach (array_keys($value) as $key) {
-            if ($key !== 'providers') {
-                throw new InvalidOptionsException(sprintf('Unknown "embeds" option key "%s". Allowed: providers.', (string) $key));
+            if ($key !== 'providers' && $key !== 'own_origins') {
+                throw new InvalidOptionsException(sprintf('Unknown "embeds" option key "%s". Allowed: providers, own_origins.', (string) $key));
             }
         }
         $providers = $value['providers'] ?? [];
-        if (!is_array($providers)) {
-            throw new InvalidOptionsException('The "embeds.providers" option is a list of providers.');
+        $origins   = $value['own_origins'] ?? [];
+        if (!is_array($providers) || !is_array($origins)) {
+            throw new InvalidOptionsException('The "embeds.providers" and "embeds.own_origins" options are lists.');
+        }
+        $own = [];
+        foreach ($origins as $origin) {
+            $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;
+            if ($normal === null) {
+                throw new InvalidOptionsException('The "embeds.own_origins" option lists http(s) origins such as https://app.example.com.');
+            }
+            $own[] = $normal;
         }
         try {
-            return ['providers' => EmbedProviders::fromArray($providers)->toArray()];
+            return ['providers' => EmbedProviders::fromArray($providers, $own)->toArray(), 'own_origins' => $own];
         } catch (InvalidEmbedProviderException $e) {
             throw new InvalidOptionsException('The "embeds" option is invalid: ' . $e->getMessage(), 0, $e);
         }
@@ -512,13 +536,15 @@ final class MilkdownEditorType extends AbstractType
     /**
      * 1.20: the embed providers of a profile: the host port's (invalid entries dropped), else the configuration's.
      *
+     * @param list<string> $ownOrigins The profile's `embeds.own_origins`
+     *
      * @return list<array<string, mixed>>
      */
-    private function embedProviders(string $profile): array
+    private function embedProviders(string $profile, array $ownOrigins): array
     {
         $runtime = $this->embedSource?->embedProviders($profile);
         if ($runtime !== null) {
-            return EmbedProviders::fromUntrusted($runtime)->toArray();
+            return EmbedProviders::fromUntrusted($runtime, $ownOrigins)->toArray();
         }
 
         return $this->profiles->get($profile)['embeds']['providers'] ?? [];

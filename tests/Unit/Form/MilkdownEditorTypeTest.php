@@ -20,6 +20,8 @@ use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\Forms;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Validation;
@@ -459,10 +461,14 @@ final class MilkdownEditorTypeTest extends TypeTestCase
         $options = $view['milkdown_options'];
         self::assertArrayNotHasKey('embeds', $options);
 
-        self::assertSame(['providers' => []], MilkdownEditorType::normaliseEmbeds([]));
+        self::assertSame(['providers' => [], 'own_origins' => []], MilkdownEditorType::normaliseEmbeds([]));
+        self::assertSame(['https://app.example.com'], MilkdownEditorType::normaliseEmbeds(['own_origins' => ['https://APP.example.com/']])['own_origins']);
         foreach ([
             [['src' => []], 'Unknown "embeds" option key "src"'],
-            [['providers' => 'x'], 'is a list of providers'],
+            [['providers' => 'x'], 'are lists'],
+            [['own_origins' => 'x'], 'are lists'],
+            [['own_origins' => ['nope']], 'lists http(s) origins'],
+            [['own_origins' => ['https://www.youtube-nocookie.com'], 'providers' => [EmbedProvidersTest::YOUTUBE]], 'own origins'],
             [['providers' => [['template' => 'javascript:alert({id})'] + EmbedProvidersTest::YOUTUBE]], 'The "embeds" option is invalid: Invalid "template"'],
         ] as [$value, $message]) {
             try {
@@ -522,5 +528,40 @@ final class MilkdownEditorTypeTest extends TypeTestCase
         self::assertSame(['docs'], array_column($runtime['providers'], 'name'));
         self::assertSame(['providers' => [EmbedProvidersTest::YOUTUBE]], $factory->create(MilkdownEditorType::class, null, ['profile' => 'wiki'])->createView()->vars['milkdown_embeds']);
         self::assertSame(['default', 'wiki'], $source->asked);
+    }
+
+    /**
+     * Audit ZLN-M1: a provider on the request's own origin is dropped (a same-origin frame can remove its sandbox), and
+     * the profile's own origins also filter the host port's providers.
+     */
+    #[Test]
+    public function embedProvidersOnTheRequestOriginAreDropped(): void
+    {
+        $own      = ['name' => 'files', 'template' => 'https://app.example.com/files/{id}/raw'] + EmbedProvidersTest::YOUTUBE;
+        $profiles = new ProfileRegistry(['default' => ['embeds' => ['providers' => [$own, EmbedProvidersTest::YOUTUBE], 'own_origins' => []]] + self::PROFILE, 'port' => ['embeds' => ['providers' => [], 'own_origins' => ['https://app.example.com']]] + self::PROFILE], 'default');
+        $requests = new RequestStack([Request::create('https://app.example.com/page')]);
+        $factory  = Forms::createFormFactoryBuilder()->addExtension(new PreloadedExtension([new MilkdownEditorType($profiles, null, null, 10, [], null, null, $requests)], []))->getFormFactory();
+        /** @var array{providers: list<array<string, string>>} $embeds */
+        $embeds = $factory->create(MilkdownEditorType::class)->createView()->vars['milkdown_embeds'];
+        self::assertSame(['youtube'], array_column($embeds['providers'], 'name'));
+        self::assertNull($factory->create(MilkdownEditorType::class, null, ['embeds' => ['providers' => [$own]]])->createView()->vars['milkdown_embeds']);
+
+        $source = new class($own) implements EmbedProviderSourceInterface {
+            /**
+             * @param array<string, string> $own
+             */
+            public function __construct(private readonly array $own)
+            {
+            }
+
+            public function embedProviders(string $profile): array
+            {
+                return [$this->own, EmbedProvidersTest::DOCS];
+            }
+        };
+        $factory = Forms::createFormFactoryBuilder()->addExtension(new PreloadedExtension([new MilkdownEditorType($profiles, null, null, 10, [], null, $source)], []))->getFormFactory();
+        /** @var array{providers: list<array<string, string>>} $runtime */
+        $runtime = $factory->create(MilkdownEditorType::class, null, ['profile' => 'port'])->createView()->vars['milkdown_embeds'];
+        self::assertSame(['docs'], array_column($runtime['providers'], 'name'));
     }
 }

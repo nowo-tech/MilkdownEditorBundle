@@ -118,6 +118,7 @@ return static function (ContainerConfigurator $container): void {
         ->arg('$hostSchemes', service(HostSchemes::class))
         // 1.20 (ME-EMBEDS): alias EmbedProviderSourceInterface to a host service to serve the embed providers at runtime.
         ->arg('$embedSource', service(EmbedProviderSourceInterface::class)->nullOnInvalid())
+        ->arg('$requestStack', service('request_stack')->nullOnInvalid())
         ->tag('form.type');
 
     $services->set(MilkdownEditorTwig::class)

@@ -11,7 +11,7 @@ import { $nodeSchema, $view } from '@milkdown/kit/utils';
 import type { Ctx } from '@milkdown/kit/ctx';
 import type { Node as PmNode, NodeType } from '@milkdown/kit/prose/model';
 import { runtimeCtx, t, type Runtime } from '../runtime';
-import { EMBED_SANDBOX, aspectClass, directiveSource, embedUrl, findProvider, resolveEmbed, type EmbedProvider } from '../embed/providers';
+import { EMBED_SANDBOX, aspectClass, directiveSource, embedUrl, findProvider, isOwnOrigin, resolveEmbed, type EmbedProvider } from '../embed/providers';
 
 /** The providers of an editor (none when the runtime slice is missing, e.g. a bare parser). */
 export function embedsOf(ctx: Ctx): readonly EmbedProvider[] {
@@ -109,11 +109,23 @@ export function embedDom(runtime: Runtime, provider: string, id: string): HTMLEl
   card.className = 'nowo-milkdown-embed__placeholder';
   const name = document.createElement('strong');
   name.textContent = title;
-  const state = document.createElement('span');
-  state.textContent = url ? t(runtime, 'embed.loading', { title }) : `${provider} · ${id}`;
+  // A frame on the page's own origin could remove its sandbox (audit ZLN-M1): a link card instead.
+  const own = url !== null && isOwnOrigin(url);
+  let state: HTMLElement;
+  if (url && own) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.rel = 'noopener noreferrer';
+    link.target = '_blank';
+    link.textContent = url;
+    state = link;
+  } else {
+    state = document.createElement('span');
+    state.textContent = url ? t(runtime, 'embed.loading', { title }) : `${provider} · ${id}`;
+  }
   card.append(name, state);
   box.append(card);
-  if (known && url) {
+  if (known && url && !own) {
     const frame = document.createElement('iframe');
     frame.className = 'nowo-milkdown-embed__frame';
     frame.setAttribute('sandbox', EMBED_SANDBOX);

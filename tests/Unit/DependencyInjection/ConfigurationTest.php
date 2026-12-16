@@ -273,9 +273,28 @@ final class ConfigurationTest extends TestCase
     public function embedProvidersAreValidatedPerProfile(): void
     {
         $c = $this->process([]);
-        /** @var array{embeds: array{providers: list<mixed>}} $default */
+        /** @var array{embeds: array{providers: list<mixed>, own_origins: list<string>}} $default */
         $default = $c['profiles']['default'];
         self::assertSame([], $default['embeds']['providers']);
+        self::assertSame([], $default['embeds']['own_origins']);
+
+        // ZLN-M1: own origins are normalised, and a template on one of them is refused.
+        $c = $this->process(['profiles' => ['default' => ['embeds' => ['own_origins' => ['HTTPS://App.example.com:443/'], 'providers' => [EmbedProvidersTest::YOUTUBE]]]]]);
+        /** @var array{embeds: array{own_origins: list<string>}} $own */
+        $own = $c['profiles']['default'];
+        self::assertSame(['https://app.example.com'], $own['embeds']['own_origins']);
+        foreach ([
+            [['own_origins' => ['https://app.example.com'], 'providers' => [['template' => 'https://app.example.com/f/{id}'] + EmbedProvidersTest::YOUTUBE]], 'own origins'],
+            [['own_origins' => ['javascript:alert(1)']], 'Invalid embeds.own_origins entry "javascript:alert(1)"'],
+            [['own_origins' => [42]], 'Invalid embeds.own_origins entry "int"'],
+        ] as [$embeds, $message]) {
+            try {
+                $this->process(['profiles' => ['default' => ['embeds' => $embeds]]]);
+                self::fail('Expected an invalid configuration: ' . $message);
+            } catch (InvalidConfigurationException $e) {
+                self::assertStringContainsString($message, $e->getMessage());
+            }
+        }
 
         $c = $this->process(['profiles' => ['default' => ['embeds' => ['providers' => [EmbedProvidersTest::YOUTUBE, EmbedProvidersTest::DOCS]]]]]);
         /** @var array{embeds: array{providers: list<array<string, string>>}} $profile */

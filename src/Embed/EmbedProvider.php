@@ -6,6 +6,8 @@ namespace Nowo\MilkdownEditorBundle\Embed;
 
 use function array_diff;
 use function array_keys;
+use function array_pop;
+use function count;
 use function implode;
 use function in_array;
 use function is_string;
@@ -18,6 +20,8 @@ use function str_contains;
 use function str_replace;
 use function str_starts_with;
 use function strlen;
+use function strpos;
+use function strtolower;
 use function strtr;
 use function substr;
 
@@ -35,8 +39,13 @@ use function substr;
  *
  * Both patterns are read by PCRE (here) and by the browser's RegExp (the editor), so only the subset both read the
  * same way is accepted: printable ASCII without "#", at most {@see self::MAX_PATTERN_LENGTH} characters, the escapes
- * of {@see self::ESCAPES}, groups `(…)`, `(?:…)` and `(?<id>…)` only (no lookaround, flags, verbs, backreferences
- * or POSIX classes), and no alternation outside a group in `match`.
+ * of {@see self::ESCAPES} (no `\s`: PCRE and RegExp disagree on its characters), groups `(…)`, `(?:…)` and `(?<id>…)`
+ * only (no lookaround, flags, verbs, backreferences or POSIX classes), no `{,n}` (a quantifier in recent PCRE, text
+ * in RegExp), no alternation outside a group in `match`, and no group repeated by `*`, `+` or `{…}` that holds a
+ * quantifier or `|` (nested quantifiers backtrack exponentially: audit ZLN-L3).
+ *
+ * A template on one of the host's own origins is refused (audit ZLN-M1): with `allow-scripts allow-same-origin`, a
+ * same-origin frame can remove its own sandbox.
  *
  * @author Héctor Franco Aceituno <hectorfranco@nowo.tech>
  */
@@ -58,10 +67,10 @@ final readonly class EmbedProvider
     public const MAX_TEMPLATE_LENGTH = 500;
     public const MAX_URL_LENGTH      = 2048;
     public const MAX_TITLE_LENGTH    = 120;
-    public const MAX_ID_LENGTH       = 200;
+    public const MAX_ID_LENGTH       = 128;
 
     /** Characters a pattern may escape with `\` (read the same way by PCRE and RegExp). */
-    public const ESCAPES = 'dDwWsS./-_~+?*()[]{}|^$\\=&%:';
+    public const ESCAPES = 'dDwW./-_~+?*()[]{}|^$\\=&%:';
 
     /** The keys of one entry. */
     public const KEYS = ['name', 'match', 'id', 'template', 'aspect', 'title'];
@@ -83,10 +92,11 @@ final readonly class EmbedProvider
      * Validates one entry.
      *
      * @param array<mixed> $entry name, match, id, template, aspect (default 16/9) and title (default: the name)
+     * @param list<string> $ownOrigins The host's own origins ({@see self::origin()} form): templates on them are refused
      *
      * @throws InvalidEmbedProviderException When a key is unknown or a value breaks the contract
      */
-    public static function fromArray(array $entry): self
+    public static function fromArray(array $entry, array $ownOrigins = []): self
     {
         $unknown = array_diff(array_keys($entry), self::KEYS);
         if ($unknown !== []) {
@@ -100,7 +110,10 @@ final readonly class EmbedProvider
         $id       = self::pattern($name, 'id', $entry['id'] ?? null);
         $template = $entry['template'] ?? null;
         if (!is_string($template) || !self::isTemplate($template)) {
-            throw new InvalidEmbedProviderException(sprintf('Invalid "template" of the embed provider "%s": an https URL (no javascript: or data:) with a host, a path and {id}, at most %d characters.', $name, self::MAX_TEMPLATE_LENGTH));
+            throw new InvalidEmbedProviderException(sprintf('Invalid "template" of the embed provider "%s": an https URL (no javascript: or data:) with a host, a path and {id} in the path or query, at most %d characters.', $name, self::MAX_TEMPLATE_LENGTH));
+        }
+        if (in_array(self::origin($template), $ownOrigins, true)) {
+            throw new InvalidEmbedProviderException(sprintf('The "template" of the embed provider "%s" is on one of the host\'s own origins: a same-origin frame can remove its sandbox. Serve embeddable files from a separate origin.', $name));
         }
         $aspect = $entry['aspect'] ?? '16/9';
         if (!is_string($aspect) || !in_array($aspect, self::ASPECTS, true)) {
@@ -125,11 +138,35 @@ final readonly class EmbedProvider
     }
 
     /**
-     * Whether a whole id matches the `id` pattern (at most {@see self::MAX_ID_LENGTH} bytes).
+     * The origin of an https URL or template, lower case and without the default port (`https://host[:port]`).
+     */
+    public static function origin(string $url): string
+    {
+        $origin = strtolower((string) preg_replace('~^(https?://[^/?#]*).*$~is', '$1', $url));
+
+        return (string) preg_replace(['~^(https://[^/]*):443$~', '~^(http://[^/]*):80$~'], '$1', $origin);
+    }
+
+    /**
+     * A host origin as {@see self::origin()} writes it (`http(s)://host[:port]`, a trailing "/" allowed), or null.
+     */
+    public static function normaliseOrigin(string $origin): ?string
+    {
+        return preg_match('~^https?://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?/?$~i', $origin) === 1
+            ? self::origin($origin)
+            : null;
+    }
+
+    /**
+     * Whether a whole id matches the `id` pattern: 1 to {@see self::MAX_ID_LENGTH} bytes (checked before the pattern
+     * runs), not only dots (`.` and `..` would be path segments once encoded: audit ZLN-L1).
      */
     public function acceptsId(string $id): bool
     {
-        return $id !== '' && strlen($id) <= self::MAX_ID_LENGTH && preg_match('#^(?:' . $this->id . ')$#D', $id) === 1;
+        return $id !== ''
+            && strlen($id) <= self::MAX_ID_LENGTH
+            && preg_match('/^\.+$/D', $id) !== 1
+            && preg_match('#^(?:' . $this->id . ')$#D', $id) === 1;
     }
 
     /**
@@ -182,10 +219,20 @@ final readonly class EmbedProvider
         return $pattern;
     }
 
+    /**
+     * An https template with `{id}` only in its path or query: never in the scheme, host or port, nor in a fragment
+     * (audit ZLN-L2).
+     */
     private static function isTemplate(string $template): bool
     {
+        $path     = strpos($template, '/', 8);
+        $first    = strpos($template, '{id}');
+        $fragment = strpos($template, '#');
+
         return strlen($template) <= self::MAX_TEMPLATE_LENGTH
-            && str_contains($template, '{id}')
+            && str_starts_with($template, 'https://')
+            && $path !== false && $first !== false && $first > $path
+            && ($fragment === false || strpos($template, '{id}', $fragment) === false)
             && preg_match(self::TEMPLATE_PATTERN, str_replace('{id}', 'id', $template)) === 1;
     }
 
@@ -202,7 +249,7 @@ final readonly class EmbedProvider
         preg_match_all('/\\\\(.?)/s', $pattern, $escapes);
         foreach ($escapes[1] as $escaped) {
             if ($escaped === '' || !str_contains(self::ESCAPES, $escaped)) {
-                return 'only the escapes \d \w \s (and upper case) and of punctuation are accepted';
+                return 'only the escapes \d \w (and upper case) and of punctuation are accepted (no \s: PCRE and RegExp disagree on it)';
             }
         }
         // Without its escapes: `\(` is not a group and `\^` is not an anchor.
@@ -210,7 +257,13 @@ final readonly class EmbedProvider
         if (preg_match('/\(\?(?!:|<id>)/', $bare) === 1 || str_contains($bare, '(*') || str_contains($bare, '[:') || str_contains($bare, '[]') || str_contains($bare, '[^]')) {
             return 'only (…), (?: and (?<id> groups are accepted (no lookaround, flags, verbs, other named groups, POSIX classes or classes starting with ])';
         }
-        [$groups, $alternation] = self::scan($bare);
+        if (str_contains($bare, '{,')) {
+            return '{,n} is read differently by PCRE and RegExp: write {0,n}';
+        }
+        [$groups, $alternation, $nested] = self::scan($bare);
+        if ($nested) {
+            return 'a group repeated by *, + or {…} must not hold a quantifier or | (nested quantifiers backtrack exponentially)';
+        }
         if ($match && !str_starts_with($pattern, '^https://')) {
             return 'it must start with ^https://';
         }
@@ -228,17 +281,20 @@ final readonly class EmbedProvider
     }
 
     /**
-     * Capturing groups and whether a `|` stands outside every group and class, in a pattern without its escapes.
+     * In a pattern without its escapes: the capturing groups, whether a `|` stands outside every group and class, and
+     * whether a group repeated by `*`, `+` or `{…}` holds a quantifier or a `|` (nested quantifiers, audit ZLN-L3).
      *
-     * @return array{int, bool}
+     * @return array{int, bool, bool}
      */
     private static function scan(string $bare): array
     {
-        $depth       = 0;
         $class       = false;
         $groups      = 0;
         $alternation = false;
-        $len         = strlen($bare);
+        $nested      = false;
+        /** @var list<bool> $risky Per open group: whether it holds a quantifier or a "|" so far */
+        $risky = [];
+        $len   = strlen($bare);
         for ($i = 0; $i < $len; ++$i) {
             $char = $bare[$i];
             if ($class) {
@@ -246,15 +302,36 @@ final readonly class EmbedProvider
             } elseif ($char === '[') {
                 $class = true;
             } elseif ($char === '(') {
-                ++$depth;
+                $risky[] = false;
                 $groups += ($bare[$i + 1] ?? '') !== '?' || str_starts_with(substr($bare, $i), '(?<id>') ? 1 : 0;
+                // Skip the "?" of "(?:" and "(?<id>": it is not a quantifier.
+                $i += ($bare[$i + 1] ?? '') === '?' ? 1 : 0;
             } elseif ($char === ')') {
-                --$depth;
-            } elseif ($char === '|' && $depth === 0) {
-                $alternation = true;
+                $inner  = $risky === [] ? false : array_pop($risky);
+                $next   = $bare[$i + 1] ?? '';
+                $nested = $nested || ($inner && in_array($next, ['*', '+', '{'], true));
+                // The group itself (repeated or not) makes its parent hold what it holds.
+                self::mark($risky, $inner || $next === '*' || $next === '+' || $next === '{' || $next === '?');
+            } elseif ($char === '|') {
+                $alternation = $alternation || $risky === [];
+                self::mark($risky, true);
+            } elseif (in_array($char, ['*', '+', '?', '{'], true)) {
+                self::mark($risky, true);
             }
         }
 
-        return [$groups, $alternation];
+        return [$groups, $alternation, $nested];
+    }
+
+    /**
+     * Marks the innermost open group as holding a quantifier or a "|".
+     *
+     * @param list<bool> $risky
+     */
+    private static function mark(array &$risky, bool $value): void
+    {
+        if ($value && $risky !== []) {
+            $risky[count($risky) - 1] = true;
+        }
     }
 }

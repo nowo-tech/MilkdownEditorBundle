@@ -63,12 +63,14 @@ php bin/console assets:install
 Nothing changes until you list embed providers (`embeds.providers` in a profile, the `embeds` form option, or an alias
 of `EmbedProviderSourceInterface`). To offer embeds:
 
-1. List the providers (see [CONFIGURATION](CONFIGURATION.md#embeds-120)); the bundle ships none.
+1. List the providers (see [CONFIGURATION](CONFIGURATION.md#embeds-120)); the bundle ships none. List your own
+   origins in `embeds.own_origins`: a provider can never frame them. To embed your own files, serve them from a
+   separate origin.
 2. Add each template origin to your CSP `frame-src` (see [SECURITY](SECURITY.md#content-security-policy)).
 3. If you override `Form/milkdown_editor_theme.html.twig`, copy the new `data-nowo-milkdown-embeds` script block into
    your copy: without it the editor gets no providers.
 4. Rendering on the server: `::embed` stays an empty inert block in `milkdown_markdown`; render it yourself with a
-   `DirectiveRendererInterface` for `embed` and `EmbedProviders::resolveAttributes()` (see
+   `DirectiveRendererInterface` for `embed` and `EmbedProviders::resolveDirective()` (see
    [USAGE](USAGE.md#embeds-120)).
 
 If you already stored `::embed` leaf directives for your own renderer, editors with providers now read them with the

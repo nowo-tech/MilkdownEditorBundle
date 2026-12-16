@@ -50,8 +50,15 @@ All notable changes to this project are documented in this file. The format foll
   becomes a frame. Pasting a provider URL offers *Embed* / *Keep as link*; `/embed` asks for a URL. The frame is
   sandboxed (`allow-scripts allow-same-origin allow-presentation`), `referrerpolicy="no-referrer"`, `loading="lazy"`,
   with a placeholder card and an aspect-ratio class. `Nowo\MilkdownEditorBundle\Embed\EmbedProviders` checks providers
-  and directives on the server (reusable by a host renderer). The host must add each template origin to its CSP
-  `frame-src`. New UI strings `embed.*` and `slash.embed` in the 7 locales.
+  and directives on the server (`resolveDirective()` refuses a labelled directive, as the editor does; reusable by a
+  host renderer). The host must add each template origin to its CSP `frame-src`. New UI strings `embed.*` and
+  `slash.embed` in the 7 locales.
+- **Embeds hardening (audit ZLN, before the first release).** No frame on the page's own origin: the new
+  `embeds.own_origins` (profile key and form option) refuses templates on the host's origins, providers on the request's
+  origin are dropped, and the editor shows a link card when a frame URL is on `location.origin` (a same-origin frame
+  could lift its sandbox). Ids are 1 to 128 characters, checked before the pattern, and never only dots; `{id}` only in
+  the template's path or query; patterns refuse nested quantifiers, `\s` and `{,n}`; the editor's `createEditor({embeds})`
+  applies the same pattern checks; an id the browser cannot encode drops the embed.
 
 ### Changed
 

@@ -19,10 +19,11 @@ afterEach(async () => {
 
 const view = (h: MilkdownEditorHandle): EditorView => h.builder.editor.action((ctx) => ctx.get(editorViewCtx));
 const q = <T extends Element = HTMLElement>(h: MilkdownEditorHandle, selector: string): T | null => h.root.querySelector<T>(selector);
-// The lazy catalog chunk is transformed on first use: give it up to a second (it took longer once the module graph grew).
 const settle = async (): Promise<void> => {
-  for (let i = 0; i < 25; i++) await tick(40);
+  for (let i = 0; i < 6; i++) await tick(40);
 };
+// The lazy catalog chunk is transformed on first use, which takes longer as the module graph grows: wait for the result.
+const until = (check: () => void): Promise<void> => vi.waitFor(check, { timeout: 5000, interval: 20 });
 
 describe('read-only callouts', () => {
   it('have no header and carry the server classes', async () => {
@@ -57,7 +58,12 @@ describe('read-only callouts', () => {
     await handle.destroy();
 
     handle = await editor(':::callout{icon="nope-nope" type="info"}\nA\n:::\n\n:::callout{icon="bulb" type="info"}\nB\n:::\n', { readonly: true, iconCatalog: true });
-    await settle();
+    const loaded = handle;
+    await until(() => {
+      const [unknown, bulb] = loaded.root.querySelectorAll('.nowo-milkdown-directive--callout');
+      expect(bulb!.querySelector('svg.nowo-md-callout__icon')).not.toBeNull();
+      expect(unknown!.querySelector('svg')).toBeNull();
+    });
     const callouts = handle.root.querySelectorAll('.nowo-milkdown-directive--callout');
     expect(callouts[0]!.querySelector('svg')).toBeNull();
     expect(callouts[0]!.classList.contains('nowo-md-callout--icon')).toBe(false);
@@ -65,8 +71,9 @@ describe('read-only callouts', () => {
     expect(callouts[1]!.querySelector('svg.nowo-md-callout__icon')).not.toBeNull();
     await handle.destroy();
 
-    vi.spyOn(lazyIcons, 'catalog').mockRejectedValue(new Error('offline'));
+    const catalog = vi.spyOn(lazyIcons, 'catalog').mockRejectedValue(new Error('offline'));
     handle = await editor(':::callout{icon="bulb" type="info"}\nA\n:::\n', { readonly: true, iconCatalog: true });
+    await until(() => expect(catalog).toHaveBeenCalled());
     await settle();
     expect(q(handle, '.nowo-milkdown-directive--callout svg')).toBeNull();
   });

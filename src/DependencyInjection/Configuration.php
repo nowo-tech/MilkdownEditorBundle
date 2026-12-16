@@ -23,6 +23,7 @@ use function array_filter;
 use function array_key_exists;
 use function array_map;
 use function count;
+use function get_debug_type;
 use function implode;
 use function in_array;
 use function is_array;
@@ -469,16 +470,32 @@ final class Configuration implements ConfigurationInterface
                         ->end()
                     ->end()
                     ->defaultValue([])
-                    ->validate()
-                        ->always(static function (array $v): array {
-                            try {
-                                return EmbedProviders::fromArray(array_map(static fn (mixed $e): mixed => is_array($e) ? array_filter($e, static fn (mixed $x): bool => $x !== null) : $e, $v))->toArray();
-                            } catch (InvalidEmbedProviderException $e) {
-                                throw new InvalidConfigurationException($e->getMessage(), 0, $e);
-                            }
-                        })
-                    ->end()
                 ->end()
+                ->arrayNode('own_origins')
+                    ->info('1.20 (audit ZLN-M1): the host\'s own origins (https://app.example.com); a template on one of them is refused, as one on the request\'s origin. A same-origin frame can remove its sandbox: serve embeddable files from a separate origin.')
+                    ->scalarPrototype()->end()
+                    ->defaultValue([])
+                ->end()
+            ->end()
+            ->validate()
+                ->always(static function (array $v): array {
+                    /** @var array{providers: list<mixed>, own_origins: list<mixed>} $v */
+                    $origins = [];
+                    foreach ($v['own_origins'] as $origin) {
+                        $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;
+                        if ($normal === null) {
+                            throw new InvalidConfigurationException(sprintf('Invalid embeds.own_origins entry "%s": an http(s) origin such as https://app.example.com.', is_string($origin) ? $origin : get_debug_type($origin)));
+                        }
+                        $origins[] = $normal;
+                    }
+                    try {
+                        $providers = EmbedProviders::fromArray(array_map(static fn (mixed $e): mixed => is_array($e) ? array_filter($e, static fn (mixed $x): bool => $x !== null) : $e, $v['providers']), $origins)->toArray();
+                    } catch (InvalidEmbedProviderException $e) {
+                        throw new InvalidConfigurationException($e->getMessage(), 0, $e);
+                    }
+
+                    return ['providers' => $providers, 'own_origins' => $origins];
+                })
             ->end();
 
         return $node;
