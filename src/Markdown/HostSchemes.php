@@ -62,7 +62,7 @@ use function substr;
 final readonly class HostSchemes
 {
     /** A scheme name (never one of the browser's own). */
-    public const SCHEME_PATTERN = '/^[a-z][a-z0-9+.-]{0,30}$/';
+    public const SCHEME_PATTERN = '/^[a-z][a-z0-9+.-]{0,30}$/D';
 
     /** Schemes that can never be host schemes. */
     public const RESERVED = ['http', 'https', 'javascript', 'vbscript', 'data', 'file', 'blob', 'about', 'mailto', 'tel', 'ftp', 'ws', 'wss', 'view-source', 'filesystem', 'jar'];
@@ -182,7 +182,7 @@ final readonly class HostSchemes
      */
     public function reference(string $url): ?string
     {
-        if (preg_match('#^\s*([a-z][a-z0-9+.-]{0,30}):(' . self::ID_PATTERN . ')\s*$#i', $url, $m) !== 1) {
+        if (preg_match('#^\s*([a-z][a-z0-9+.-]{0,30}):(' . self::ID_PATTERN . ')\s*$#iD', $url, $m) !== 1) {
             return null;
         }
         $scheme = strtolower($m[1]);
@@ -289,7 +289,7 @@ final readonly class HostSchemes
         $cut  = strcspn($url, '?#');
         $url  = substr($url, 0, $cut);
         $path = str_starts_with($url, '/') && !str_starts_with($url, '//');
-        if (preg_match('~^(?:(https?):)?//([^/\\\\]*)(.*)$~i', $url, $m) === 1 && $this->isOwnHost(strtolower($m[2]), strtolower($m[1]))) {
+        if (preg_match('~^(?:(https?):)?//([^/\\\\]*)(.*)$~iD', $url, $m) === 1 && $this->isOwnHost(strtolower($m[2]), strtolower($m[1]))) {
             $url  = $m[3] === '' ? '/' : $m[3];
             $path = true;
         }

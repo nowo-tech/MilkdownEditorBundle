@@ -75,6 +75,13 @@ origin turns the embeds off for that profile (and for code that reads the union 
 warning on the `nowo_milkdown_editor` channel that names the entry, not its value. Check the logs after deploying. If
 you construct `ProfileRegistry` yourself, the new third argument (a logger) is optional.
 
+- A value read from a file: `'%env(trim:file:APP_ORIGIN_FILE)%'` (a trailing newline is not an origin).
+- An optional variable: `'%env(default::APP_ORIGIN)%'`; an unset variable without `default::` throws
+  `EnvNotFoundException` on every page with a Milkdown field.
+- Code reading `ProfileRegistry::get()['embeds']['own_origins']` must pass the list unchanged to `EmbedProviders`
+  (never filter it, never pass it to the form option `embeds`).
+- Validation patterns now refuse a trailing newline (audit ZLQ-L1); a value that relied on one is refused.
+
 ## To 1.20.0
 
 From **1.19.2**:

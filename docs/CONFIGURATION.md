@@ -279,10 +279,18 @@ browser:
   compiles). Literal entries are checked when the container compiles; a placeholder is checked with the same rules once
   resolved, when the container builds the profiles (once per process, also in a kept-alive worker: env values do not
   change within a process), and the profile's providers are then checked against it (one on that origin is dropped,
-  with a warning). An empty or `null` value adds no origin. Any other value that is not one origin (a path, several
-  origins in one value) **fails closed**: the profile has no provider — neither its own nor those of
-  `EmbedProviderSourceInterface` — and code that unions the own origins of every profile gets none either; a warning
-  on the `nowo_milkdown_editor` channel names the profile and the entry, never the value.
+  with a warning). An empty or `null` value adds no origin (a notice names the entry). Any other value that is not one
+  origin (a path, several origins in one value, a trailing newline) **fails closed**: the profile has no provider —
+  neither its own nor those of `EmbedProviderSourceInterface` — and code that unions the own origins of every profile
+  gets none either; a warning on the `nowo_milkdown_editor` channel names the profile and the entry, never the value.
+  - A value read from a file usually ends with a newline: write `'%env(trim:file:APP_ORIGIN_FILE)%'`.
+  - A variable that is not set makes Symfony throw `EnvNotFoundException` when the profiles are built, so every page
+    with a Milkdown field (and every consumer of the profiles) fails. For an optional variable write
+    `'%env(default::APP_ORIGIN)%'` (unset reads as `null`: no origin).
+  - Code reading `ProfileRegistry::get()['embeds']['own_origins']` passes the list **unchanged** to `EmbedProviders`
+    (`fromUntrusted()`, `fromArray()`, `withoutOrigins()`): it may hold `EmbedProviders::UNREADABLE_OWN_ORIGIN`, which
+    turns every provider off. Never filter the list, and never pass it to the form option `embeds` (the field builds
+    that option from the profile itself).
 - `match`: starts with `^https://` and captures the id in exactly one group, `(…)` or `(?<id>…)`.
 - `id`: the pattern a whole id must match (no capturing group); ids are 1 to 128 characters and never only dots.
 - Both patterns are read by PCRE and by the browser's RegExp, so only the subset both read the same way is accepted:

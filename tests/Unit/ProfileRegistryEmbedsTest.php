@@ -34,8 +34,11 @@ final class ProfileRegistryEmbedsTest extends TestCase
 
         $embeds = $registry->get()['embeds'] ?? null;
         self::assertSame(['providers' => [EmbedProvidersTest::YOUTUBE], 'own_origins' => ['https://app.example.com']], $embeds);
-        self::assertCount(1, $logger->records);
-        self::assertStringContainsString('1 provider(s) with a template on an own origin dropped', $logger->records[0]);
+        self::assertSame([
+            'nowo_milkdown_editor: profiles.default.embeds.own_origins entry #2 is empty; it adds no origin.',
+            'nowo_milkdown_editor: profiles.default.embeds.own_origins entry #3 is empty; it adds no origin.',
+            'nowo_milkdown_editor: profiles.default.embeds.providers: 1 provider(s) with a template on an own origin dropped.',
+        ], $logger->records);
     }
 
     #[Test]
@@ -58,7 +61,8 @@ final class ProfileRegistryEmbedsTest extends TestCase
     #[Test]
     public function anUnreadableOriginFailsClosedWithoutLoggingTheValue(): void
     {
-        foreach (['https://secret-host.example/path', 'https://a.example,https://b.example', 'secret-token', 8443] as $bad) {
+        // Audit ZLQ-L1: a value read from a file keeps its newline; it is refused, never kept as an origin.
+        foreach (['https://secret-host.example/path', 'https://a.example,https://b.example', 'secret-token', 8443, "https://app.example.com\n", "https://secret-host.example\n"] as $bad) {
             $logger   = $this->logger();
             $registry = new ProfileRegistry(['default' => ['embeds' => ['providers' => [EmbedProvidersTest::YOUTUBE], 'own_origins' => ['https://app.example.com', $bad]]] + self::PROFILE], 'default', $logger);
 

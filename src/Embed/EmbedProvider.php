@@ -55,7 +55,7 @@ final readonly class EmbedProvider
     public const DIRECTIVE = 'embed';
 
     /** Provider names (the `provider=` attribute). */
-    public const NAME_PATTERN = '/^[a-z][a-z0-9-]{0,40}$/';
+    public const NAME_PATTERN = '/^[a-z][a-z0-9-]{0,40}$/D';
 
     /** Aspect ratios the stylesheet has a class for (`nowo-milkdown-embed--16-9`, `nowo-md-embed--16-9`). */
     public const ASPECTS = ['16/9', '4/3', '3/2', '1/1', '21/9', '9/16', '3/4'];
@@ -79,7 +79,7 @@ final readonly class EmbedProvider
     public const KEYS = ['name', 'match', 'id', 'template', 'aspect', 'title'];
 
     /** An https template: a host (optional port), then a path; `{id}` is replaced before this check. */
-    private const TEMPLATE_PATTERN = '~^https://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?/[^\s"\'<>\\\\^`{}|]*$~i';
+    private const TEMPLATE_PATTERN = '~^https://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?/[^\s"\'<>\\\\^`{}|]*$~iD';
 
     private function __construct(
         public string $name,
@@ -147,7 +147,7 @@ final readonly class EmbedProvider
     {
         $origin = strtolower((string) preg_replace('~^(https?://[^/?#]*).*$~is', '$1', $url));
 
-        return (string) preg_replace(['~^(https://[^/]*):443$~', '~^(http://[^/]*):80$~'], '$1', $origin);
+        return (string) preg_replace(['~^(https://[^/]*):443$~D', '~^(http://[^/]*):80$~D'], '$1', $origin);
     }
 
     /**
@@ -155,7 +155,7 @@ final readonly class EmbedProvider
      */
     public static function normaliseOrigin(string $origin): ?string
     {
-        return preg_match('~^https?://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?/?$~i', $origin) === 1
+        return preg_match('~^https?://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::[1-9]\d{0,4})?/?$~iD', $origin) === 1
             ? self::origin($origin)
             : null;
     }
@@ -246,7 +246,7 @@ final readonly class EmbedProvider
      */
     private static function invalidPattern(string $pattern, bool $match): ?string
     {
-        if ($pattern === '' || strlen($pattern) > self::MAX_PATTERN_LENGTH || preg_match('/^[\x20-\x7e]+$/', $pattern) !== 1 || str_contains($pattern, '#')) {
+        if ($pattern === '' || strlen($pattern) > self::MAX_PATTERN_LENGTH || preg_match('/^[\x20-\x7e]+$/D', $pattern) !== 1 || str_contains($pattern, '#')) {
             return '1 to ' . self::MAX_PATTERN_LENGTH . ' printable ASCII characters, without "#"';
         }
         preg_match_all('/\\\\(.?)/s', $pattern, $escapes);

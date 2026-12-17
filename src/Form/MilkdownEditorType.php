@@ -707,7 +707,7 @@ final class MilkdownEditorType extends AbstractType
         }
         $user  = is_array($value['user'] ?? null) ? $value['user'] : [];
         $name  = is_string($user['name'] ?? null) && $user['name'] !== '' ? $user['name'] : 'Anonymous';
-        $color = is_string($user['color'] ?? null) && preg_match('/^#[0-9a-fA-F]{6}$/', $user['color']) === 1 ? $user['color'] : '#1f6f54';
+        $color = is_string($user['color'] ?? null) && preg_match('/^#[0-9a-fA-F]{6}$/D', $user['color']) === 1 ? $user['color'] : '#1f6f54';
 
         /** @var string $url */
         $url = $value['url'];

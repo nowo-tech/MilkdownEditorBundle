@@ -71,13 +71,13 @@ final class Configuration implements ConfigurationInterface
     public const ALIAS = 'nowo_milkdown_editor';
 
     /** Icon names: lower-case words joined by single hyphens (the Tabler naming). */
-    public const ICON_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
+    public const ICON_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D';
 
     /** Buttons of the action bar that `action_bar_insert` may keep (1.8, ME-2). */
     public const ACTION_BAR_INSERT = ['file', 'icon'];
 
     /** CSS length accepted for `min_height`. */
-    public const LENGTH_PATTERN = '/^\d+(?:\.\d+)?(?:px|rem|em|vh)$/';
+    public const LENGTH_PATTERN = '/^\d+(?:\.\d+)?(?:px|rem|em|vh)$/D';
 
     /**
      * Builds the tree; the default profile must exist and Math / Mermaid need CodeMirror.
@@ -274,7 +274,7 @@ final class Configuration implements ConfigurationInterface
                     ->scalarPrototype()->end()
                     ->defaultValue([])
                     ->validate()
-                        ->ifTrue(static fn (array $v): bool => array_filter($v, static fn (mixed $o): bool => !is_string($o) || preg_match('~^https?://[a-z0-9.-]+(?::\d{1,5})?$~i', $o) !== 1) !== [])
+                        ->ifTrue(static fn (array $v): bool => array_filter($v, static fn (mixed $o): bool => !is_string($o) || preg_match('~^https?://[a-z0-9.-]+(?::\d{1,5})?$~iD', $o) !== 1) !== [])
                         ->thenInvalid('host_image_origins accepts http(s) origins without a path (%s).')
                     ->end()
                 ->end()
@@ -371,7 +371,7 @@ final class Configuration implements ConfigurationInterface
      */
     private static function invalidHostUrlPattern(string $pattern): ?string
     {
-        if (strlen($pattern) > self::MAX_HOST_URL_PATTERN_LENGTH || preg_match('/^[\x20-\x7e]+$/', $pattern) !== 1 || str_contains($pattern, '#')) {
+        if (strlen($pattern) > self::MAX_HOST_URL_PATTERN_LENGTH || preg_match('/^[\x20-\x7e]+$/D', $pattern) !== 1 || str_contains($pattern, '#')) {
             return 'at most ' . self::MAX_HOST_URL_PATTERN_LENGTH . ' printable ASCII characters, without "#"';
         }
         preg_match_all('/\\\\(.?)/s', $pattern, $escapes);

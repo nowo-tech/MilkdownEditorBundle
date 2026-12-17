@@ -261,4 +261,22 @@ final class EmbedProvidersTest extends TestCase
         $this->expectExceptionMessage('could not be read');
         EmbedProviders::fromArray([self::YOUTUBE], $own);
     }
+
+    /** Audit ZLQ-L1: `$` never accepts a trailing newline in an origin, a template or a name. */
+    #[Test]
+    public function aTrailingNewlineIsRefused(): void
+    {
+        self::assertSame('https://app.example.com', EmbedProvider::normaliseOrigin('https://app.example.com/'));
+        self::assertNull(EmbedProvider::normaliseOrigin("https://app.example.com\n"));
+        self::assertNull(EmbedProvider::normaliseOrigin("https://app.example.com/\n"));
+        self::assertSame('https://app.example.com:443' . "\n", EmbedProvider::origin("https://app.example.com:443\n"));
+        foreach ([['template' => "https://www.youtube-nocookie.com/embed/{id}\n"], ['name' => "youtube\n"]] as $override) {
+            try {
+                EmbedProvider::fromArray($override + self::YOUTUBE);
+                self::fail('Accepted a trailing newline');
+            } catch (InvalidEmbedProviderException) {
+                self::addToAssertionCount(1);
+            }
+        }
+    }
 }

@@ -58,8 +58,9 @@ final readonly class ProfileRegistry
      * 1.21: a profile's `embeds` once the container has resolved its env placeholders. The configuration validates
      * literal `own_origins` at compile time; an entry written as an env placeholder (`%env(APP_ORIGIN)%`) is checked
      * here, with the same rules: one http(s) origin per entry (no list in one value), lower-cased, default port and
-     * trailing "/" removed. An entry that resolves to an empty string or null adds no origin (an unset optional
-     * variable). Any other value fails closed: a warning names the profile and the entry (never its value) and the
+     * trailing "/" removed, nothing after the last character (a trailing newline, e.g. from a file, is refused: use the
+     * `trim` env processor). An entry that resolves to an empty string or null adds no origin (an optional variable
+     * left empty), with a notice. Any other value fails closed: a warning names the profile and the entry (never its value) and the
      * profile's own origins carry {@see EmbedProviders::UNREADABLE_OWN_ORIGIN}, so no provider is accepted — neither
      * the profile's nor the host port's, nor by a consumer that unions the own origins of every profile. Dropping only
      * the bad entry would let a provider on that origin frame the host itself. The profile's providers are checked
@@ -78,6 +79,8 @@ final readonly class ProfileRegistry
         foreach (is_array($origins) ? $origins : [$origins] as $origin) {
             ++$index;
             if ($origin === '' || $origin === null) {
+                $logger?->notice('nowo_milkdown_editor: profiles.{profile}.embeds.own_origins entry #{index} is empty; it adds no origin.', ['profile' => $profile, 'index' => $index]);
+
                 continue;
             }
             $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;

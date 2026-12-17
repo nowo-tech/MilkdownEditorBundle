@@ -110,11 +110,11 @@ final readonly class DialectRenderer implements NodeRendererInterface
             return ''; // protocol-relative (`//host`, `/\host`, `\\host`): another origin
         }
         if (preg_match('~^([^/?#]*):~', $url, $m) === 1) {
-            if (preg_match('~^mailto$~i', $m[1]) === 1) {
+            if (preg_match('~^mailto$~iD', $m[1]) === 1) {
                 return !str_contains($url, '?') ? $url : '';
             }
 
-            return preg_match('~^https?$~i', $m[1]) === 1 ? $url : '';
+            return preg_match('~^https?$~iD', $m[1]) === 1 ? $url : '';
         }
 
         return $url;

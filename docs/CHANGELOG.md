@@ -61,6 +61,16 @@ All notable changes to this project are documented in this file. The format foll
   accepted — neither the profile's nor the host port's, nor by code that unions the own origins of every profile and
   passes them to `EmbedProviders`. Dropping only the bad entry would let a provider on that origin frame the host page.
   The marker never reaches the field's `embeds` option.
+- An empty resolved `embeds.own_origins` entry logs a notice naming the entry (it still adds no origin).
+
+### Fixed
+
+- **Trailing newline in validated values (audit ZLQ-L1).** `$`-anchored validation patterns lacked the `D` modifier, so
+  a value ending with a newline passed: an own origin `"https://app.example.com\n"` (e.g. `%env(file:…)%`) was kept with
+  its newline and a provider on that origin was not dropped. Origins, provider names and templates, icon names, CSS
+  lengths, host schemes, host image origins, URL patterns' printable check, heading anchors, link URLs and user colours
+  are now matched with `D`. In 1.20.x a literal value from configuration was affected the same way, which is harmless
+  for literal YAML (a plain scalar cannot end with a newline).
 
 ## [1.20.0] - 2026-12-16
 

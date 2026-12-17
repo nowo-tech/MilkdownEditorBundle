@@ -105,7 +105,7 @@ final class HeadingIds
         return $id !== ''
             && strlen($id) <= self::MAX_ID * 4
             && mb_strlen($id, 'UTF-8') <= self::MAX_ID
-            && preg_match('/^(?:' . self::ANCHOR . ')$/u', $id) === 1;
+            && preg_match('/^(?:' . self::ANCHOR . ')$/uD', $id) === 1;
     }
 
     /**
