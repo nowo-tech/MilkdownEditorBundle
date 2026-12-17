@@ -564,4 +564,26 @@ final class MilkdownEditorTypeTest extends TypeTestCase
         $runtime = $factory->create(MilkdownEditorType::class, null, ['profile' => 'port'])->createView()->vars['milkdown_embeds'];
         self::assertSame(['docs'], array_column($runtime['providers'], 'name'));
     }
+
+    /**
+     * 1.21: a profile whose `embeds.own_origins` env value could not be read has no provider, neither its own nor the
+     * host port's, and the marker never reaches the `embeds` option as an origin.
+     */
+    #[Test]
+    public function anUnreadableOwnOriginTurnsTheFieldEmbedsOff(): void
+    {
+        $profiles = new ProfileRegistry(['default' => ['embeds' => ['providers' => [EmbedProvidersTest::YOUTUBE], 'own_origins' => ['https://app.example.com', 'https://app.example.com/not-an-origin']]] + self::PROFILE], 'default');
+        $source   = new class implements EmbedProviderSourceInterface {
+            public function embedProviders(string $profile): array
+            {
+                return [EmbedProvidersTest::DOCS];
+            }
+        };
+        foreach ([null, $source] as $port) {
+            $factory = Forms::createFormFactoryBuilder()->addExtension(new PreloadedExtension([new MilkdownEditorType($profiles, null, null, 10, [], null, $port)], []))->getFormFactory();
+            $form    = $factory->create(MilkdownEditorType::class);
+            self::assertSame(['providers' => [], 'own_origins' => ['https://app.example.com']], $form->getConfig()->getOption('embeds'));
+            self::assertNull($form->createView()->vars['milkdown_embeds']);
+        }
+    }
 }

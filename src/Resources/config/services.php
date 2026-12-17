@@ -49,8 +49,10 @@ return static function (ContainerConfigurator $container): void {
     $services->instanceof(DirectiveRendererInterface::class)
         ->tag('nowo_milkdown_editor.directive_renderer');
 
+    // 1.21: `embeds.own_origins` env placeholders are resolved in the profiles parameter and checked by the registry.
     $services->set(ProfileRegistry::class)
-        ->args([param('nowo_milkdown_editor.profiles'), param('nowo_milkdown_editor.default_profile')]);
+        ->args([param('nowo_milkdown_editor.profiles'), param('nowo_milkdown_editor.default_profile'), service('logger')->nullOnInvalid()])
+        ->tag('monolog.logger', ['channel' => 'nowo_milkdown_editor']);
 
     $services->set(RequestAttributeCspNonceProvider::class)
         ->args([service('request_stack')->nullOnInvalid()]);

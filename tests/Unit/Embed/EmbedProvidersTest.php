@@ -245,4 +245,38 @@ final class EmbedProvidersTest extends TestCase
         self::assertNull($providers->resolveAttributes(['provider' => 'youtube', 'id' => 'x" onload="alert(1)']));
         self::assertNull($providers->resolve('youtube', 'short'));
     }
+
+    /** 1.21: an own origin that could not be read accepts no provider anywhere (fail closed). */
+    #[Test]
+    public function anUnreadableOwnOriginAcceptsNoProvider(): void
+    {
+        $own = ['https://app.example.com', EmbedProviders::UNREADABLE_OWN_ORIGIN];
+        self::assertTrue(EmbedProviders::fromUntrusted([self::YOUTUBE, self::DOCS], $own)->isEmpty());
+        self::assertTrue(EmbedProviders::fromArray([self::YOUTUBE])->withoutOrigins($own)->isEmpty());
+        self::assertNull(EmbedProviders::fromUntrusted([self::YOUTUBE], $own)->resolveDirective('', ['provider' => 'youtube', 'id' => 'dQw4w9WgXcQ']));
+        // Other invalid entries are still ignored (an unparsable request host does not turn embeds off).
+        self::assertCount(2, EmbedProviders::fromUntrusted([self::YOUTUBE, self::DOCS], ['https://[::1]', 'nope'])->all());
+
+        $this->expectException(InvalidEmbedProviderException::class);
+        $this->expectExceptionMessage('could not be read');
+        EmbedProviders::fromArray([self::YOUTUBE], $own);
+    }
+
+    /** Audit ZLQ-L1: `$` never accepts a trailing newline in an origin, a template or a name. */
+    #[Test]
+    public function aTrailingNewlineIsRefused(): void
+    {
+        self::assertSame('https://app.example.com', EmbedProvider::normaliseOrigin('https://app.example.com/'));
+        self::assertNull(EmbedProvider::normaliseOrigin("https://app.example.com\n"));
+        self::assertNull(EmbedProvider::normaliseOrigin("https://app.example.com/\n"));
+        self::assertSame('https://app.example.com:443' . "\n", EmbedProvider::origin("https://app.example.com:443\n"));
+        foreach ([['template' => "https://www.youtube-nocookie.com/embed/{id}\n"], ['name' => "youtube\n"]] as $override) {
+            try {
+                EmbedProvider::fromArray($override + self::YOUTUBE);
+                self::fail('Accepted a trailing newline');
+            } catch (InvalidEmbedProviderException) {
+                self::addToAssertionCount(1);
+            }
+        }
+    }
 }

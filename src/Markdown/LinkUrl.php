@@ -49,19 +49,19 @@ final readonly class LinkUrl
         if (preg_match('~^(?:/|\./|\.\./|\?|#)~', $url) === 1) {
             return $url;
         }
-        if (preg_match('~^([a-z][a-z0-9+.-]*):(.*)$~is', $url, $m) === 1) {
+        if (preg_match('~^([a-z][a-z0-9+.-]*):(.*)$~isD', $url, $m) === 1) {
             $scheme = strtolower($m[1]);
             if (!in_array($scheme, $schemes, true) || !in_array($scheme, self::SCHEMES, true)) {
                 return '';
             }
             if ($scheme === 'mailto') {
-                return !str_contains($m[2], '?') && preg_match('~^[^@/\\\\]+@[^@/\\\\]+$~', $m[2]) === 1 ? $url : '';
+                return !str_contains($m[2], '?') && preg_match('~^[^@/\\\\]+@[^@/\\\\]+$~D', $m[2]) === 1 ? $url : '';
             }
 
             return self::hasCleanAuthority($m[2]) ? $url : '';
         }
         // A bare host: `example.com`, `example.com/path`.
-        if (preg_match('~^[^/\\\\?#:@]+\.[^/\\\\?#:@]+(?:[/?#].*)?$~s', $url) === 1 && in_array('https', $schemes, true)) {
+        if (preg_match('~^[^/\\\\?#:@]+\.[^/\\\\?#:@]+(?:[/?#].*)?$~sD', $url) === 1 && in_array('https', $schemes, true)) {
             return self::hasCleanAuthority('//' . $url) ? 'https://' . $url : '';
         }
 
@@ -75,6 +75,6 @@ final readonly class LinkUrl
             return false;
         }
 
-        return $m[1] !== '' && !str_contains($m[1], '@') && preg_match('~^[^:]+(?::\d{1,5})?$~', $m[1]) === 1;
+        return $m[1] !== '' && !str_contains($m[1], '@') && preg_match('~^[^:]+(?::\d{1,5})?$~D', $m[1]) === 1;
     }
 }

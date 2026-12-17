@@ -41,7 +41,7 @@ nowo_milkdown_editor:
             mention_display: handle     # handle | name: mention chips show @handle or the name (1.2.1)
             embeds:
                 providers: []           # 1.20: the embed providers (none by default, see Embeds below)
-                own_origins: []         # 1.20: your own origins; templates on them (and on the request's) are refused
+                own_origins: []         # 1.20: your own origins; templates on them (and on the request's) are refused; 1.21: env placeholders allowed
     markdown:
         html_input: escape              # escape | strip — raw HTML in Markdown is never rendered
         allow_unsafe_links: false       # javascript:, vbscript:, file:, data: links are dropped
@@ -274,6 +274,23 @@ browser:
   zeros). A template on one of them is refused, and so
   is one on the request's origin when the field is built: a same-origin frame can remove its sandbox (see
   [SECURITY](SECURITY.md#embeds-120)). Serve embeddable files of your own from a separate origin.
+  Since 1.21 an entry may be an env placeholder (`'%env(APP_ORIGIN)%'`) holding **one** origin; write one placeholder
+  per entry (a placeholder for the whole list, `%env(csv:…)%` or `%env(json:…)%`, is refused when the container
+  compiles). Literal entries are checked when the container compiles; a placeholder is checked with the same rules once
+  resolved, when the container builds the profiles (once per process, also in a kept-alive worker: env values do not
+  change within a process), and the profile's providers are then checked against it (one on that origin is dropped,
+  with a warning). An empty or `null` value adds no origin (a notice names the entry). Any other value that is not one
+  origin (a path, several origins in one value, a trailing newline) **fails closed**: the profile has no provider —
+  neither its own nor those of `EmbedProviderSourceInterface` — and code that unions the own origins of every profile
+  gets none either; a warning on the `nowo_milkdown_editor` channel names the profile and the entry, never the value.
+  - A value read from a file usually ends with a newline: write `'%env(trim:file:APP_ORIGIN_FILE)%'`.
+  - A variable that is not set makes Symfony throw `EnvNotFoundException` when the profiles are built, so every page
+    with a Milkdown field (and every consumer of the profiles) fails. For an optional variable write
+    `'%env(default::APP_ORIGIN)%'` (unset reads as `null`: no origin).
+  - Code reading `ProfileRegistry::get()['embeds']['own_origins']` passes the list **unchanged** to `EmbedProviders`
+    (`fromUntrusted()`, `fromArray()`, `withoutOrigins()`): it may hold `EmbedProviders::UNREADABLE_OWN_ORIGIN`, which
+    turns every provider off. Never filter the list, and never pass it to the form option `embeds` (the field builds
+    that option from the profile itself).
 - `match`: starts with `^https://` and captures the id in exactly one group, `(…)` or `(?<id>…)`.
 - `id`: the pattern a whole id must match (no capturing group); ids are 1 to 128 characters and never only dots.
 - Both patterns are read by PCRE and by the browser's RegExp, so only the subset both read the same way is accepted:
@@ -297,7 +314,7 @@ same way and an invalid one is dropped (it never becomes embeddable and never br
 | Setting | Type | Default | Secret | Env-only | Source |
 |---|---|---|---|---|---|
 | `profiles.<name>.embeds.providers` | list of providers | `[]` | no | no | configuration, form option `embeds`, or `EmbedProviderSourceInterface` |
-| `profiles.<name>.embeds.own_origins` | list of origins | `[]` | no | no | configuration or form option `embeds` |
+| `profiles.<name>.embeds.own_origins` | list of origins (1.21: env placeholders, one origin each) | `[]` | no | no | configuration (env per entry) or form option `embeds` |
 
 The providers reach the editor in their own `<script type="application/json" data-nowo-milkdown-embeds>` inside the
 widget, with the CSP nonce, never in the `data-nowo-milkdown-options` attribute (an HTML sanitizer may let a data

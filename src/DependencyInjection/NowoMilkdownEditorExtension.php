@@ -71,7 +71,7 @@ final class NowoMilkdownEditorExtension extends Extension implements PrependExte
     public function load(array $configs, ContainerBuilder $container): void
     {
         /** @var array{default_profile: string, profiles: array<string, array<string, mixed>>, markdown: array<string, mixed>&array{icon_sprite_url: ?string, icons: list<string>, icon_catalog: bool, max_input_length: int, mark_colors: list<string>, max_references: int, host_schemes: array<string, array{image?: ?string, file?: ?string, preview?: ?string}>, host_image_origins: list<string>, host_url_patterns: list<array{pattern: string, scheme: string, url: string}>, host_url_hosts: list<string>, file_preview_sandbox: list<string>, file_preview_written_urls: bool, file_preview_types: list<string>}} $config */
-        $config                               = $this->processConfiguration(new Configuration(), $configs);
+        $config                               = $this->processConfiguration($this->getConfiguration($configs, $container), $configs);
         $config['markdown']['host_url_hosts'] = self::urlHosts($config['markdown']['host_url_hosts'], $container);
 
         $container->setParameter(Configuration::ALIAS . '.default_profile', $config['default_profile']);
@@ -104,6 +104,23 @@ final class NowoMilkdownEditorExtension extends Extension implements PrependExte
             ->setArgument('$maxPreviews', $config['markdown']['max_references'])
             ->setArgument('$previewWrittenUrls', $config['markdown']['file_preview_written_urls'])
             ->setArgument('$previewTypes', $config['markdown']['file_preview_types']);
+    }
+
+    /**
+     * 1.21: the configuration, told which strings hold env placeholders (`embeds.own_origins` entries are then checked
+     * once resolved, see {@see Configuration::embeds()}).
+     *
+     * @param array<mixed> $config Raw configuration blocks
+     * @param ContainerBuilder $container The container being built (knows the env placeholders)
+     */
+    public function getConfiguration(array $config, ContainerBuilder $container): Configuration
+    {
+        return new Configuration(static function (string $value) use ($container): bool {
+            $envs = [];
+            $container->resolveEnvPlaceholders($value, '%%env(%s)%%', $envs);
+
+            return $envs !== [];
+        });
     }
 
     /**

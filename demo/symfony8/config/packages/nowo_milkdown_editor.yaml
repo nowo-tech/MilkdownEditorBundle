@@ -18,6 +18,8 @@ nowo_milkdown_editor:
             # 1.20 (ME-EMBEDS): one example provider. The bundle ships none: the host lists them (and allows each
             # template origin in its CSP frame-src, see ContentSecurityPolicySubscriber). Paste a video URL or type /embed.
             embeds:
+                # 1.21: own origins may be env placeholders (one origin each), checked once resolved.
+                own_origins: ['%env(DEFAULT_URI)%']
                 providers:
                     - name: youtube
                       match: '^https://(?:www\.|m\.)?youtube\.com/watch\?v=([\w-]{11})'

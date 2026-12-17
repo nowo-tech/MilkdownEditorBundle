@@ -1009,6 +1009,12 @@ if ($embed !== null) {
 $embed = $providers->match($pastedUrl);                    // the provider that reads a URL, or null
 ```
 
+**Own origins from the profiles (1.21).** To use a profile's own origins, read
+`ProfileRegistry::get($profile)['embeds']['own_origins']` and pass the list **unchanged** to `EmbedProviders`
+(`fromUntrusted($entries, $own)`, `fromArray()`, `->withoutOrigins($own)`). When an env value could not be read the list
+holds `EmbedProviders::UNREADABLE_OWN_ORIGIN`, which turns every provider off (fail closed); filtering the list would
+remove that guard. Never pass the list to the form option `embeds`: the field builds that option from the profile.
+
 A frame is never rendered on the page's own origin: when the frame URL is on `location.origin` the editor (also
 read-only) shows a link card instead, and a provider whose template is on the request's origin is dropped from the
 field. Serve your own embeddable files from a separate origin (see [SECURITY](SECURITY.md#embeds-120)).

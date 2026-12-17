@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Nowo\MilkdownEditorBundle\Embed;
 
+use Nowo\MilkdownEditorBundle\ProfileRegistry;
+
 use function array_filter;
 use function array_keys;
 use function array_map;
@@ -34,6 +36,13 @@ final readonly class EmbedProviders
     public const MAX_PROVIDERS = 20;
 
     /**
+     * 1.21: stands for an own origin that could not be read — an `embeds.own_origins` entry written as an env
+     * placeholder whose value is not an http(s) origin ({@see ProfileRegistry}). Fail closed: among the own origins it
+     * accepts no provider at all, since any of them could be on the origin it stands for.
+     */
+    public const UNREADABLE_OWN_ORIGIN = 'nowo-milkdown-editor:unreadable-own-origin';
+
+    /**
      * @param array<string, EmbedProvider> $providers By name
      */
     private function __construct(private array $providers)
@@ -52,13 +61,16 @@ final readonly class EmbedProviders
      * Strict: the configuration or a form option. Every entry must be valid and names unique.
      *
      * @param array<mixed> $entries The `embeds.providers` list
-     * @param array<mixed> $ownOrigins The host's own origins (`embeds.own_origins`): templates on them are refused; invalid entries are ignored
+     * @param array<mixed> $ownOrigins The host's own origins (`embeds.own_origins`): templates on them are refused; invalid entries are ignored, {@see self::UNREADABLE_OWN_ORIGIN} refuses every entry
      *
-     * @throws InvalidEmbedProviderException When an entry is invalid, a name repeats or there are too many
+     * @throws InvalidEmbedProviderException When an entry is invalid, a name repeats, there are too many or an own origin could not be read
      */
     public static function fromArray(array $entries, array $ownOrigins = []): self
     {
         $ownOrigins = self::origins($ownOrigins);
+        if ($ownOrigins === null) {
+            throw new InvalidEmbedProviderException('An own origin (embeds.own_origins) could not be read: no embed provider is accepted.');
+        }
         if (count($entries) > self::MAX_PROVIDERS) {
             throw new InvalidEmbedProviderException(sprintf('At most %d embed providers are accepted.', self::MAX_PROVIDERS));
         }
@@ -82,12 +94,15 @@ final readonly class EmbedProviders
      * {@see self::MAX_PROVIDERS} are dropped, so a bad stored value never makes anything embeddable and never breaks
      * the page.
      *
-     * @param array<mixed> $ownOrigins The host's own origins: templates on them are dropped; invalid entries are ignored
+     * @param array<mixed> $ownOrigins The host's own origins: templates on them are dropped; invalid entries are ignored, {@see self::UNREADABLE_OWN_ORIGIN} drops every entry (1.21)
      */
     public static function fromUntrusted(mixed $entries, array $ownOrigins = []): self
     {
         $ownOrigins = self::origins($ownOrigins);
-        $providers  = [];
+        if ($ownOrigins === null) {
+            return self::none();
+        }
+        $providers = [];
         foreach (is_array($entries) ? $entries : [] as $entry) {
             if (count($providers) >= self::MAX_PROVIDERS) {
                 break;
@@ -109,11 +124,14 @@ final readonly class EmbedProviders
      * The same providers without those whose template is on one of `$origins` (e.g. the request's own origin, known
      * only at request time: audit ZLN-M1).
      *
-     * @param array<mixed> $origins Origins (`https://host[:port]`); invalid entries are ignored
+     * @param array<mixed> $origins Origins (`https://host[:port]`); invalid entries are ignored, {@see self::UNREADABLE_OWN_ORIGIN} drops every provider (1.21)
      */
     public function withoutOrigins(array $origins): self
     {
         $origins = self::origins($origins);
+        if ($origins === null) {
+            return self::none();
+        }
 
         return new self(array_filter($this->providers, static fn (EmbedProvider $p): bool => !in_array(EmbedProvider::origin($p->template), $origins, true)));
     }
@@ -211,14 +229,18 @@ final readonly class EmbedProviders
     }
 
     /**
-     * Valid origins in {@see EmbedProvider::origin()} form; others are ignored.
+     * Valid origins in {@see EmbedProvider::origin()} form; others are ignored. Null when {@see self::UNREADABLE_OWN_ORIGIN}
+     * is among them (1.21: fail closed).
      *
      * @param array<mixed> $origins
      *
-     * @return list<string>
+     * @return list<string>|null
      */
-    private static function origins(array $origins): array
+    private static function origins(array $origins): ?array
     {
+        if (in_array(self::UNREADABLE_OWN_ORIGIN, $origins, true)) {
+            return null;
+        }
         $out = [];
         foreach ($origins as $origin) {
             $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;

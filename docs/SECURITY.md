@@ -287,6 +287,10 @@ configuration, and a host resolver's answer is semi-trusted.
   `Request::getSchemeAndHttpHost()`; behind a reverse proxy it is right only when Symfony's `trusted_proxies` and
   `trusted_headers` are set. The real controls are `embeds.own_origins` (checked when the configuration or the field is
   built) and the browser's `location.origin` check in the editor.
+- **Own origins from env values fail closed (1.21).** An `embeds.own_origins` entry written as an env placeholder is
+  checked once resolved; a value that is not one http(s) origin turns every provider off (the profile's, the host
+  port's and those of code reading the union of the profiles' own origins) instead of being skipped, since a skipped
+  origin could be the one a provider frames. The warning never shows the value.
 - **Provider validation.** Templates are https with a host, `{id}` in the path or query (no `javascript:`, `data:`,
   `http:` or user info); patterns must compile and stay in the subset PCRE and RegExp read alike; at most 20
   providers. Values from the host port are validated the same way and dropped when invalid. The editor (including

@@ -348,6 +348,63 @@ final class BundleTest extends TestCase
         $this->container(['markdown' => ['host_url_hosts' => '%env(json:MILKDOWN_TEST_HOSTS)%']]);
     }
 
+    /**
+     * 1.21: `embeds.own_origins` entries may be env placeholders. The container compiles with them; the resolved
+     * value is normalised and a provider on it is dropped, an empty value adds no origin.
+     */
+    #[Test]
+    public function ownOriginsAcceptEnvPlaceholders(): void
+    {
+        $this->setEnv('MILKDOWN_TEST_ORIGIN', 'HTTPS://App.Example.com:443/');
+        $this->setEnv('MILKDOWN_TEST_OPTIONAL_ORIGIN', '');
+        $embeds = $this->embedsOption($this->container($this->envOriginsConfig()));
+        self::assertSame(['https://app.example.com'], $embeds['own_origins']);
+        self::assertSame(['youtube'], array_column($embeds['providers'], 'name'));
+    }
+
+    /** 1.21: a resolved value that is not one origin fails closed: no provider, never the value in an error. */
+    #[Test]
+    public function anUnreadableResolvedOriginTurnsEmbedsOff(): void
+    {
+        foreach (['https://app.example.com/path', 'https://a.example,https://b.example'] as $bad) {
+            $this->setEnv('MILKDOWN_TEST_ORIGIN', $bad);
+            $this->setEnv('MILKDOWN_TEST_OPTIONAL_ORIGIN', 'https://other.example');
+            $embeds = $this->embedsOption($this->container($this->envOriginsConfig()));
+            self::assertSame(['providers' => [], 'own_origins' => ['https://other.example']], $embeds);
+            $this->tearDown();
+        }
+    }
+
+    /** 1.21: a placeholder for the whole own_origins list fails the container build with a clear message. */
+    #[Test]
+    public function aWholeOwnOriginsPlaceholderIsRefused(): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+        $this->expectExceptionMessageMatches('/write one placeholder per entry|dynamic value is not compatible with a "[^"]*PrototypedArrayNode" node type at path "nowo_milkdown_editor\.profiles\.default\.embeds\.own_origins"/');
+        $this->container(['profiles' => ['default' => ['embeds' => ['own_origins' => '%env(csv:MILKDOWN_TEST_ORIGINS)%']]]]);
+    }
+
+    /**
+     * @return array{providers: list<array<string, string>>, own_origins: list<string>}
+     */
+    private function embedsOption(ContainerInterface $container): array
+    {
+        $form = $this->service($container, 'form.factory', FormFactoryInterface::class)->create(MilkdownEditorType::class);
+        /** @var array{providers: list<array<string, string>>, own_origins: list<string>} $embeds */
+        $embeds = $form->getConfig()->getOption('embeds');
+
+        return $embeds;
+    }
+
+    /** @return array<string, mixed> */
+    private function envOriginsConfig(): array
+    {
+        return ['profiles' => ['default' => ['embeds' => [
+            'own_origins' => ['%env(MILKDOWN_TEST_ORIGIN)%', '%env(MILKDOWN_TEST_OPTIONAL_ORIGIN)%'],
+            'providers'   => [EmbedProvidersTest::YOUTUBE, ['name' => 'files', 'template' => 'https://app.example.com/files/{id}/raw'] + EmbedProvidersTest::YOUTUBE],
+        ]]]];
+    }
+
     /** @return array<string, mixed> */
     private function envHostsConfig(): array
     {

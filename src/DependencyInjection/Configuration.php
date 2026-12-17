@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Nowo\MilkdownEditorBundle\DependencyInjection;
 
+use Closure;
 use Nowo\MilkdownEditorBundle\Embed\EmbedProvider;
 use Nowo\MilkdownEditorBundle\Embed\EmbedProviders;
 use Nowo\MilkdownEditorBundle\Embed\InvalidEmbedProviderException;
@@ -13,6 +14,7 @@ use Nowo\MilkdownEditorBundle\Markdown\FileCard;
 use Nowo\MilkdownEditorBundle\Markdown\FootnoteGuard;
 use Nowo\MilkdownEditorBundle\Markdown\HostSchemes;
 use Nowo\MilkdownEditorBundle\Markdown\MilkdownMarkdownRenderer;
+use Nowo\MilkdownEditorBundle\ProfileRegistry;
 use Nowo\MilkdownEditorBundle\Theme;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
@@ -51,6 +53,14 @@ use function trim;
  */
 final class Configuration implements ConfigurationInterface
 {
+    /**
+     * @param (Closure(string): bool)|null $isEnvPlaceholder 1.21: whether a string holds an env placeholder (the
+     *                                                       extension passes the container's; null: literal values only)
+     */
+    public function __construct(private readonly ?Closure $isEnvPlaceholder = null)
+    {
+    }
+
     /** 1.13: the longest `host_url_patterns` pattern. */
     public const MAX_HOST_URL_PATTERN_LENGTH = 300;
 
@@ -61,13 +71,13 @@ final class Configuration implements ConfigurationInterface
     public const ALIAS = 'nowo_milkdown_editor';
 
     /** Icon names: lower-case words joined by single hyphens (the Tabler naming). */
-    public const ICON_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
+    public const ICON_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D';
 
     /** Buttons of the action bar that `action_bar_insert` may keep (1.8, ME-2). */
     public const ACTION_BAR_INSERT = ['file', 'icon'];
 
     /** CSS length accepted for `min_height`. */
-    public const LENGTH_PATTERN = '/^\d+(?:\.\d+)?(?:px|rem|em|vh)$/';
+    public const LENGTH_PATTERN = '/^\d+(?:\.\d+)?(?:px|rem|em|vh)$/D';
 
     /**
      * Builds the tree; the default profile must exist and Math / Mermaid need CodeMirror.
@@ -264,7 +274,7 @@ final class Configuration implements ConfigurationInterface
                     ->scalarPrototype()->end()
                     ->defaultValue([])
                     ->validate()
-                        ->ifTrue(static fn (array $v): bool => array_filter($v, static fn (mixed $o): bool => !is_string($o) || preg_match('~^https?://[a-z0-9.-]+(?::\d{1,5})?$~i', $o) !== 1) !== [])
+                        ->ifTrue(static fn (array $v): bool => array_filter($v, static fn (mixed $o): bool => !is_string($o) || preg_match('~^https?://[a-z0-9.-]+(?::\d{1,5})?$~iD', $o) !== 1) !== [])
                         ->thenInvalid('host_image_origins accepts http(s) origins without a path (%s).')
                     ->end()
                 ->end()
@@ -361,7 +371,7 @@ final class Configuration implements ConfigurationInterface
      */
     private static function invalidHostUrlPattern(string $pattern): ?string
     {
-        if (strlen($pattern) > self::MAX_HOST_URL_PATTERN_LENGTH || preg_match('/^[\x20-\x7e]+$/', $pattern) !== 1 || str_contains($pattern, '#')) {
+        if (strlen($pattern) > self::MAX_HOST_URL_PATTERN_LENGTH || preg_match('/^[\x20-\x7e]+$/D', $pattern) !== 1 || str_contains($pattern, '#')) {
             return 'at most ' . self::MAX_HOST_URL_PATTERN_LENGTH . ' printable ASCII characters, without "#"';
         }
         preg_match_all('/\\\\(.?)/s', $pattern, $escapes);
@@ -472,33 +482,59 @@ final class Configuration implements ConfigurationInterface
                     ->defaultValue([])
                 ->end()
                 ->arrayNode('own_origins')
-                    ->info('1.20 (audit ZLN-M1): the host\'s own origins (https://app.example.com); a template on one of them is refused, as one on the request\'s origin. A same-origin frame can remove its sandbox: serve embeddable files from a separate origin.')
+                    ->info('1.20 (audit ZLN-M1): the host\'s own origins (https://app.example.com); a template on one of them is refused, as one on the request\'s origin. A same-origin frame can remove its sandbox: serve embeddable files from a separate origin. 1.21: an entry may be an env placeholder (%env(APP_ORIGIN)%) holding one origin, checked once resolved; a value that is not an origin turns the profile\'s embeds off.')
                     ->scalarPrototype()->end()
                     ->defaultValue([])
                 ->end()
             ->end()
             ->validate()
-                ->always(static function (array $v): array {
-                    /** @var array{providers: list<mixed>, own_origins: list<mixed>} $v */
-                    $origins = [];
-                    foreach ($v['own_origins'] as $origin) {
-                        $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;
-                        if ($normal === null) {
-                            throw new InvalidConfigurationException(sprintf('Invalid embeds.own_origins entry "%s": an http(s) origin such as https://app.example.com.', is_string($origin) ? $origin : get_debug_type($origin)));
-                        }
-                        $origins[] = $normal;
-                    }
-                    try {
-                        $providers = EmbedProviders::fromArray(array_map(static fn (mixed $e): mixed => is_array($e) ? array_filter($e, static fn (mixed $x): bool => $x !== null) : $e, $v['providers']), $origins)->toArray();
-                    } catch (InvalidEmbedProviderException $e) {
-                        throw new InvalidConfigurationException($e->getMessage(), 0, $e);
-                    }
-
-                    return ['providers' => $providers, 'own_origins' => $origins];
-                })
+                ->always(fn (array $v): array => self::embeds($v, $this->isEnvPlaceholder))
             ->end();
 
         return $node;
+    }
+
+    /**
+     * 1.20: the checked `embeds` node. 1.21: an `own_origins` entry holding an env placeholder (`%env(APP_ORIGIN)%`,
+     * one origin per entry) is kept as it is — {@see ProfileRegistry} checks it once the
+     * container resolves it — and providers are checked here against the literal origins only. A placeholder for the
+     * whole list is refused; every other entry is validated as in 1.20.
+     *
+     * @param array<mixed> $v The `embeds` node
+     * @param (Closure(string): bool)|null $isEnvPlaceholder Whether a string holds an env placeholder (null: none does)
+     *
+     * @throws InvalidConfigurationException When an entry or a provider is invalid
+     *
+     * @return array{providers: list<array{name: string, match: string, id: string, template: string, aspect: string, title: string}>, own_origins: list<string>}
+     */
+    public static function embeds(array $v, ?Closure $isEnvPlaceholder = null): array
+    {
+        $entries = $v['own_origins'] ?? [];
+        if (!is_array($entries)) {
+            throw new InvalidConfigurationException('Invalid embeds.own_origins: expected a list of origins; a placeholder for the whole list (%env(csv:…)%, %env(json:…)%) is not supported, write one placeholder per entry.');
+        }
+        $literal = [];
+        $origins = [];
+        foreach ($entries as $origin) {
+            $normal = is_string($origin) ? EmbedProvider::normaliseOrigin($origin) : null;
+            if ($normal === null && is_string($origin) && $isEnvPlaceholder instanceof Closure && $isEnvPlaceholder($origin)) {
+                $origins[] = $origin;
+                continue;
+            }
+            if ($normal === null) {
+                throw new InvalidConfigurationException(sprintf('Invalid embeds.own_origins entry "%s": an http(s) origin such as https://app.example.com.', is_string($origin) ? $origin : get_debug_type($origin)));
+            }
+            $literal[] = $normal;
+            $origins[] = $normal;
+        }
+        $providers = $v['providers'] ?? [];
+        try {
+            $providers = EmbedProviders::fromArray(array_map(static fn (mixed $e): mixed => is_array($e) ? array_filter($e, static fn (mixed $x): bool => $x !== null) : $e, is_array($providers) ? $providers : []), $literal)->toArray();
+        } catch (InvalidEmbedProviderException $e) {
+            throw new InvalidConfigurationException($e->getMessage(), 0, $e);
+        }
+
+        return ['providers' => $providers, 'own_origins' => $origins];
     }
 
     private function iconsNode(string $info): ArrayNodeDefinition
