@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nowo\MilkdownEditorBundle\Tests\Unit\DependencyInjection;
 
 use Nowo\MilkdownEditorBundle\DependencyInjection\Compiler\TwigPathsPass;
+use Nowo\MilkdownEditorBundle\DependencyInjection\Configuration;
 use Nowo\MilkdownEditorBundle\DependencyInjection\NowoMilkdownEditorExtension;
 use Nowo\MilkdownEditorBundle\Form\MilkdownEditorType;
 use Nowo\MilkdownEditorBundle\Markdown\HostSchemes;
@@ -16,6 +17,7 @@ use Nowo\MilkdownEditorBundle\Markdown\Resolver\RenderContextProviderInterface;
 use Nowo\MilkdownEditorBundle\Markdown\Resolver\TablerCatalog;
 use Nowo\MilkdownEditorBundle\Markdown\Resolver\TemplateFilePreviewResolver;
 use Nowo\MilkdownEditorBundle\Markdown\Resolver\TemplateHostFileResolver;
+use Nowo\MilkdownEditorBundle\Tests\Unit\Embed\EmbedProvidersTest;
 use Nowo\MilkdownEditorBundle\Twig\MilkdownEditorTwig;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -166,5 +168,30 @@ final class ExtensionTest extends TestCase
             }
         }
 
+    }
+
+    /**
+     * 1.21: an `embeds.own_origins` entry may be an env placeholder: the container compiles with it (the profiles
+     * parameter keeps it for the registry); a literal entry is still validated at compile time.
+     */
+    #[Test]
+    public function ownOriginsKeepEnvPlaceholdersAndCheckLiterals(): void
+    {
+        $container   = new ContainerBuilder();
+        $placeholder = $container->getParameterBag()->get('env(APP_ORIGIN)');
+        self::assertIsString($placeholder);
+        $extension = new NowoMilkdownEditorExtension();
+        $extension->load([['profiles' => ['default' => ['embeds' => ['own_origins' => ['HTTPS://App.Example.com/', $placeholder], 'providers' => [EmbedProvidersTest::YOUTUBE]]]]]], $container);
+        /** @var array{default: array{embeds: array{own_origins: list<string>}}} $profiles */
+        $profiles = $container->getParameter('nowo_milkdown_editor.profiles');
+        self::assertSame(['https://app.example.com', $placeholder], $profiles['default']['embeds']['own_origins']);
+        self::assertSame(['providers' => [], 'own_origins' => []], Configuration::embeds([]));
+
+        try {
+            $extension->load([['profiles' => ['default' => ['embeds' => ['own_origins' => ['https://app.example.com/path']]]]]], new ContainerBuilder());
+            self::fail('Accepted a path');
+        } catch (InvalidConfigurationException $e) {
+            self::assertStringContainsString('Invalid embeds.own_origins entry "https://app.example.com/path"', $e->getMessage());
+        }
     }
 }

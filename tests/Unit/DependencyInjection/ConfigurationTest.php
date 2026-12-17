@@ -319,4 +319,40 @@ final class ConfigurationTest extends TestCase
             }
         }
     }
+
+    /**
+     * 1.21: an `own_origins` entry holding an env placeholder is kept for the runtime check; literal entries are still
+     * validated and normalised, providers are checked against the literal origins, a whole-list placeholder is refused.
+     */
+    #[Test]
+    public function ownOriginsKeepEnvPlaceholders(): void
+    {
+        $isEnv  = static fn (string $v): bool => str_starts_with($v, 'env_');
+        $config = new Configuration($isEnv);
+        /** @var array{profiles: array<string, mixed>} $c */
+        $c = (new Processor())->processConfiguration($config, [['profiles' => ['default' => ['embeds' => ['own_origins' => ['HTTPS://App.example.com/', 'env_abc_APP_ORIGIN_def'], 'providers' => [EmbedProvidersTest::YOUTUBE]]]]]]);
+        /** @var array{embeds: array{providers: list<array<string, string>>, own_origins: list<string>}} $profile */
+        $profile = $c['profiles']['default'];
+        self::assertSame(['https://app.example.com', 'env_abc_APP_ORIGIN_def'], $profile['embeds']['own_origins']);
+        self::assertSame(['youtube'], array_column($profile['embeds']['providers'], 'name'));
+
+        // A provider on a placeholder origin is only refused once resolved (ProfileRegistry); on a literal one, here.
+        self::assertSame(['providers' => [], 'own_origins' => ['env_abc_APP_ORIGIN_def']], Configuration::embeds(['own_origins' => ['env_abc_APP_ORIGIN_def']], $isEnv));
+        foreach ([
+            [['own_origins' => ['https://app.example.com', 'env_abc_X_def'], 'providers' => [['template' => 'https://app.example.com/f/{id}'] + EmbedProvidersTest::YOUTUBE]], 'own origins', $isEnv],
+            [['own_origins' => ['javascript:alert(1)']], 'Invalid embeds.own_origins entry "javascript:alert(1)"', $isEnv],
+            [['own_origins' => [42]], 'Invalid embeds.own_origins entry "int"', $isEnv],
+            [['own_origins' => ['env_abc_APP_ORIGIN_def']], 'Invalid embeds.own_origins entry "env_abc_APP_ORIGIN_def"', null],
+            [['own_origins' => 'env_abc_ORIGINS_def'], 'write one placeholder per entry', $isEnv],
+        ] as [$embeds, $message, $detector]) {
+            try {
+                Configuration::embeds($embeds, $detector);
+                self::fail('Expected an invalid configuration: ' . $message);
+            } catch (InvalidConfigurationException $e) {
+                self::assertStringContainsString($message, $e->getMessage());
+            }
+        }
+        self::assertSame(['providers' => [], 'own_origins' => []], Configuration::embeds([]));
+        self::assertSame(['providers' => [], 'own_origins' => []], Configuration::embeds(['providers' => 'x']));
+    }
 }

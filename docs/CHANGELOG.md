@@ -41,6 +41,27 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- **`embeds.own_origins` accepts env placeholders.** A profile's `embeds.own_origins` entry may be written as an env
+  placeholder (`'%env(APP_ORIGIN)%'`, one origin per entry), so an image built without its runtime environment compiles.
+  Literal entries are still validated when the container compiles; a placeholder is checked with the same rules once the
+  container resolves it (`ProfileRegistry`), and the profile's providers are checked again against the resolved origins
+  (one on an own origin is dropped, with a warning). An entry that resolves to an empty string or `null` adds no origin.
+  A placeholder for the whole list (`%env(csv:…)%`, `%env(json:…)%`) is refused at compile time.
+- `EmbedProviders::UNREADABLE_OWN_ORIGIN`: an own origin that could not be read. Among the origins given to
+  `fromArray()` (which throws), `fromUntrusted()` or `withoutOrigins()` it accepts no provider.
+- `ProfileRegistry` takes an optional logger (third argument, channel `nowo_milkdown_editor`).
+
+### Changed
+
+- **Fail closed on an unreadable own origin.** A resolved `embeds.own_origins` value that is not one http(s) origin (a
+  path, several origins in one value, a non-string) does not stop the page: a warning names the profile and the entry
+  (never the value) and the profile's own origins carry `EmbedProviders::UNREADABLE_OWN_ORIGIN`, so no provider is
+  accepted — neither the profile's nor the host port's, nor by code that unions the own origins of every profile and
+  passes them to `EmbedProviders`. Dropping only the bad entry would let a provider on that origin frame the host page.
+  The marker never reaches the field's `embeds` option.
+
 ## [1.20.0] - 2026-12-16
 
 ### Added

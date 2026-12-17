@@ -31,6 +31,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use function array_diff;
 use function array_filter;
 use function array_key_exists;
 use function array_keys;
@@ -353,7 +354,8 @@ final class MilkdownEditorType extends AbstractType
                 $name = is_string($o['profile']) ? $o['profile'] : $this->profiles->defaultName();
                 $own  = $this->profiles->get($name)['embeds']['own_origins'] ?? [];
 
-                return ['providers' => $this->embedProviders($name, $own), 'own_origins' => $own];
+                // 1.21: an own origin that could not be read gives no provider (fail closed); the marker itself is not an origin.
+                return ['providers' => $this->embedProviders($name, $own), 'own_origins' => array_values(array_diff($own, [EmbedProviders::UNREADABLE_OWN_ORIGIN]))];
             },
             'attr' => ['rows' => 12],
         ]);
