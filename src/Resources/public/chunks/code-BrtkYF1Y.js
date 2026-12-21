@@ -1,5 +1,5 @@
 import { n as e } from "./rolldown-runtime-BIlKYjNY.js";
-import { A as t, B as n, C as r, D as i, E as a, F as o, G as s, H as c, I as l, J as u, K as d, L as f, M as p, N as m, O as h, P as g, R as _, S as ee, T as te, U as v, V as ne, W as y, X as b, Y as x, Z as re, _ as ie, a as S, b as ae, c as C, d as oe, f as se, g as ce, h as le, i as ue, j as de, k as w, l as fe, m as pe, n as me, o as he, p as ge, q as _e, r as T, s as et, t as tt, u as nt, v as rt, w as it, x as at, y as ot, z as st } from "./code-block-BjQ-aYnf.js";
+import { A as t, B as n, C as r, D as i, E as a, F as o, G as s, H as c, I as l, J as u, K as d, L as f, M as p, N as m, O as h, P as g, R as _, S as ee, T as te, U as v, V as ne, W as y, X as b, Y as x, Z as re, _ as ie, a as S, b as ae, c as C, d as oe, f as se, g as ce, h as le, i as ue, j as de, k as w, l as fe, m as pe, n as me, o as he, p as ge, q as _e, r as T, s as et, t as tt, u as nt, v as rt, w as it, x as at, y as ot, z as st } from "./code-block-CZ3Ae5bk.js";
 import { un as ct } from "./lib-DjsgQUR_.js";
 import { t as lt } from "./mermaid-BpVJ1fD5.js";
 import { a as ut } from "./runtime-CGRvsWQU.js";
@@ -6586,7 +6586,7 @@ function Q(e) {
 	return new mo(pu.define(e));
 }
 function gx(e) {
-	return import("./dist-N8Q9T5JB.js").then((t) => t.sql({ dialect: t[e] }));
+	return import("./dist-DRe5Sg3D.js").then((t) => t.sql({ dialect: t[e] }));
 }
 var _x = [
 	/*@__PURE__*/ B.of({
@@ -6597,7 +6597,7 @@ var _x = [
 			"ino"
 		],
 		load() {
-			return import("./dist-IYh-nhSj.js").then((e) => e.cpp());
+			return import("./dist-d58gnlHk.js").then((e) => e.cpp());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6614,7 +6614,7 @@ var _x = [
 			"hxx"
 		],
 		load() {
-			return import("./dist-IYh-nhSj.js").then((e) => e.cpp());
+			return import("./dist-d58gnlHk.js").then((e) => e.cpp());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6629,14 +6629,14 @@ var _x = [
 		name: "CSS",
 		extensions: ["css"],
 		load() {
-			return import("./dist-Bwv94MHf.js").then((e) => e.i).then((e) => e.css());
+			return import("./dist-vpNE6klU.js").then((e) => e.i).then((e) => e.css());
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "Go",
 		extensions: ["go"],
 		load() {
-			return import("./dist-B6GUyol3.js").then((e) => e.go());
+			return import("./dist-4MVAQaof.js").then((e) => e.go());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6649,14 +6649,14 @@ var _x = [
 			"hbs"
 		],
 		load() {
-			return import("./dist-DvQzFL6L.js").then((e) => e.html());
+			return import("./dist-BcK2-ZmS.js").then((e) => e.html());
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "Java",
 		extensions: ["java"],
 		load() {
-			return import("./dist-MUJEJfab.js").then((e) => e.java());
+			return import("./dist-Bm_82aEC.js").then((e) => e.java());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6672,7 +6672,7 @@ var _x = [
 			"cjs"
 		],
 		load() {
-			return import("./dist-BkCGLyLQ.js").then((e) => e.t).then((e) => e.javascript());
+			return import("./dist-Cs8pygNK.js").then((e) => e.t).then((e) => e.javascript());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6683,7 +6683,7 @@ var _x = [
 			"jinja2"
 		],
 		load() {
-			return import("./dist-CKt0XBKX.js").then((e) => e.jinja());
+			return import("./dist-BDca2O-0.js").then((e) => e.jinja());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6691,28 +6691,28 @@ var _x = [
 		alias: ["json5"],
 		extensions: ["json", "map"],
 		load() {
-			return import("./dist-DSLK9uoj.js").then((e) => e.json());
+			return import("./dist-DkLAWNZh.js").then((e) => e.json());
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "JSX",
 		extensions: ["jsx"],
 		load() {
-			return import("./dist-BkCGLyLQ.js").then((e) => e.t).then((e) => e.javascript({ jsx: !0 }));
+			return import("./dist-Cs8pygNK.js").then((e) => e.t).then((e) => e.javascript({ jsx: !0 }));
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "LESS",
 		extensions: ["less"],
 		load() {
-			return import("./dist-DEjanHA6.js").then((e) => e.less());
+			return import("./dist-D2gEicQu.js").then((e) => e.less());
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "Liquid",
 		extensions: ["liquid"],
 		load() {
-			return import("./dist-btIYuKlO.js").then((e) => e.liquid());
+			return import("./dist-C8nmdnqY.js").then((e) => e.liquid());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6729,7 +6729,7 @@ var _x = [
 			"mkd"
 		],
 		load() {
-			return import("./dist-C7g8NYmB.js").then((e) => e.markdown());
+			return import("./dist-Cx03y_dh.js").then((e) => e.markdown());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6755,7 +6755,7 @@ var _x = [
 			"phtml"
 		],
 		load() {
-			return import("./dist-3qgY1JK-.js").then((e) => e.php());
+			return import("./dist-equIwI8P.js").then((e) => e.php());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6781,28 +6781,28 @@ var _x = [
 		],
 		filename: /^(BUCK|BUILD)$/,
 		load() {
-			return import("./dist-CLSlLmzz.js").then((e) => e.python());
+			return import("./dist-CXWFpMS8.js").then((e) => e.python());
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "Rust",
 		extensions: ["rs"],
 		load() {
-			return import("./dist-BLuNLQss.js").then((e) => e.rust());
+			return import("./dist-BlGC3p5Z.js").then((e) => e.rust());
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "Sass",
 		extensions: ["sass"],
 		load() {
-			return import("./dist-Dg1mw-Ki.js").then((e) => e.sass({ indented: !0 }));
+			return import("./dist-BSfszLk5.js").then((e) => e.sass({ indented: !0 }));
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "SCSS",
 		extensions: ["scss"],
 		load() {
-			return import("./dist-Dg1mw-Ki.js").then((e) => e.sass());
+			return import("./dist-BSfszLk5.js").then((e) => e.sass());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6822,7 +6822,7 @@ var _x = [
 		name: "TSX",
 		extensions: ["tsx"],
 		load() {
-			return import("./dist-BkCGLyLQ.js").then((e) => e.t).then((e) => e.javascript({
+			return import("./dist-Cs8pygNK.js").then((e) => e.t).then((e) => e.javascript({
 				jsx: !0,
 				typescript: !0
 			}));
@@ -6837,14 +6837,14 @@ var _x = [
 			"cts"
 		],
 		load() {
-			return import("./dist-BkCGLyLQ.js").then((e) => e.t).then((e) => e.javascript({ typescript: !0 }));
+			return import("./dist-Cs8pygNK.js").then((e) => e.t).then((e) => e.javascript({ typescript: !0 }));
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "WebAssembly",
 		extensions: ["wat", "wast"],
 		load() {
-			return import("./dist-Dhbf9GJg.js").then((e) => e.wast());
+			return import("./dist-E3gAzaxT.js").then((e) => e.wast());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6861,7 +6861,7 @@ var _x = [
 			"svg"
 		],
 		load() {
-			return import("./dist-BgFWTBJC.js").then((e) => e.xml());
+			return import("./dist-TjomwfGx.js").then((e) => e.xml());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -6869,7 +6869,7 @@ var _x = [
 		alias: ["yml"],
 		extensions: ["yaml", "yml"],
 		load() {
-			return import("./dist-DaK4rHrp.js").then((e) => e.yaml());
+			return import("./dist-CmHe5Nv9.js").then((e) => e.yaml());
 		}
 	}),
 	/*@__PURE__*/ B.of({
@@ -7756,13 +7756,13 @@ var _x = [
 		name: "Vue",
 		extensions: ["vue"],
 		load() {
-			return import("./dist-1prmim_o.js").then((e) => e.vue());
+			return import("./dist-DcM_XI0R.js").then((e) => e.vue());
 		}
 	}),
 	/*@__PURE__*/ B.of({
 		name: "Angular Template",
 		load() {
-			return import("./dist-Cc0jk66i.js").then((e) => e.angular());
+			return import("./dist-BpHRPoVe.js").then((e) => e.angular());
 		}
 	})
 ], $ = (e) => `var(--nowo-milkdown-code-${e})`, e5 = ol.define([
