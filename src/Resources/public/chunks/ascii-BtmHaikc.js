@@ -1,0 +1,169 @@
+import { a as e, c as t, l as n, t as r } from "./draw-CWGMprFD.js";
+import { t as i } from "./options-CsVHL1iQ.js";
+import { t as a } from "./measurer-BL_wMj29.js";
+import { t as o } from "./repair-cbek4F7G.js";
+import { Sn as s, pt as c } from "./dist-DOnphVI9.js";
+import { a as l, o as u, t as d } from "./layout-mf7L5eNC.js";
+import { i as f, n as p, r as m, t as h } from "./styled-graph-BmKkO1MP.js";
+import { A as g, C as _, I as v, c as y, d as b, g as x, h as S, i as C, n as w, r as T, t as E, v as D } from "./diagram-SjsHj2Ya.js";
+import { t as O } from "./canvas-C5JxPOsS.js";
+import { t as k } from "./forms-BElm0ZaT.js";
+import { c as A, i as j, n as M, o as N } from "./graph-DGnv0N_B.js";
+import { c as P } from "./readers-CR1jVFCE.js";
+// node_modules/.pnpm/@mermaid-js+diagram-agentflow@13.0.0_@mermaid-js+core@13.0.0_@mermaid-js+shared@13.0.0_@mermaid-js+core@13.0.0_/node_modules/@mermaid-js/diagram-agentflow/dist/ascii/shapes.js
+function F(e, t) {
+	return e === "lean-r" ? { box: { marks: {
+		left: "/",
+		right: "/"
+	} } } : e === "lin-doc" ? {
+		box: {},
+		fold: t.name === "unicode" ? "╲" : "\\"
+	} : { box: k(e, t) ?? {} };
+}
+// node_modules/.pnpm/@mermaid-js+diagram-agentflow@13.0.0_@mermaid-js+core@13.0.0_@mermaid-js+shared@13.0.0_@mermaid-js+core@13.0.0_/node_modules/@mermaid-js/diagram-agentflow/dist/ascii/draw.js
+function I(e, t, n, r, i, a) {
+	let o = C(r);
+	if (o.length === 0) return;
+	let s = n.edge.stroke === "dotted" ? t.dotted : void 0, c = o.length - 1, l = {
+		at: n.source,
+		cell: o[0],
+		into: v[i.source],
+		marker: n.start
+	}, u = {
+		at: n.target,
+		cell: o[c],
+		into: v[i.target],
+		marker: n.end
+	};
+	e.ownership && (e.ownership.owner = g("connector", n.style)), y(e, t, o, l.into, u.into, { dotted: s }), a.push({
+		...l,
+		owner: e.ownership?.owner
+	}, {
+		...u,
+		owner: e.ownership?.owner
+	});
+}
+function L(e, n) {
+	switch (n.marker) {
+		case "arrow_point": return t(e.head, n.into);
+		case "arrow_cross": return e.cross;
+	}
+}
+function R(e, t, n, i, a) {
+	for (let o of n.nodes) {
+		let n = i.nodes.get(o.id);
+		if (!n) continue;
+		let s = T(n), c = F(o.shape, t);
+		_(e, o.style, s), r(e, t, s, c.box), c.fold && e.set(s.x + s.width - 1, s.y, c.fold), A(e, o.label, s, a, o.style);
+	}
+}
+function z(e, t, n, r, i = {}) {
+	let a = new O(0, 0, i.ctx?.styleCells), o = a.ownership ? f(N(r)) : N(r), s = m(a, r, e.groups, t, o), c = [];
+	for (let i of e.edges) {
+		let e = t.edges.get(i.id), o = n.get(i.id);
+		e && o && I(a, r, i, o, e.ports, c);
+	}
+	let l = j(a, r, c, t, s, L);
+	M(a, e.edges, t, o), R(a, r, e, t, o);
+	for (let e of c) a.ownership && e.owner && (a.ownership.owner = e.owner), !L(r, e) && !l(e) && D(a, r.tee, r.name === "unicode", e);
+	return b(a, i.title, i.maxWidth, i.ctx);
+}
+// node_modules/.pnpm/@mermaid-js+diagram-agentflow@13.0.0_@mermaid-js+core@13.0.0_@mermaid-js+shared@13.0.0_@mermaid-js+core@13.0.0_/node_modules/@mermaid-js/diagram-agentflow/dist/ascii/warnings.js
+var B = {
+	style: "colours and styles (style, classDef, class, linkStyle)",
+	curve: "edge curves",
+	emphasis: "support for some inline label styles",
+	animation: "edge animation",
+	link: "links, tooltips and callbacks",
+	config: "options that only shape the SVG",
+	accessibility: "accTitle and accDescr"
+}, V = {
+	style: [
+		"Style",
+		"ClassDef",
+		"Class",
+		"LinkStyle"
+	],
+	curve: ["LinkStyle"],
+	emphasis: [],
+	animation: [],
+	link: ["Click"],
+	config: [],
+	accessibility: ["AccTitle", "AccDescr"]
+}, H = [
+	"useMaxWidth",
+	"diagramPadding",
+	"minNodeWidth",
+	"titleTopMargin"
+];
+function U(e) {
+	let t = [], n = e.agentflow ?? {}, r = u;
+	for (let e of H) {
+		let i = n[e];
+		i !== void 0 && P(i) !== r[e] && t.push(`agentflow.${e}`);
+	}
+	let i = e.flowchart ?? {};
+	i.padding !== void 0 && t.push("flowchart.padding");
+	let a = i.subGraphTitleMargin;
+	return ["top", "bottom"].some((e) => a?.[e] !== void 0 && P(a[e]) !== l[e]) && t.push("flowchart.subGraphTitleMargin"), t;
+}
+function W(e, t, n, r) {
+	for (let i of e.edges) h(i, i.edge.ast, !0, r, n), (i.edge.interpolate ?? t.defaultInterpolate) !== void 0 && n("curve", i.edge.ast), (i.edge.animate === !0 || i.edge.animation !== void 0) && n("animation", i.edge.ast);
+}
+function G(e, t, n, r) {
+	let i = {}, a = (e, t) => {
+		let n = i[e] ??= /* @__PURE__ */ new Set();
+		t && n.add(t);
+	};
+	(function(e, t, n) {
+		for (let r of [...e.groups, ...e.nodes]) h(r, r.ast, !1, n, t);
+	})(t, a, r), W(t, e, a, r), (n.agentflow?.curve ?? n.curve) !== void 0 && a("curve");
+	let o = new Map(t.nodes.map((e) => [e.id, e.ast]));
+	for (let t of e.vertices) t.link && a("link", o.get(t.id) ?? t.ast);
+	for (let [t] of e.tooltips) a("link", o.get(t));
+	for (let t of e.callbacks) a("link", o.get(t.id));
+	return U(n).length > 0 && a("config"), (e.accTitle || e.accDescr) && a("accessibility"), i;
+}
+function K({ prepared: e, feature: t, ids: n, stmts: r, ast: i, styledOutput: a }) {
+	if (a && t === "style") {
+		let t = [...e.groups, ...e.nodes].filter((e) => n.has(e.ast)), r = e.edges.some((e) => n.has(e.edge.ast));
+		for (let e of p(t, r, i)) n.add(e);
+	} else for (let e of V[t]) for (let t of r.get(e) ?? []) n.add(t);
+}
+function q(e, t, n, r, i = !1) {
+	let a = G(e, t, n, i), o = /* @__PURE__ */ new Map();
+	x(r, o);
+	let s = [];
+	for (let e of Object.keys(B)) {
+		let c = a[e];
+		if (!c) continue;
+		K({
+			prepared: t,
+			feature: e,
+			ids: c,
+			stmts: o,
+			ast: r,
+			styledOutput: i
+		});
+		let l = e === "config" ? ` (${U(n).join(", ")})` : "";
+		s.push(E(e, [...c], B[e], l));
+	}
+	return s;
+}
+function J(t, r, l) {
+	let u = "agentflow" in r && r.agentflow.graph.grid !== void 0 ? r : function(e, t) {
+		let { padding: n } = i(t.config);
+		return d(e, {
+			...t,
+			measurer: a,
+			units: s(n),
+			layout: c
+		});
+	}(t, l), f = u.agentflow, p = i(l.config), m = p.charset === "ascii" ? e : n, { routes: h, unresolved: g } = o(f.graph, u), _ = q(t, f, l.config, l.ast, !!l.styleCells), v = S(l.title ?? t.title, l, _), y = new Map(f.edges.map((e) => [e.id, e.edge.ast])), b = w(g, "edges", (e) => y.get(e) ?? []);
+	return b && l.warn(b), z(f, u, h, m, {
+		title: v,
+		ctx: l,
+		...p.maxWidth === void 0 ? {} : { maxWidth: p.maxWidth }
+	});
+}
+export { J as ascii };

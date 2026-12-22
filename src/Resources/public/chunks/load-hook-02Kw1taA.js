@@ -1,0 +1,13 @@
+import { o as e } from "./dist-DOnphVI9.js";
+// node_modules/.pnpm/@mermaid-js+mermaid-base@13.0.0/node_modules/@mermaid-js/mermaid-base/dist/ascii/load-hook.js
+async function t(t, n, r, i) {
+	if (!t.ascii && !n.loadAscii) return;
+	let a = t[e];
+	a && !i.has(t) && i.set(t, await a());
+	let o = t.ascii?.bind(t) ?? r.hook;
+	if (o || !n.loadAscii) return o;
+	let s = await n.loadAscii();
+	if (typeof s != "function") throw TypeError(`The ascii entry of "${n.id}" has no ascii function`);
+	return r.hook = s, s;
+}
+export { t as loadAscii };

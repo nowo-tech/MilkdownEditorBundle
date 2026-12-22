@@ -1,0 +1,33 @@
+import { Ft as e, Kt as t } from "./dist-DOnphVI9.js";
+import n from "./redux-dark-color-BATgOtiC.js";
+// node_modules/.pnpm/@mermaid-js+core@13.0.0/node_modules/@mermaid-js/core/dist/theme/specs/dark.js
+var r = "#e8e9f7", i = "#8a8ff5", a = {
+	...n,
+	name: "dark",
+	family: "indigo",
+	base: {
+		...n.base,
+		fontFamily: t,
+		background: "#13141f",
+		primaryTextColor: r,
+		lineColor: r
+	},
+	palettes: {
+		...n.palettes,
+		plotColorArray: ["#7175cf", ...e((e) => `borderColorArray${(e + 2) % 12}`)]
+	},
+	tokens: {
+		...n.tokens,
+		diamondRadius: 4
+	},
+	values: {
+		...n.values,
+		primaryBorderColor: i,
+		nodeBorder: i,
+		mainBkg: "#23254a",
+		textColor: r,
+		nodeTextColor: r,
+		titleColor: r
+	}
+};
+export { a as default };
