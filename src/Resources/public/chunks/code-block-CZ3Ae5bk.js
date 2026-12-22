@@ -1898,7 +1898,7 @@ function _a(e, t) {
 		else throw RangeError("Unsupported child node: " + t);
 	}
 }
-// node_modules/.pnpm/@codemirror+view@6.44.2/node_modules/@codemirror/view/dist/index.js
+// node_modules/.pnpm/@codemirror+view@6.44.3/node_modules/@codemirror/view/dist/index.js
 var P = typeof navigator < "u" ? navigator : {
 	userAgent: "",
 	vendor: "",
@@ -2968,8 +2968,8 @@ var rf = class extends tf {
 		};
 	}
 }, af = class e extends tf {
-	constructor(e, t) {
-		super(e), this.wrapper = t;
+	constructor(e, t, n) {
+		super(e), this.wrapper = t, this._attrs = n ? uo(this.wrapper.attributes, { class: "cm-wrapper-partial-top" }) : this.wrapper.attributes;
 	}
 	isBlock() {
 		return !0;
@@ -2978,11 +2978,11 @@ var rf = class extends tf {
 		return this.children.length ? e < 0 ? this.children[0].covers(-1) : this.lastChild.covers(1) : !1;
 	}
 	get domAttrs() {
-		return this.wrapper.attributes;
+		return this._attrs;
 	}
-	static of(t, n) {
-		let r = new e(n || document.createElement(t.tagName), t);
-		return n || (r.flags |= 4), r;
+	static of(t, n, r) {
+		let i = new e(r || document.createElement(t.tagName), t, n);
+		return r || (i.flags |= 4), i;
 	}
 }, of = class e extends tf {
 	constructor(e, t) {
@@ -3173,7 +3173,7 @@ var K = class e extends tf {
 	}
 }, mf = class {
 	constructor(e, t, n) {
-		this.cache = e, this.root = t, this.blockWrappers = n, this.curLine = null, this.lastBlock = null, this.afterWidget = null, this.pos = 0, this.wrappers = [], this.wrapperPos = 0;
+		this.cache = e, this.root = t, this.blockWrappers = n, this.curLine = null, this.lastBlock = null, this.afterWidget = null, this.pos = 0, this.wrappers = [], this.wrapperPos = 0, this.lastGapEnd = 0;
 	}
 	addText(e, t, n, r) {
 		this.flushBuffer();
@@ -3215,7 +3215,7 @@ var K = class e extends tf {
 		this.flushBuffer(), this.ensureMarks(t, n).append(e), this.pos += e.length, this.afterWidget = null;
 	}
 	addBlockWidget(e) {
-		this.getBlockPos().append(e), this.pos += e.length, this.lastBlock = e, this.endLine();
+		this.getBlockPos().append(e), this.pos += e.length, e.widget instanceof lp && (this.lastGapEnd = this.pos), this.lastBlock = e, this.endLine();
 	}
 	continueWidget(e) {
 		let t = this.afterWidget || this.lastBlock;
@@ -3274,7 +3274,7 @@ var K = class e extends tf {
 			let n = e.lastChild;
 			if (t.from < this.pos && n instanceof af && n.wrapper.eq(t.wrapper)) e = n;
 			else {
-				let n = af.of(t.wrapper, this.cache.find(af, (e) => e.wrapper.eq(t.wrapper))?.dom);
+				let n = af.of(t.wrapper, t.from < this.lastGapEnd, this.cache.find(af, (e) => e.wrapper.eq(t.wrapper))?.dom);
 				e.append(n), e = n;
 			}
 		}
@@ -3517,7 +3517,30 @@ var cp = /*@__PURE__*/ new class extends _o {
 	get editable() {
 		return !0;
 	}
-}(), lp = class {
+}(), lp = class extends _o {
+	constructor(e) {
+		super(), this.height = e;
+	}
+	toDOM() {
+		let e = document.createElement("div");
+		return e.className = "cm-gap", this.updateDOM(e), e;
+	}
+	eq(e) {
+		return e.height == this.height;
+	}
+	updateDOM(e) {
+		return e.style.height = this.height + "px", !0;
+	}
+	get editable() {
+		return !0;
+	}
+	get estimatedHeight() {
+		return this.height;
+	}
+	ignoreEvent() {
+		return !1;
+	}
+}, up = class {
 	constructor(e) {
 		this.view = e, this.decorations = [], this.blockWrappers = [], this.dynamicDecorationMap = [!1], this.domChanged = null, this.hasComposition = null, this.editContextFormatting = L.none, this.lastCompositionAfterCursor = !1, this.minWidth = 0, this.minWidthFrom = 0, this.minWidthTo = 0, this.impreciseAnchor = null, this.impreciseHead = null, this.forceSelection = !1, this.lastUpdate = Date.now(), this.updateDeco(), this.tile = new rf(e, e.contentDOM), this.updateInner([new gd(0, 0, 0, e.state.doc.length)], null);
 	}
@@ -3525,8 +3548,8 @@ var cp = /*@__PURE__*/ new class extends _o {
 		let t = e.changedRanges;
 		this.minWidth > 0 && t.length && (t.every(({ fromA: e, toA: t }) => t < this.minWidthFrom || e > this.minWidthTo) ? (this.minWidthFrom = e.changes.mapPos(this.minWidthFrom, 1), this.minWidthTo = e.changes.mapPos(this.minWidthTo, 1)) : this.minWidth = this.minWidthFrom = this.minWidthTo = 0), this.updateEditContextFormatting(e);
 		let n = -1;
-		this.view.inputState.composing >= 0 && !this.view.observer.editContext && (this.domChanged?.newSel ? n = this.domChanged.newSel.head : !nm(e.changes, this.hasComposition) && !e.selectionSet && (n = e.state.selection.main.head));
-		let r = n > -1 ? pp(this.view, e.changes, n) : null;
+		this.view.inputState.composing >= 0 && !this.view.observer.editContext && (this.domChanged?.newSel ? n = this.domChanged.newSel.head : !rm(e.changes, this.hasComposition) && !e.selectionSet && (n = e.state.selection.main.head));
+		let r = n > -1 ? mp(this.view, e.changes, n) : null;
 		if (this.domChanged = null, this.hasComposition) {
 			let { from: n, to: r } = this.hasComposition;
 			t = new gd(n, r, e.changes.mapPos(n, -1), e.changes.mapPos(r, 1)).addToSet(t.slice());
@@ -3537,9 +3560,9 @@ var cp = /*@__PURE__*/ new class extends _o {
 		} : null, (F.ie || F.chrome) && !r && e && e.state.doc.lines != e.startState.doc.lines && (this.forceSelection = !0);
 		let i = this.decorations, a = this.blockWrappers;
 		this.updateDeco();
-		let o = gp(i, this.decorations, e.changes);
+		let o = _p(i, this.decorations, e.changes);
 		o.length && (t = gd.extendWithRanges(t, o));
-		let s = em(a, this.blockWrappers, e.changes);
+		let s = tm(a, this.blockWrappers, e.changes);
 		return s.length && (t = gd.extendWithRanges(t, s)), r && !t.some((e) => e.fromA <= r.range.fromA && e.toA >= r.range.toA) && (t = r.range.addToSet(t.slice())), this.tile.flags & 2 && t.length == 0 ? !1 : (this.updateInner(t, r), e.transactions.length && (this.lastUpdate = Date.now()), !0);
 	}
 	updateInner(e, t) {
@@ -3548,7 +3571,7 @@ var cp = /*@__PURE__*/ new class extends _o {
 		n.ignore(() => {
 			if (t || e.length) {
 				let n = this.tile, r = new ep(this.view, n, this.blockWrappers, this.decorations, this.dynamicDecorationMap);
-				t && G.get(t.text) && r.cache.reused.set(G.get(t.text), 2), this.tile = r.run(e, t), up(n, r.cache.reused);
+				t && G.get(t.text) && r.cache.reused.set(G.get(t.text), 2), this.tile = r.run(e, t), dp(n, r.cache.reused);
 			}
 			this.tile.dom.style.height = this.view.viewState.contentHeight / this.view.scaleY + "px", this.tile.dom.style.flexBasis = this.minWidth ? this.minWidth + "px" : "";
 			let r = F.chrome || F.ios ? {
@@ -3558,7 +3581,7 @@ var cp = /*@__PURE__*/ new class extends _o {
 			this.tile.sync(r), r && (r.written || n.selectionRange.focusNode != r.node || !this.tile.dom.contains(r.node)) && (this.forceSelection = !0), this.tile.dom.style.height = "";
 		});
 		let r = [];
-		if (this.view.viewport.from || this.view.viewport.to < this.view.state.doc.length) for (let e of this.tile.children) e.isWidget() && e.widget instanceof rm && r.push(e.dom);
+		if (this.view.viewport.from || this.view.viewport.to < this.view.state.doc.length) for (let e of this.tile.children) e.isWidget() && e.widget instanceof lp && r.push(e.dom);
 		n.updateGaps(r);
 	}
 	updateEditContextFormatting(e) {
@@ -3577,18 +3600,18 @@ var cp = /*@__PURE__*/ new class extends _o {
 		let s = this.forceSelection;
 		this.forceSelection = !1;
 		let c = n.state.selection.main, l, u;
-		if (c.empty ? u = l = this.inlineDOMNearPos(c.anchor, c.assoc || 1) : (u = this.inlineDOMNearPos(c.head, c.head == c.from ? 1 : -1), l = this.inlineDOMNearPos(c.anchor, c.anchor == c.from ? 1 : -1)), F.gecko && c.empty && !this.hasComposition && dp(l)) {
+		if (c.empty ? u = l = this.inlineDOMNearPos(c.anchor, c.assoc || 1) : (u = this.inlineDOMNearPos(c.head, c.head == c.from ? 1 : -1), l = this.inlineDOMNearPos(c.anchor, c.anchor == c.from ? 1 : -1)), F.gecko && c.empty && !this.hasComposition && fp(l)) {
 			let e = document.createTextNode("");
 			n.observer.ignore(() => l.node.insertBefore(e, l.node.childNodes[l.offset] || null)), l = u = new el(e, 0), s = !0;
 		}
 		let d = n.observer.selectionRange;
 		!s && d.focusNode && (fs(l.node, l.offset, d.anchorNode, d.anchorOffset) && fs(u.node, u.offset, d.focusNode, d.focusOffset) || this.suppressWidgetCursorChange(d, c)) || (n.observer.ignore(() => {
-			F.android && F.chrome && r.contains(d.focusNode) && tm(d.focusNode, r) && (r.blur(), r.focus({ preventScroll: !0 }));
+			F.android && F.chrome && r.contains(d.focusNode) && nm(d.focusNode, r) && (r.blur(), r.focus({ preventScroll: !0 }));
 			let e = cs(n.root);
 			if (e) {
 				if (c.empty) {
 					if (F.gecko) {
-						let e = mp(l.node, l.offset);
+						let e = hp(l.node, l.offset);
 						if (e && e != 3) {
 							let t = (e == 1 ? gc : _c)(l.node, l.offset);
 							t && (l = new el(t.node, t.offset));
@@ -3671,7 +3694,7 @@ var cp = /*@__PURE__*/ new class extends _o {
 	}
 	coordsAt(e, t, n) {
 		let { tile: r, offset: i } = this.tile.resolveBlock(e, t);
-		return r.isWidget() ? r.widget instanceof rm ? null : r.coordsInWidget(i, t, !0) : r.coordsIn(i, t, n);
+		return r.isWidget() ? r.widget instanceof lp ? null : r.coordsInWidget(i, t, !0) : r.coordsIn(i, t, n);
 	}
 	lineAt(e, t) {
 		let { tile: n } = this.tile.resolveBlock(e, t);
@@ -3758,7 +3781,7 @@ var cp = /*@__PURE__*/ new class extends _o {
 			if (a > n) {
 				let r = (t.lineBlockAt(a).bottom - t.lineBlockAt(n).top) / this.view.scaleY;
 				e.push(L.replace({
-					widget: new rm(r),
+					widget: new lp(r),
 					block: !0,
 					inclusive: !0,
 					isBlockGap: !0
@@ -3815,20 +3838,20 @@ var cp = /*@__PURE__*/ new class extends _o {
 		return t(this.tile.resolveBlock(e, 1).tile);
 	}
 	destroy() {
-		up(this.tile);
+		dp(this.tile);
 	}
 };
-function up(e, t) {
+function dp(e, t) {
 	let n = t?.get(e);
 	if (n != 1) {
 		n ?? e.destroy();
-		for (let n of e.children) up(n, t);
+		for (let n of e.children) dp(n, t);
 	}
 }
-function dp(e) {
+function fp(e) {
 	return R(e.node) && e.node.firstChild && (e.offset == 0 || e.node.childNodes[e.offset - 1].contentEditable == "false") && (e.offset == e.node.childNodes.length || e.node.childNodes[e.offset].contentEditable == "false");
 }
-function fp(e, t) {
+function pp(e, t) {
 	let n = e.observer.selectionRange;
 	if (!n.focusNode) return null;
 	let r = gc(n.focusNode, n.focusOffset), i = _c(n.focusNode, n.focusOffset), a = r || i;
@@ -3848,8 +3871,8 @@ function fp(e, t) {
 		node: a.node
 	};
 }
-function pp(e, t, n) {
-	let r = fp(e, n);
+function mp(e, t, n) {
+	let r = pp(e, n);
 	if (!r) return null;
 	let { node: i, from: a, to: o } = r, s = i.nodeValue;
 	if (/[\n\r]/.test(s) || e.state.doc.sliceString(r.from, r.to) != s) return null;
@@ -3859,10 +3882,10 @@ function pp(e, t, n) {
 		text: i
 	};
 }
-function mp(e, t) {
+function hp(e, t) {
 	return R(e) ? (t && e.childNodes[t - 1].contentEditable == "false" ? 1 : 0) | (t < e.childNodes.length && e.childNodes[t].contentEditable == "false" ? 2 : 0) : 0;
 }
-var hp = class {
+var gp = class {
 	constructor() {
 		this.changes = [];
 	}
@@ -3876,11 +3899,11 @@ var hp = class {
 		as(e, e, this.changes);
 	}
 };
-function gp(e, t, n) {
-	let r = new hp();
+function _p(e, t, n) {
+	let r = new gp();
 	return N.compare(e, t, n, r), r.changes;
 }
-var _p = class {
+var em = class {
 	constructor() {
 		this.changes = [];
 	}
@@ -3892,44 +3915,20 @@ var _p = class {
 		as(e, e, this.changes);
 	}
 };
-function em(e, t, n) {
-	let r = new _p();
+function tm(e, t, n) {
+	let r = new em();
 	return N.compare(e, t, n, r), r.changes;
 }
-function tm(e, t) {
+function nm(e, t) {
 	for (let n = e; n && n != t; n = n.assignedSlot || n.parentNode) if (R(n) && n.contentEditable == "false") return !0;
 	return !1;
 }
-function nm(e, t) {
+function rm(e, t) {
 	let n = !1;
 	return t && e.iterChangedRanges((e, r) => {
 		e < t.to && r > t.from && (n = !0);
 	}), n;
 }
-var rm = class extends _o {
-	constructor(e) {
-		super(), this.height = e;
-	}
-	toDOM() {
-		let e = document.createElement("div");
-		return e.className = "cm-gap", this.updateDOM(e), e;
-	}
-	eq(e) {
-		return e.height == this.height;
-	}
-	updateDOM(e) {
-		return e.style.height = this.height + "px", !0;
-	}
-	get editable() {
-		return !0;
-	}
-	get estimatedHeight() {
-		return this.height;
-	}
-	ignoreEvent() {
-		return !1;
-	}
-};
 function im(e, t, n = 1) {
 	let r = e.charCategorizer(t), i = e.doc.lineAt(t), a = t - i.from;
 	if (i.length == 0) return D.cursor(t);
@@ -4196,7 +4195,7 @@ var hm = class {
 				r = r.parentNode;
 				let e = G.get(r);
 				if (e && !e.parent) break;
-				this.findPointAtEnd(r), (e ? e.breakAfter : ms(r) && !th(r, n)) && this.lineBreak();
+				this.findPointAtEnd(r), (e ? e.breakAfter : ms(r)) && !th(r, n) && this.lineBreak();
 			} else if (e == n) break;
 			else r = e, t = !1;
 		} else {
@@ -4366,7 +4365,7 @@ function sh(e, t, n) {
 	} else {
 		let o = i.changes(t), s = n && n.main.to <= o.newLength ? n.main : void 0;
 		if (i.selection.ranges.length > 1 && (e.inputState.composing >= 0 || e.inputState.compositionPendingChange) && t.to <= a.to + 10 && t.to >= a.to - 10) {
-			let c = e.state.sliceDoc(t.from, t.to), l, u = n && fp(e, n.main.head);
+			let c = e.state.sliceDoc(t.from, t.to), l, u = n && pp(e, n.main.head);
 			if (u) {
 				let e = t.insert.length - (t.to - t.from);
 				l = {
@@ -4445,7 +4444,7 @@ var fh = class {
 		this.lastSelectionOrigin = e, this.lastSelectionTime = Date.now();
 	}
 	constructor(e) {
-		this.view = e, this.lastKeyCode = 0, this.lastKeyTime = 0, this.touchActive = !1, this.lastTouchTime = 0, this.lastTouchX = 0, this.lastTouchY = 0, this.lastFocusTime = 0, this.lastScrollTop = 0, this.lastScrollLeft = 0, this.lastWheelEvent = 0, this.pendingIOSKey = void 0, this.lastIOSMomentumScroll = 0, this.tabFocusMode = -1, this.lastSelectionOrigin = null, this.lastSelectionTime = 0, this.lastContextMenu = 0, this.scrollHandlers = [], this.handlers = Object.create(null), this.composing = -1, this.compositionFirstChange = null, this.compositionEndedAt = 0, this.compositionPendingKey = !1, this.compositionPendingChange = !1, this.insertingText = "", this.insertingTextAt = 0, this.mouseSelection = null, this.draggedContent = null, this.androidSelection = -1, this.androidSelectionNeedsFlush = !1, this.handleEvent = this.handleEvent.bind(this), this.notifiedFocused = e.hasFocus, F.safari && e.contentDOM.addEventListener("input", () => null), F.gecko && d_(e.contentDOM.ownerDocument);
+		this.view = e, this.lastKeyCode = 0, this.lastKeyTime = 0, this.touchActive = !1, this.lastTouchTime = 0, this.lastTouchX = 0, this.lastTouchY = 0, this.lastFocusTime = 0, this.lastScrollTop = 0, this.lastScrollLeft = 0, this.lastWheelEvent = 0, this.pendingIOSKey = void 0, this.lastIOSMomentumScroll = 0, this.tabFocusMode = -1, this.lastSelectionOrigin = null, this.lastSelectionTime = 0, this.lastContextMenu = 0, this.scrollHandlers = [], this.handlers = Object.create(null), this.composing = -1, this.compositionFirstChange = null, this.compositionEndedAt = 0, this.compositionPendingKey = !1, this.compositionPendingChange = !1, this.insertingText = "", this.insertingTextAt = 0, this.mouseSelection = null, this.draggedContent = null, this.androidSelection = -1, this.androidSelectionNeedsFlush = !1, this.contentOffset = null, this.handleEvent = this.handleEvent.bind(this), this.notifiedFocused = e.hasFocus, F.safari && e.contentDOM.addEventListener("input", () => null), F.gecko && d_(e.contentDOM.ownerDocument);
 	}
 	handleEvent(e) {
 		sg(this.view, e) && !this.ignoreDuringComposition(e) && (e.type == "keydown" && this.keydown(e) || (this.view.updateState == 0 ? this.runHandlers(e.type, e) : Promise.resolve().then(() => this.runHandlers(e.type, e))));
@@ -4498,6 +4497,20 @@ var fh = class {
 		let t = this.pendingIOSKey;
 		return !t || this.view.observer.pendingRecords().length || t.key == "Enter" && e && e.from < e.to && /^\S+$/.test(e.insert.toString()) ? !1 : (this.pendingIOSKey = void 0, fc(this.view.contentDOM, t.key, t.keyCode, t.mods));
 	}
+	offsetContentBy(e, t) {
+		this.contentOffset ? this.contentOffset.offset += e : this.contentOffset = {
+			offset: e,
+			scroller: t,
+			timeout: 0
+		}, this.view.scrollDOM.style.setProperty("--scroll-offset", -e + "px"), this.scheduleContentOffsetClear();
+	}
+	scheduleContentOffsetClear() {
+		this.contentOffset && (this.view.win.clearTimeout(this.contentOffset.timeout), this.contentOffset.timeout = this.view.win.setTimeout(() => this.clearContentOffset(), 300));
+	}
+	clearContentOffset() {
+		let e = this.contentOffset;
+		e && (this.contentOffset = null, this.view.win.clearTimeout(e.timeout), this.view.scrollDOM.style.removeProperty("--scroll-offset"), e.scroller ? e.scroller.scrollTop += e.offset : this.view.win.scrollBy(0, e.offset));
+	}
 	ignoreDuringComposition(e) {
 		return !/^key/.test(e.type) || e.synthetic ? !1 : this.composing > 0 ? !0 : F.safari && !F.ios && this.compositionPendingKey && Date.now() - this.compositionEndedAt < 100 ? (this.compositionPendingKey = !1, !0) : !1;
 	}
@@ -4508,13 +4521,7 @@ var fh = class {
 		this.view.observer.update(e), this.mouseSelection && this.mouseSelection.update(e), this.draggedContent && e.docChanged && (this.draggedContent = this.draggedContent.map(e.changes)), e.transactions.length && (this.lastKeyCode = this.lastSelectionTime = 0);
 	}
 	destroy() {
-		this.mouseSelection && this.mouseSelection.destroy();
-	}
-	selectionchange() {
-		this.androidSelection > -1 && this.scheduleAndroidSelectionEnd();
-	}
-	startAndroidSelection() {
-		this.scheduleAndroidSelectionEnd();
+		this.mouseSelection && this.mouseSelection.destroy(), this.contentOffset && this.view.win.clearTimeout(this.contentOffset.timeout);
 	}
 	scheduleAndroidSelectionEnd() {
 		this.view.win.clearTimeout(this.androidSelection), this.androidSelection = this.view.win.setTimeout(() => this.endAndroidSelection(), 1e3);
@@ -4721,7 +4728,7 @@ function dg(e, t) {
 }
 Y.scroll = (e) => {
 	let t = e.inputState;
-	t.lastScrollTop = e.scrollDOM.scrollTop, t.lastScrollLeft = e.scrollDOM.scrollLeft, F.ios && !t.touchActive && (t.lastIOSMomentumScroll = Date.now());
+	t.lastScrollTop = e.scrollDOM.scrollTop, t.lastScrollLeft = e.scrollDOM.scrollLeft, F.ios && (t.touchActive || (t.lastIOSMomentumScroll = Date.now()), e.inputState.scheduleContentOffsetClear());
 }, Y.wheel = Y.mousewheel = (e) => {
 	e.inputState.lastWheelEvent = Date.now();
 }, J.keydown = (e, t) => (e.inputState.setSelectionOrigin("select"), t.keyCode == 27 && e.inputState.tabFocusMode != 0 && (e.inputState.tabFocusMode = Date.now() + 2e3), !1), Y.touchstart = (e, t) => {
@@ -4730,7 +4737,7 @@ Y.scroll = (e) => {
 }, Y.touchmove = (e) => {
 	e.inputState.setSelectionOrigin("select.pointer");
 }, Y.touchend = Y.touchcancel = (e, t) => {
-	e.inputState.touchActive = !1, F.chrome && F.android && t.type == "touchcancel" && e.inputState.startAndroidSelection();
+	e.inputState.touchActive = !1;
 }, J.mousedown = (e, t) => {
 	if (e.observer.flush(), e.inputState.lastTouchTime > Date.now() - 2e3) return !1;
 	let n = null;
@@ -5147,8 +5154,8 @@ var n1 = /*@__PURE__*/ L.replace({}), r1 = class extends Z {
 		return r.length == 1 && (i instanceof e || i instanceof i1 && i.flags & 4) && Math.abs(this.length - i.length) < 10 ? (i instanceof i1 ? i = new e(i.length, this.height, this.spaceAbove) : i.height = this.height, this.outdated || (i.outdated = !1), i) : Z.of(r);
 	}
 	updateHeight(e, t = 0, n = !1, r) {
-		let i = n || this.outdated;
-		return r && r.from <= t && r.more && (this.setMeasuredHeight(r), r.hasGap(t, t + this.length) && (i = !0)), i && (this.spaceAbove = 0, this.setHeight(Math.max(this.widgetHeight, e.heightForLine(this.length - this.collapsed)) + this.breaks * e.lineHeight)), this.outdated = !1, this;
+		let i = !1;
+		return r && r.from <= t && r.more ? (this.setMeasuredHeight(r), i = r.hasGap(t, t + this.length)) : (n || this.outdated) && (i = !0), i && (this.spaceAbove = 0, this.setHeight(Math.max(this.widgetHeight, e.heightForLine(this.length - this.collapsed)) + this.breaks * e.lineHeight)), this.outdated = !1, this;
 	}
 	toString() {
 		return `line(${this.length}${this.collapsed ? -this.collapsed : ""}${this.widgetHeight ? ":" + this.widgetHeight : ""})`;
@@ -5522,7 +5529,7 @@ var m1 = class {
 			p_ && (c |= 2);
 		}
 		let b = !this.viewportIsAppropriate(this.viewport, l) || this.scrollTarget && (this.scrollTarget.range.head < this.viewport.from || this.scrollTarget.range.head > this.viewport.to);
-		return b && (c & 2 && (c |= this.updateScaler()), this.viewport = this.getViewport(l, this.scrollTarget), c |= this.updateForViewport()), (c & 2 || b) && this.updateViewportLines(), (this.lineGaps.length || this.viewport.to - this.viewport.from > 4e3) && this.updateLineGaps(this.ensureLineGaps(a ? [] : this.lineGaps, e)), c |= this.computeVisibleRanges(), this.mustEnforceCursorAssoc && (this.mustEnforceCursorAssoc = !1, e.docView.enforceCursorAssoc()), c;
+		return b && (c & 2 && (c |= this.updateScaler()), this.viewport = this.getViewport(l, this.scrollTarget), c |= this.updateForViewport()), (c & 2 || b) && this.updateViewportLines(), (this.lineGaps.length || this.viewport.to - this.viewport.from > 4e3) && this.updateLineGaps(this.ensureLineGaps(a ? [] : this.lineGaps, e)), c |= this.computeVisibleRanges(), this.mustEnforceCursorAssoc && this.view.hasFocus && (this.mustEnforceCursorAssoc = !1, e.docView.enforceCursorAssoc()), c;
 	}
 	setMustMeasure() {
 		this.mustMeasureContent ||= !0;
@@ -5796,7 +5803,9 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 		overflowX: "auto",
 		position: "relative",
 		zIndex: 0,
-		overflowAnchor: "none"
+		overflowAnchor: "none",
+		"--scroll-offset": "",
+		"& > *": { transform: "translateY(var(--scroll-offset))" }
 	},
 	".cm-content": {
 		margin: 0,
@@ -5823,6 +5832,10 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 	".cm-line": {
 		display: "block",
 		padding: "0 2px 0 6px"
+	},
+	".cm-wrapper-partial-top": {
+		borderTopWidth: "0 !important",
+		paddingTop: "0 !important"
 	},
 	".cm-layer": {
 		userSelect: "none",
@@ -5857,7 +5870,8 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 	"&dark .cm-cursor": { borderLeftColor: "#ddd" },
 	".cm-selectionHandle": {
 		backgroundColor: "currentColor",
-		width: "1.5px"
+		width: "1.5px",
+		display: "none"
 	},
 	".cm-selectionHandle-start::before, .cm-selectionHandle-end::before": {
 		content: "\"\"",
@@ -5872,6 +5886,7 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 	".cm-selectionHandle-end::before": { bottom: "-8px" },
 	".cm-dropCursor": { position: "absolute" },
 	"&.cm-focused > .cm-scroller > .cm-cursorLayer .cm-cursor": { display: "block" },
+	"&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionHandle": { display: "block" },
 	".cm-iso": { unicodeBidi: "isolate" },
 	".cm-announced": {
 		position: "fixed",
@@ -6028,7 +6043,7 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 				type: "characterData",
 				oldValue: e.prevValue
 			}), this.flushSoon();
-		}), this.onSelectionChange = this.onSelectionChange.bind(this), this.onResize = this.onResize.bind(this), this.onPrint = this.onPrint.bind(this), this.onScroll = this.onScroll.bind(this), window.matchMedia && (this.printQuery = window.matchMedia("print")), typeof ResizeObserver == "function" && (this.resizeScroll = new ResizeObserver(() => {
+		}), this.onSelectionChange = this.onSelectionChange.bind(this), this.onResize = this.onResize.bind(this), this.onPrint = this.onPrint.bind(this), this.onScroll = this.onScroll.bind(this), this.onScrollEnd = this.onScrollEnd.bind(this), window.matchMedia && (this.printQuery = window.matchMedia("print")), typeof ResizeObserver == "function" && (this.resizeScroll = new ResizeObserver(() => {
 			this.view.docView?.lastUpdate < Date.now() - 75 && this.onResize();
 		}), this.resizeScroll.observe(e.scrollDOM)), this.addWindowListeners(this.win = e.win), this.start(), typeof IntersectionObserver == "function" && (this.intersection = new IntersectionObserver((e) => {
 			this.parentCheck < 0 && (this.parentCheck = setTimeout(this.listenForScroll.bind(this), 1e3)), e.length > 0 && e[e.length - 1].intersectionRatio > 0 != this.intersecting && (this.intersecting = !this.intersecting, this.intersecting != this.view.inView && this.onScrollChanged(document.createEvent("Event")));
@@ -6041,6 +6056,9 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 	}
 	onScroll(e) {
 		this.intersecting && this.flush(this.pendingRecords().length > 0), this.editContext && this.view.requestMeasure(this.editContext.measureReq), this.onScrollChanged(e);
+	}
+	onScrollEnd(e) {
+		F.ios && this.view.inputState.clearContentOffset();
 	}
 	onResize() {
 		this.resizeTimeout < 0 && (this.resizeTimeout = setTimeout(() => {
@@ -6061,7 +6079,7 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 	}
 	onSelectionChange(e) {
 		let t = this.selectionChanged;
-		if (this.view.inputState.selectionchange(), !this.readSelectionRange() || this.delayedAndroidKey) return;
+		if (!this.readSelectionRange() || this.delayedAndroidKey) return;
 		let { view: n } = this, r = this.selectionRange;
 		if (n.state.facet(_u) ? n.root.activeElement != this.dom : !us(this.dom, r)) return;
 		let i = r.anchorNode && n.docView.tile.nearest(r.anchorNode);
@@ -6088,8 +6106,8 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 		else if (n.nodeType == 11) n = n.host;
 		else break;
 		if (e < this.scrollTargets.length && !t && (t = this.scrollTargets.slice(0, e)), t) {
-			for (let e of this.scrollTargets) e.removeEventListener("scroll", this.onScroll);
-			for (let e of this.scrollTargets = t) e.addEventListener("scroll", this.onScroll);
+			for (let e of this.scrollTargets) e.removeEventListener("scroll", this.onScroll), e.removeEventListener("scrollend", this.onScrollEnd);
+			for (let e of this.scrollTargets = t) e.addEventListener("scroll", this.onScroll), e.addEventListener("scrollend", this.onScrollEnd);
 		}
 	}
 	ignore(e) {
@@ -6167,7 +6185,9 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 		e && this.readSelectionRange();
 		let t = this.selectionChanged, n = this.readChange();
 		if (!n) return this.view.requestMeasure(), !1;
-		let r = this.view.state, i = ah(this.view, n);
+		let r = this.view.state;
+		F.android && F.chrome && !n.domChanged && n.newSel && (n.newSel.main.from == r.selection.main.from || n.newSel.main.to == r.selection.main.to) && this.view.inputState.scheduleAndroidSelectionEnd();
+		let i = ah(this.view, n);
 		return this.view.state == r && (n.domChanged || t) && this.view.update([]), i;
 	}
 	readMutation(e) {
@@ -6191,10 +6211,10 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 		e != this.win && (this.removeWindowListeners(this.win), this.win = e, this.addWindowListeners(this.win));
 	}
 	addWindowListeners(e) {
-		e.addEventListener("resize", this.onResize), this.printQuery ? this.printQuery.addEventListener ? this.printQuery.addEventListener("change", this.onPrint) : this.printQuery.addListener(this.onPrint) : e.addEventListener("beforeprint", this.onPrint), e.addEventListener("scroll", this.onScroll), e.document.addEventListener("selectionchange", this.onSelectionChange);
+		e.addEventListener("resize", this.onResize), this.printQuery ? this.printQuery.addEventListener ? this.printQuery.addEventListener("change", this.onPrint) : this.printQuery.addListener(this.onPrint) : e.addEventListener("beforeprint", this.onPrint), e.addEventListener("scroll", this.onScroll), e.addEventListener("scrollend", this.onScrollEnd), e.document.addEventListener("selectionchange", this.onSelectionChange);
 	}
 	removeWindowListeners(e) {
-		e.removeEventListener("scroll", this.onScroll), e.removeEventListener("resize", this.onResize), this.printQuery ? this.printQuery.removeEventListener ? this.printQuery.removeEventListener("change", this.onPrint) : this.printQuery.removeListener(this.onPrint) : e.removeEventListener("beforeprint", this.onPrint), e.document.removeEventListener("selectionchange", this.onSelectionChange);
+		e.removeEventListener("scroll", this.onScroll), e.removeEventListener("scrollend", this.onScrollEnd), e.removeEventListener("resize", this.onResize), this.printQuery ? this.printQuery.removeEventListener ? this.printQuery.removeEventListener("change", this.onPrint) : this.printQuery.removeListener(this.onPrint) : e.removeEventListener("beforeprint", this.onPrint), e.document.removeEventListener("selectionchange", this.onSelectionChange);
 	}
 	update(e) {
 		this.editContext && (this.editContext.update(e), e.startState.facet(_u) != e.state.facet(_u) && (e.view.contentDOM.editContext = e.state.facet(_u) ? this.editContext.editContext : null));
@@ -6202,7 +6222,7 @@ var h0 = /*@__PURE__*/ m0("." + u0, {
 	destroy() {
 		var e, t, n;
 		this.stop(), (e = this.intersection) == null || e.disconnect(), (t = this.gapIntersection) == null || t.disconnect(), (n = this.resizeScroll) == null || n.disconnect();
-		for (let e of this.scrollTargets) e.removeEventListener("scroll", this.onScroll);
+		for (let e of this.scrollTargets) e.removeEventListener("scroll", this.onScroll), e.removeEventListener("scrollend", this.onScrollEnd);
 		this.removeWindowListeners(this.win), clearTimeout(this.parentCheck), clearTimeout(this.resizeTimeout), this.win.cancelAnimationFrame(this.delayedFlush), this.win.cancelAnimationFrame(this.flushingAndroidKey), this.editContext && (this.view.contentDOM.editContext = null, this.editContext.destroy());
 	}
 };
@@ -6402,7 +6422,7 @@ var iv = class {
 		let { dispatch: t } = e;
 		this.dispatchTransactions = e.dispatchTransactions || t && ((e) => e.forEach((e) => t(e, this))) || ((e) => this.update(e)), this.dispatch = this.dispatch.bind(this), this._root = e.root || pc(e.parent) || document, this.viewState = new g1(this, e.state || M.create(e)), e.scrollTo && e.scrollTo.is(hu) && (this.viewState.scrollTarget = e.scrollTo.value.clip(this.viewState.state)), this.plugins = this.state.facet(td).map((e) => new nd(e));
 		for (let e of this.plugins) e.update(this);
-		this.observer = new ev(this), this.inputState = new fh(this), this.inputState.ensureHandlers(this.plugins), this.docView = new lp(this), this.mountStyles(), this.updateAttrs(), this.updateState = 0, this.requestMeasure(), document.fonts?.ready && document.fonts.ready.then(() => {
+		this.observer = new ev(this), this.inputState = new fh(this), this.inputState.ensureHandlers(this.plugins), this.docView = new up(this), this.mountStyles(), this.updateAttrs(), this.updateState = 0, this.requestMeasure(), document.fonts?.ready && document.fonts.ready.then(() => {
 			this.viewState.mustMeasureContent = "refresh", this.requestMeasure();
 		});
 	}
@@ -6450,22 +6470,23 @@ var iv = class {
 		});
 	}
 	setState(e) {
+		var t;
 		if (this.updateState != 0) throw Error("Calls to EditorView.setState are not allowed while an update is in progress");
 		if (this.destroyed) {
 			this.viewState.state = e;
 			return;
 		}
 		this.updateState = 2;
-		let t = this.hasFocus;
+		let n = this.hasFocus;
 		try {
 			for (let e of this.plugins) e.destroy(this);
-			this.viewState = new g1(this, e), this.plugins = e.facet(td).map((e) => new nd(e)), this.pluginMap.clear();
+			this.measureRequests = [], this.viewState = new g1(this, e), this.plugins = e.facet(td).map((e) => new nd(e)), this.pluginMap.clear();
 			for (let e of this.plugins) e.update(this);
-			this.docView.destroy(), this.docView = new lp(this), this.inputState.ensureHandlers(this.plugins), this.mountStyles(), this.updateAttrs(), this.bidiCache = [];
+			this.docView.destroy(), this.docView = new up(this), this.inputState.ensureHandlers(this.plugins), (t = this.inputState.mouseSelection) == null || t.destroy(), this.inputState.draggedContent = null, this.mountStyles(), this.updateAttrs(), this.bidiCache = [];
 		} finally {
 			this.updateState = 0;
 		}
-		t && this.focus(), this.requestMeasure();
+		n && this.focus(), this.requestMeasure();
 	}
 	updatePlugins(e) {
 		let t = e.startState.facet(td), n = e.state.facet(td);
@@ -6545,8 +6566,8 @@ var iv = class {
 						}
 						{
 							let e = (i < 0 ? this.viewState.heightMap.height : this.viewState.lineBlockAt(i).top) / this.viewState.scaleY - a / o;
-							if ((e > 1 || e < -1) && !(F.ios && this.inputState.lastIOSMomentumScroll > Date.now() - 100) && (n == this.scrollDOM || this.hasFocus || Math.max(this.inputState.lastWheelEvent, this.inputState.lastTouchTime) > Date.now() - 100)) {
-								r += e, n ? i < 0 ? n.scrollTop = n.scrollHeight : n.scrollTop += e : this.win.scrollBy(0, e), a = -1;
+							if ((e > 1 || e < -1) && (n == this.scrollDOM || this.hasFocus || Math.max(this.inputState.lastWheelEvent, this.inputState.lastTouchTime) > Date.now() - 100)) {
+								r += e, F.ios && this.inputState.lastIOSMomentumScroll > Date.now() - 100 ? this.inputState.offsetContentBy(e, n) : n ? i < 0 ? n.scrollTop = n.scrollHeight : n.scrollTop += e : this.win.scrollBy(0, e), a = -1;
 								continue;
 							}
 						}
@@ -8333,7 +8354,7 @@ var n8 = /*@__PURE__*/ new class extends h6 {
 function i8() {
 	return r8;
 }
-// node_modules/.pnpm/@milkdown+components@7.25.0_@codemirror+language@6.13.1_@codemirror+state@6.7.6_@codemi_51917610027e2cbc8aeb8245361f259c/node_modules/@milkdown/components/lib/code-block/index.js
+// node_modules/.pnpm/@milkdown+components@7.25.0_@codemirror+language@6.13.1_@codemirror+state@6.7.6_@codemi_32d7a19174ac38809869d1c0b784cb94/node_modules/@milkdown/components/lib/code-block/index.js
 var a8 = Object.defineProperty, o8 = Object.getOwnPropertySymbols, s8 = Object.prototype.hasOwnProperty, c8 = Object.prototype.propertyIsEnumerable, l8 = (e, t, n) => t in e ? a8(e, t, {
 	enumerable: !0,
 	configurable: !0,
