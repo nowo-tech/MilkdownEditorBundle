@@ -5603,7 +5603,7 @@ function s9(e) {
 			i && (e.length > 0 ? console.error(`%c${$.error} ${n}`, a9.error, ...o9(e)) : console.error(`%c${$.error} ${n}`, a9.error));
 		}
 	};
-})("milkdown-editor", { buildTime: "2026-12-22 09:47 UTC" }).scriptLoaded(), p1(import.meta.url.replace(/[^/]*$/, ""));
+})("milkdown-editor", { buildTime: "2026-12-28 08:28 UTC" }).scriptLoaded(), p1(import.meta.url.replace(/[^/]*$/, ""));
 var c9 = "[data-nowo-milkdown-options]", l9 = /* @__PURE__ */ new WeakMap();
 function u9(e) {
 	let t = l9.get(e);
