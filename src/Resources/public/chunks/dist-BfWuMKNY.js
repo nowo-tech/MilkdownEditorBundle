@@ -1,6 +1,6 @@
-import { n as e, r as t } from "./dist-DaS9Om7I.js";
-import { C as n, E as r, H as i, M as a, N as o, g as s, p as c, w as l, x as u, y as d } from "./code-fZmP_l02.js";
-import { html as f } from "./dist-Bc77ublF.js";
+import { n as e, r as t } from "./dist-B2hfi3SE.js";
+import { C as n, E as r, H as i, M as a, N as o, g as s, p as c, w as l, x as u, y as d } from "./code-sKP1OFcu.js";
+import { html as f } from "./dist-DZJoyCtz.js";
 // node_modules/.pnpm/@lezer+php@1.0.6/node_modules/@lezer/php/dist/index.js
 var p = 1, m = 2, h = 276, g = 3, _ = 277, v = 278, y = 279, b = {
 	abstract: 4,
