@@ -1,8 +1,8 @@
-import { A as e, C as t, D as n, E as r, F as i, M as a, O as o, P as s, S as c, T as l, _ as u, a as d, b as f, c as p, d as m, f as h, g, h as _, i as v, j as y, k as b, l as x, m as S, n as C, o as ee, p as te, r as w, s as ne, t as re, v as ie, w as ae, x as oe, y as se } from "./chunks/link-tooltip-BCoRzPoP.js";
+import { A as e, C as t, D as n, E as r, F as i, M as a, O as o, P as s, S as c, T as l, _ as u, a as d, b as f, c as p, d as m, f as h, g, h as _, i as v, j as y, k as b, l as x, m as S, n as C, o as ee, p as te, r as w, s as ne, t as re, v as ie, w as ae, x as oe, y as se } from "./chunks/link-tooltip-CEfHhbI_.js";
 import { $ as ce, At as T, B as le, Bt as E, E as ue, F as de, G as fe, H as pe, Kt as me, N as he, O as ge, P as _e, Q as ve, R as ye, Rt as be, S as xe, Tn as Se, U as Ce, V as we, Vt as Te, _ as Ee, _t as D, a as et, an as tt, bn as nt, c as rt, cn as O, d as it, dn as at, dt as ot, en as st, et as ct, f as lt, fn as ut, ft as dt, g as k, gn as ft, gt as pt, ht as mt, i as ht, in as gt, k as _t, l as A, ln as vt, mt as yt, n as bt, p as xt, pt as St, q as Ct, r as wt, rt as Tt, st as Et, un as en, vn as j, vt as M, xn as tn, xt as N, yt as nn, z as rn, zt as an } from "./chunks/lib-DngqToqI.js";
 import { _ as on, a as sn, c as cn, d as ln, f as un, g as dn, h as fn, m as pn, n as mn, p as hn, t as gn, u as P, v as _n } from "./chunks/lib-A6rTC8Zi.js";
 import { D as vn, E as yn, F as bn, L as xn, M as Sn, O as Cn, R as wn, _ as Tn, a as En, d as er, g as tr, h as nr, j as rr, l as ir, m as ar, o as or, s as sr, u as cr, v as lr, x as ur, y as dr, z as fr } from "./chunks/lib-Dp5axpaV.js";
-import { a as pr, i as mr, n as hr, r as gr, t as _r } from "./chunks/lib-_pXj7wzO.js";
+import { a as pr, i as mr, n as hr, r as gr, t as _r } from "./chunks/lib-B2YFMmF1.js";
 import { d as vr, n as yr, s as br, t as xr } from "./chunks/dist-DE2m1k_G.js";
 import { b as Sr, c as Cr, d as F, f as wr, g as Tr, h as Er, i as ei, l as ti, m as ni, n as ri, o as ii, p as ai, s as oi, u as si, v as I, y as ci } from "./chunks/floating-ui.dom-LR9qAojy.js";
 import { t as li } from "./chunks/mermaid-BOMNEuxZ.js";
@@ -3757,10 +3757,10 @@ async function C1(e, t = {}) {
 }
 // src/Resources/assets/src/features.ts
 var w1 = {
-	code: () => import("./chunks/code-fZmP_l02.js").then((e) => e.t),
-	math: () => import("./chunks/latex-6WxtGN6M.js"),
+	code: () => import("./chunks/code-sKP1OFcu.js").then((e) => e.t),
+	math: () => import("./chunks/latex-pCOYTZgn.js"),
 	katex: () => import("./chunks/katex-CE72JL_U.js"),
-	topBar: () => import("./chunks/top-bar-B3CG_J5e.js"),
+	topBar: () => import("./chunks/top-bar-DeVpOmLi.js"),
 	colors: () => import("./chunks/colors-C1FhzA_T.js").then((e) => e.t)
 }, T1 = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 16l5-12 5 12\"/><path d=\"M9 11h6\"/><path d=\"M4 20h16\"/></svg>", E1 = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>";
 async function e0(e, t, n) {
@@ -6442,7 +6442,7 @@ async function bb(e, t = {}) {
 		re ? (ie = !0, c.focus({ preventScroll: !0 })) : _.action((e) => e.get(k).focus());
 	};
 	d?.addEventListener("click", le);
-	let E = r6(c, o), ue = o.topBar ? (await import("./chunks/top-bar-B3CG_J5e.js")).watchTopBar(c, e, o.topBar, o, {
+	let E = r6(c, o), ue = o.topBar ? (await import("./chunks/top-bar-DeVpOmLi.js")).watchTopBar(c, e, o.topBar, o, {
 		run: (e) => _.action(e),
 		focusEditor: () => _.action((e) => e.get(k).focus())
 	}) : () => void 0, de = (e) => {
@@ -6641,7 +6641,7 @@ function wb(e) {
 			i && (e.length > 0 ? console.error(`%c${Sb.error} ${n}`, xb.error, ...Cb(e)) : console.error(`%c${Sb.error} ${n}`, xb.error));
 		}
 	};
-})("milkdown-editor", { buildTime: "2026-12-29 12:36 UTC" }).scriptLoaded(), d1(import.meta.url.replace(/[^/]*$/, ""));
+})("milkdown-editor", { buildTime: "2026-12-29 16:24 UTC" }).scriptLoaded(), d1(import.meta.url.replace(/[^/]*$/, ""));
 var Tb = "[data-nowo-milkdown-options]", Eb = /* @__PURE__ */ new WeakMap();
 function e8(e) {
 	let t = Eb.get(e);
