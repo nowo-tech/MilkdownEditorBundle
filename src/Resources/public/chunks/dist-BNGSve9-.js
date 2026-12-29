@@ -1,5 +1,5 @@
-import { r as e } from "./dist-B2hfi3SE.js";
-import { C as t, E as n, M as r, N as i, S as a, g as o, p as s, w as c, x as l, y as u } from "./code-sKP1OFcu.js";
+import { r as e } from "./dist-DaS9Om7I.js";
+import { C as t, E as n, M as r, N as i, S as a, g as o, p as s, w as c, x as l, y as u } from "./code-fZmP_l02.js";
 // node_modules/.pnpm/@lezer+java@1.1.5/node_modules/@lezer/java/dist/index.js
 var d = r({
 	null: i.null,

@@ -187,7 +187,7 @@ function q(t) {
 		displayName: `Prose<tooltip>|${t}`
 	}, s;
 }
-// node_modules/.pnpm/@milkdown+components@7.27.0_@codemirror+language@6.13.1_@codemirror+state@6.7.6_@codemi_f0ed57f1926a426fdb06e5b13c3491ab/node_modules/@milkdown/components/lib/index.js
+// node_modules/.pnpm/@milkdown+components@7.27.0_@codemirror+language@6.13.1_@codemirror+state@6.7.6_@codemi_cba9250dcfc58adaf247830fa739310d/node_modules/@milkdown/components/lib/index.js
 function J({ icon: e, class: t, onClick: n }) {
 	return /* @__PURE__ */ c("span", {
 		class: d("milkdown-icon", t),
