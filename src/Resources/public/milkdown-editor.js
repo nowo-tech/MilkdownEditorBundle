@@ -6402,12 +6402,12 @@ async function bb(e, t = {}) {
 				...e.handleDOMEvents,
 				...p.props.handleDOMEvents
 			},
-			handlePaste: (t, n, r) => p.props.handlePaste(t, n) || (e.handlePaste?.(t, n, r) ?? !1)
+			handlePaste: (t, n, r, i) => p.props.handlePaste(t, n) || (e.handlePaste?.(t, n, r, i) ?? !1)
 		})), S) {
 			let t = S.smartPaste(S.markdownIo(e));
 			e.update(Ee, (e) => ({
 				...e,
-				handlePaste: (n, r, i) => t(n, r) || (e.handlePaste?.(n, r, i) ?? !1),
+				handlePaste: (n, r, i, a) => t(n, r) || (e.handlePaste?.(n, r, i, a) ?? !1),
 				transformPasted: (t, n, i) => S.cleanPasted(e.transformPasted ? e.transformPasted(t, n, i) : t, r.hostSchemes)
 			}));
 		}
@@ -6415,7 +6415,7 @@ async function bb(e, t = {}) {
 			let t = xv(o);
 			e.update(Ee, (e) => ({
 				...e,
-				handlePaste: (n, r, i) => t(n, r) || (e.handlePaste?.(n, r, i) ?? !1)
+				handlePaste: (n, r, i, a) => t(n, r) || (e.handlePaste?.(n, r, i, a) ?? !1)
 			}));
 		}
 	}).use(pi).use(T3).use(vy).use(Sa).use(E3).use(ty).use(ya((e) => u6(e, {
@@ -6641,7 +6641,7 @@ function wb(e) {
 			i && (e.length > 0 ? console.error(`%c${Sb.error} ${n}`, xb.error, ...Cb(e)) : console.error(`%c${Sb.error} ${n}`, xb.error));
 		}
 	};
-})("milkdown-editor", { buildTime: "2026-12-29 12:36 UTC" }).scriptLoaded(), d1(import.meta.url.replace(/[^/]*$/, ""));
+})("milkdown-editor", { buildTime: "2026-12-29 17:09 UTC" }).scriptLoaded(), d1(import.meta.url.replace(/[^/]*$/, ""));
 var Tb = "[data-nowo-milkdown-options]", Eb = /* @__PURE__ */ new WeakMap();
 function e8(e) {
 	let t = Eb.get(e);

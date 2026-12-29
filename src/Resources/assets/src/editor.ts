@@ -279,14 +279,14 @@ export async function createEditor(root: HTMLElement, overrides: Partial<EditorO
       ctx.update(editorViewOptionsCtx, (prev) => ({
         ...prev,
         handleDOMEvents: { ...prev.handleDOMEvents, ...fileDrop.props.handleDOMEvents },
-        handlePaste: (view, event, slice) => fileDrop.props.handlePaste(view, event) || (prev.handlePaste?.(view, event, slice) ?? false),
+        handlePaste: (view, event, slice, forcedPlain) => fileDrop.props.handlePaste(view, event) || (prev.handlePaste?.(view, event, slice, forcedPlain) ?? false),
       }));
       if (clipboardModule) {
         // A view prop runs before Milkdown's clipboard plugin (which would take the HTML path).
         const smart = clipboardModule.smartPaste(clipboardModule.markdownIo(ctx));
         ctx.update(editorViewOptionsCtx, (prev) => ({
           ...prev,
-          handlePaste: (view, event, slice) => smart(view, event) || (prev.handlePaste?.(view, event, slice) ?? false),
+          handlePaste: (view, event, slice, forcedPlain) => smart(view, event) || (prev.handlePaste?.(view, event, slice, forcedPlain) ?? false),
           // DN-L1: every other paste path drops unsafe link and image targets the same way.
           transformPasted: (slice, view, plain) => clipboardModule.cleanPasted(prev.transformPasted ? prev.transformPasted(slice, view, plain) : slice, options.hostSchemes),
         }));
@@ -296,7 +296,7 @@ export async function createEditor(root: HTMLElement, overrides: Partial<EditorO
         const embedPaste = embedPasteHandler(runtime);
         ctx.update(editorViewOptionsCtx, (prev) => ({
           ...prev,
-          handlePaste: (view, event, slice) => embedPaste(view, event) || (prev.handlePaste?.(view, event, slice) ?? false),
+          handlePaste: (view, event, slice, forcedPlain) => embedPaste(view, event) || (prev.handlePaste?.(view, event, slice, forcedPlain) ?? false),
         }));
       }
     })

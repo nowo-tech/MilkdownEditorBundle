@@ -579,7 +579,7 @@ describe('file views (ME-6)', () => {
     };
     // The pointer is on the node: the file card or the image gets selected, wherever the caret was.
     const under = (pos: number, inside: number): void => {
-      vi.spyOn(v, 'posAtCoords').mockReturnValue({ pos, inside });
+      vi.spyOn(v, 'posAtCoords').mockReturnValue({ pos, inside, affinity: 0 });
     };
     v.dispatch(v.state.tr.setSelection(TextSelection.create(v.state.doc, at('doc', 1))));
     under(at('leafDirective'), at('leafDirective'));

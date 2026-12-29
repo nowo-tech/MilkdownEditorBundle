@@ -337,7 +337,7 @@ describe('paste rule and chooser', () => {
     const h = await open('');
     const v = view(h);
     const event = paste(URL_VIDEO);
-    expect(v.someProp('handlePaste', (f) => f(v, event, Slice.empty))).toBe(true);
+    expect(v.someProp('handlePaste', (f) => f(v, event, Slice.empty, false))).toBe(true);
     expect(event.defaultPrevented).toBe(true);
     expect(v.state.doc.textContent).toBe(URL_VIDEO);
     const d = dialog();
@@ -353,11 +353,11 @@ describe('paste rule and chooser', () => {
   it('Keep as link leaves the link, as does Escape', async () => {
     const h = await open('');
     const v = view(h);
-    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty));
+    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty, false));
     press('link');
     await tick();
     expect(h.getMarkdown()).toBe(`<${URL_VIDEO}>\n`);
-    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty));
+    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty, false));
     dialog().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     dialog()?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     await tick();
@@ -373,7 +373,7 @@ describe('paste rule and chooser', () => {
     }
     expect(embedPasteHandler(runtimeWith([]))(v, paste(URL_VIDEO))).toBe(false);
     // Through the editor: the other paste handlers go on.
-    v.someProp('handlePaste', (f) => f(v, paste('plain text'), Slice.empty));
+    v.someProp('handlePaste', (f) => f(v, paste('plain text'), Slice.empty, false));
     const event = new Event('paste') as ClipboardEvent;
     expect(embedPasteHandler(runtimeWith())(v, event)).toBe(false);
     expect(dialog()).toBeNull();
@@ -389,7 +389,7 @@ describe('paste rule and chooser', () => {
     const h = await open('Watch this: ');
     const v = view(h);
     caretAtEnd(v);
-    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty));
+    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty, false));
     press('embed');
     await tick();
     expect(h.getMarkdown()).toBe(`Watch this:\n\n::embed{provider=youtube id=${VIDEO}}\n`);
@@ -411,7 +411,7 @@ describe('paste rule and chooser', () => {
   it('does nothing when the editor is gone before the choice', async () => {
     const h = await open('');
     const v = view(h);
-    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty));
+    v.someProp('handlePaste', (f) => f(v, paste(URL_VIDEO), Slice.empty, false));
     await handles.pop()!.destroy();
     press('embed');
     await tick();
