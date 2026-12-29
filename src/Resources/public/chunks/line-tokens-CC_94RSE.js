@@ -1,0 +1,81 @@
+import { tn as e } from "./dist-DOnphVI9.js";
+import { t } from "./tokens-C66k-jWn.js";
+import { n } from "./cursor-B5QfgCai.js";
+import { r } from "./support-BdfLAGre.js";
+// node_modules/.pnpm/@mermaid-js+shared@13.0.0_@mermaid-js+core@13.0.0/node_modules/@mermaid-js/shared/dist/parser/line-tokens.js
+function i(e, r = n) {
+	let i = (e) => e === t.Newline || r[e] === 1, a = 0;
+	for (let n = 0; n < e.length; n++) i(e.kind[n] ?? t.EOF) || a++;
+	let o = new Uint16Array(a), s = new Uint32Array(a), c = new Uint32Array(a), l = new Uint32Array(a), u = new Uint8Array(a), d = 0, f = 1;
+	for (let n = 0; n < e.length; n++) {
+		let r = e.kind[n] ?? t.EOF;
+		r === t.Newline && (f = 1), i(r) || (o[d] = r, s[d] = e.start[n] ?? 0, c[d] = e.end[n] ?? 0, l[d] = n, u[d] = f, f = 0, d++);
+	}
+	return {
+		kind: o,
+		start: s,
+		end: c,
+		index: l,
+		lineStart: u,
+		length: a
+	};
+}
+function a(e, n) {
+	let r = n;
+	for (; r < e.length && (e.kind[r] ?? t.EOF) !== t.EOF && e.lineStart[r] !== 1;) r++;
+	return Math.min(r, Math.max(e.length - 1, 0));
+}
+var o = 24;
+function s(e) {
+	let t = e.split("\n", 1)[0] ?? "";
+	return t.length > o || t !== e ? `${t.slice(0, o)}…` : t;
+}
+function c(t, n, r) {
+	return `Expected ${e(t)}, got ${n}${r ? `; ${r}` : ""}.`;
+}
+function l(e, t, n, i, a) {
+	throw e.error(t, n, i, a), r;
+}
+function u(e, t, n, r) {
+	return {
+		expected: e,
+		...t ? {} : { related: [{
+			message: `the next ${n}`,
+			range: r
+		}] }
+	};
+}
+var d = class {
+	tokens;
+	diagnostics;
+	code;
+	unit;
+	found;
+	active;
+	seen = !1;
+	constructor(e, t, n, r, i) {
+		this.tokens = e, this.diagnostics = t, this.code = n, this.unit = r, this.found = i;
+	}
+	markItem() {
+		this.seen = !0;
+	}
+	reset() {
+		this.seen = !1, this.active = void 0;
+	}
+	check(e, t) {
+		if (!(this.tokens.lineStart[t] !== 1 && (e < 0 || this.tokens.lineStart[e] !== 1))) {
+			this.active = void 0;
+			return;
+		}
+		if (!this.seen) return;
+		let n = {
+			start: this.tokens.start[t] ?? 0,
+			end: this.tokens.end[t] ?? 0
+		}, r = this.found(t);
+		this.active ? (this.active.related ??= []).push({
+			message: `${r} starts another ${this.unit}`,
+			range: n
+		}) : this.active = this.diagnostics.warning(this.code, `${r} starts a second ${this.unit} on this line. It is read as a ${this.unit} of its own, indented by the blanks before it, so it may nest under the ${this.unit} before it. Put each ${this.unit} on its own line.`, n);
+	}
+};
+export { i as a, c as i, l as n, a as o, s as r, u as s, d as t };
