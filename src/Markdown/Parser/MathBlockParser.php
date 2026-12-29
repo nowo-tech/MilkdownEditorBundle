@@ -70,6 +70,7 @@ final class MathBlockParser extends AbstractBlockContinueParser
     {
         // The opening `$$` line leaves an empty first line.
         if (($this->lines[0] ?? null) === '') {
+            // @igor-ignore - One parser object per math block of one document; never shared between requests
             array_shift($this->lines);
         }
         // @igor-ignore - Writes the node of the document being parsed (per-document object)
