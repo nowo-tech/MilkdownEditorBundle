@@ -38,7 +38,7 @@ Before tagging, confirm each item in [SECURITY.md — Release security checklist
 
 ## GitHub About (REQ-DOCS-018)
 
-GitHub repository **About** is not stored in git. Copy the values from [GITHUB.md](GITHUB.md). After creating or transferring `nowo-tech/MilkdownEditorBundle`, set:
+GitHub repository **About** is not stored in git. Copy the values from the table below. After creating or transferring `nowo-tech/MilkdownEditorBundle`, set:
 
 | Field | Value |
 | --- | --- |

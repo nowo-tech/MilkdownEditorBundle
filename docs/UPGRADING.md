@@ -490,7 +490,7 @@ composer update nowo-tech/milkdown-editor-bundle
   top layer ignores `z-index`). The suggestion list is now `position: fixed` in viewport coordinates (it was
   `absolute` inside the widget). Tests that read the popup's `hidden` attribute still can; `:popover-open` is the
   browser's own state.
-- **Action bar:** to drop *Insert file* and *Insert icon* (Beacon's choice), set `action_bar_insert: []` on the profile
+- **Action bar:** to drop *Insert file* and *Insert icon* (the host application's choice), set `action_bar_insert: []` on the profile
   or the field. Default unchanged.
 - **Drop / paste:** several files at once now upload one after the other, each with its own placeholder, instead of one
   request batch inserted at the end; files dropped on a read-only editor or a field without `upload_url` are no longer
