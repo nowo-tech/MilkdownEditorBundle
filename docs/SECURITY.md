@@ -8,6 +8,7 @@
 - [Mitigations](#mitigations)
   - [Collaboration: availability and integrity of the field (1.10)](#collaboration-availability-and-integrity-of-the-field-110)
   - [Host references and previews](#host-references-and-previews)
+  - [Embeds (1.20)](#embeds-120)
 - [Content Security Policy](#content-security-policy)
 - [Secrets](#secrets)
 - [Logging](#logging)

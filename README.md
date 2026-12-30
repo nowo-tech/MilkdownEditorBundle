@@ -148,10 +148,10 @@ See [docs/DEMO-FRANKENPHP.md](docs/DEMO-FRANKENPHP.md).
 - [Upgrading](docs/UPGRADING.md)
 - [Release](docs/RELEASE.md)
 - [Security](docs/SECURITY.md)
-- [Roadmap](docs/ROADMAP.md)
 - [Engram](docs/ENGRAM.md)
 - [Spec-driven development](docs/SPEC-DRIVEN-DEVELOPMENT.md)
 - [GitHub Spec Kit](docs/SPEC-KIT.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ### Additional documentation
 
@@ -167,7 +167,7 @@ See [docs/DEMO-FRANKENPHP.md](docs/DEMO-FRANKENPHP.md).
 
 - Tests: PHPUnit (unit, integration), Vitest (TypeScript, jsdom with the real editor), Playwright + axe (demo e2e)
 - PHP: 100%
-- TS/JS: 93.00%
+- TS/JS: 91.87%
 - Python: N/A
 
 PHP line coverage target: **100%** of `src/` (gate **100%**, `make test-coverage-100`). TypeScript coverage is the

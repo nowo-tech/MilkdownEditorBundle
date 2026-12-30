@@ -1,8 +1,8 @@
 # Milkdown Editor Bundle — baseline code inventory
 
 **Package**: `nowo-tech/milkdown-editor-bundle`  
-**Last audited**: 2026-11-27 (1.18: stable heading ids, link picker)  
-**Production units**: **159/159**  
+**Last audited**: 2026-12-30 (1.21.0: embeds)  
+**Production units**: **168/168**  
 **Audit command**: `find src -type f \( -name '*.php' -o -name '*.twig' -o -name '*.yaml' -o -name '*.ts' -o -name '*.css' \) -not -path 'src/Resources/assets/tests/*' -not -path 'src/Resources/public/*' | wc -l`
 
 ## Scope notes
@@ -27,7 +27,8 @@
 | Browser: files, host references & images | 6 |
 | Browser: previews, collaboration & features | 7 |
 | Browser: editor core | 16 |
-| **Total** | **159** |
+| Embeds | 9 |
+| **Total** | **168** |
 
 ## Bundle, configuration & DI
 
@@ -247,6 +248,20 @@
 | `src/Resources/assets/src/types.ts` | Browser: editor core: public option types of the widget (features, action bar, uploads, triggers, candidates, collaboration, theme) that the form type renders as JSON | FR-TS-001 |
 | `src/Resources/assets/src/upload.ts` | Browser: editor core: upload hook (FR-045): dropped, pasted or picked files are POSTed (multipart `file`) to the host upload URL with the CSRF token in `X-CSRF-Token`; accepts `{url, name?, size?, type?, kind?, alt?}` answers (older shapes still work) and checks type and size first | FR-TS-002 |
 | `src/Resources/assets/src/user-names.ts` | Browser: editor core: display names of mentioned people (`mention_display: name`, 1.2.1): handles seen in one tick are resolved by one `GET <url>?handles=a,b`; picked names are remembered; a handle without a name keeps showing `@handle` | FR-EDIT-001 |
+
+## Embeds
+
+| Path | Spec section | Req IDs |
+| --- | --- | --- |
+| `src/Embed/EmbedProvider.php` | Embeds — one provider of the host allowlist: name, URL pattern, id pattern, https frame template, aspect and title, validated | FR-EMBED-001 |
+| `src/Embed/EmbedProviderSourceInterface.php` | Embeds — host port that serves providers at runtime per profile | FR-EMBED-001 |
+| `src/Embed/EmbedProviders.php` | Embeds — the allowlist and the server check of an `::embed` directive; own-origin refusal | FR-EMBED-001, FR-EMBED-002, FR-EMBED-003 |
+| `src/Embed/InvalidEmbedProviderException.php` | Embeds — an entry that breaks the provider contract | FR-EMBED-001 |
+| `src/Embed/ResolvedEmbed.php` | Embeds — a directive that passed the checks, with its frame URL | FR-EMBED-002 |
+| `src/Resources/assets/src/embed/commands.ts` | Embeds — `/embed` item and the paste rule | FR-EMBED-004 |
+| `src/Resources/assets/src/embed/providers.ts` | Embeds — the providers and checks in the browser, the same rules as PHP | FR-EMBED-001, FR-EMBED-002 |
+| `src/Resources/assets/src/nodes/embed.ts` | Embeds — the `embed` node: sandboxed frame or link card | FR-EMBED-002, FR-EMBED-003 |
+| `src/Resources/assets/src/ui/embed-dialog.ts` | Embeds — the two native dialogs of pasting and `/embed` | FR-EMBED-004 |
 
 ## Build outputs
 

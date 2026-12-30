@@ -31,11 +31,12 @@ This bundle is specified in three layers:
 | US-07 | Accessibility and strict CSP | P1 |
 | US-08 | Real-time collaboration (opt-in) | P3 |
 | US-09 | Theme tokens and 7 locales | P3 |
+| US-10 | Embeds from a host allowlist of providers | P2 |
 
 ## Bundle functional scope
 
 In scope: the form type and widget, the TypeScript editor and its lazy chunks, the Markdown dialect in TS and PHP,
-resolver and directive interfaces, Twig filter / function, theme tokens, translations.
+resolver and directive interfaces, Twig filter / function, embeds from a provider allowlist, theme tokens, translations.
 
 Out of scope (non-goals): host endpoints and permission checks, file storage, server-side Yjs, HTML storage. The
 `demo/` application illustrates integration and is **not** public API.
