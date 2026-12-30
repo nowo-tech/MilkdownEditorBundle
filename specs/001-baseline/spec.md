@@ -2,7 +2,7 @@
 
 **Feature branch**: `main` (baseline backfill)  
 **Created**: 2026-10-30  
-**Status**: Implemented (1.0.0)  
+**Status**: Implemented (baseline kept up to 1.21.0)  
 **Origin**: Symfony Beacon spec 178 block H (FR-072, FR-073, FR-075), task T058; the Milkdown + Crepe spike.
 
 ## Summary
@@ -60,6 +60,12 @@ host over Mercure, offline edits are kept and the saving client still submits Ma
 
 **Given** `--nowo-milkdown-*` tokens and 7 locales, **then** the host matches its design (light, dark, auto) and
 language without overriding templates.
+
+### US-10 — Embeds (P2)
+
+**Given** a field with embed providers, **When** a writer pastes a provider URL and picks *Embed*, **Then** the Markdown
+keeps only the provider name and the id and the editor shows a sandboxed frame; any other directive never becomes a
+frame.
 
 ## Functional requirements
 
@@ -153,6 +159,19 @@ language without overriding templates.
 - **FR-WORKER-001** `WorkerBoundaryResetListener` (1.16.1): per-page footnote counters are cleared at the main request, Messenger
   and console boundaries, so a kept-alive worker (kernel reset off) never leaks state between requests.
 
+### Embeds (1.20, 1.21)
+
+- **FR-EMBED-001** Allowlist of providers from the profile (`embeds.providers`), the form option `embeds` or the port
+  `EmbedProviderSourceInterface`; each entry is validated (at most 20, patterns both PHP and the browser read the same
+  way, https template with `{id}` in path or query); an invalid runtime entry is dropped. The bundle ships none.
+- **FR-EMBED-002** The Markdown form is `::embed{provider=<name> id=<id>}` only, never a URL; anything else stays plain
+  text. The frame URL is rebuilt from the template with the encoded id, sandboxed, `referrerpolicy="no-referrer"`,
+  `loading="lazy"`, with an aspect-ratio class.
+- **FR-EMBED-003** No frame on the page's own origin: `embeds.own_origins` (literal or env placeholder) refuses such
+  templates, providers on the request origin are dropped, the editor shows a link card; an unreadable own origin
+  accepts no provider.
+- **FR-EMBED-004** Pasting a provider URL offers *Embed* or *Keep as link*; `/embed` asks for a URL; native dialogs.
+
 ### Build
 
 - **FR-BUILD-001** `src/Resources/public/milkdown-editor.js` and its `chunks/` are the Vite ES-module build of
@@ -168,7 +187,7 @@ language without overriding templates.
 - **SC-002** Demo e2e: axe 0 serious / critical (light, dark, suggestion list open), 0 CSP violations under the
   strict nonce policy, Tab leaves the editor, Markdown stable across two saves.
 - **SC-003** Up-front JavaScript ≤ 400 kB gzip with code highlighting loaded on demand (`make bundle-size`).
-- **SC-004** The code inventory maps **145/145** production units ([code-inventory.md](code-inventory.md)).
+- **SC-004** The code inventory maps **168/168** production units ([code-inventory.md](code-inventory.md)).
 
 ## Key entities
 
