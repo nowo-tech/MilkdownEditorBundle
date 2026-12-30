@@ -196,7 +196,8 @@ final class RendererTest extends TestCase
         $html = $this->renderer()->render("Text[^1] and @alice[^n].\n\n[^1]: A *note* with [[wiki:" . self::ID . "]].\n[^n]: <b>raw</b>\n");
         self::assertMatchesRegularExpression('#<sup id="nowo-md-fnref-([0-9a-f]{12})-1"><a class="nowo-md-footnote-ref" href="\#nowo-md-fn-\1-1" role="doc-noteref">1</a></sup>#', $html);
         self::assertStringContainsString('<div class="nowo-md-footnotes" role="doc-endnotes"><hr />', $html);
-        self::assertMatchesRegularExpression('#<li class="nowo-md-footnote" id="nowo-md-fn-[0-9a-f]{12}-1" role="doc-endnote">#', $html);
+        // league/commonmark 2.12.2 no longer writes the deprecated role="doc-endnote".
+        self::assertMatchesRegularExpression('#<li class="nowo-md-footnote" id="nowo-md-fn-[0-9a-f]{12}-1"(?: role="doc-endnote")?>#', $html);
         self::assertStringContainsString('<em>note</em>', $html);
         self::assertStringContainsString('href="/wiki/install"', $html);
         self::assertStringContainsString('&lt;b&gt;raw&lt;/b&gt;', $html);
