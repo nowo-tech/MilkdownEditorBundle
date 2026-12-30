@@ -3,7 +3,7 @@
 **Feature branch**: `feat/markdown-clipboard`  
 **Created**: 2026-11-03  
 **Status**: Implemented (1.5.0, unreleased)  
-**Origin**: owner requests through Beacon (2026-11-03), coordinator plan B.
+**Origin**: owner requests through the host application (2026-11-03), coordinator plan B.
 
 ## Summary
 

@@ -72,7 +72,7 @@
 | `src/Markdown/ImageAttributes.php` | PHP Markdown renderer — Image attribute block `{width align}` (1.9, `image_block`) | FR-IMG-001 (spec 008) |
 | `src/Markdown/MarkdownRendererInterface.php` | Public port: renders Milkdown-dialect Markdown to safe HTML | FR-MD-001 |
 | `src/Markdown/MilkdownDialectExtension.php` | league/commonmark extension of the dialect (FR-075): add it to any environment that already has the CommonMark core and, ideally, GFM; the renderer builds such an environment | FR-MD-001 |
-| `src/Markdown/MilkdownMarkdownRenderer.php` | The PHP renderer of the dialect (FR-074 / FR-075): CommonMark + GFM + the dialect extension, raw HTML escaped or stripped, unsafe links dropped, remote images turned into links unless allowed, bounded nesting and input length; the environment is built once per service (worker-safe, no request state) | FR-MD-001, FR-MD-002 |
+| `src/Markdown/MilkdownMarkdownRenderer.php` | The PHP renderer of the dialect: CommonMark + GFM + the dialect extension, raw HTML escaped or stripped, unsafe links dropped, remote images turned into links unless allowed, bounded nesting and input length; the environment is built once per service (worker-safe, no request state) | FR-MD-001, FR-MD-002 |
 | `src/Markdown/Node/ContainerDirective.php` | AST node of a `:::name[label]{attributes}` container (callout, details, align; unknown names render as a plain `div`) | FR-MD-001 |
 | `src/Markdown/Node/HiddenReference.php` | PHP Markdown renderer — Host image the viewer may not read: *Content not visible* (1.9) | FR-HOST-005 (spec 008) |
 | `src/Markdown/Node/ImageFigure.php` | PHP Markdown renderer — Standalone image as a figure with caption (1.9) | FR-IMG-001, FR-IMG-002 (spec 008) |
@@ -182,7 +182,7 @@
 | `src/Resources/assets/src/plugins/heading-slug.ts` | Browser: nodes & plugins — Heading slugs shared with the PHP renderer (1.6) | FR-HEADING-001 |
 | `src/Resources/assets/src/plugins/insert-button.ts` | Browser: nodes & plugins — `insert_button`: "+" beside the empty paragraph (1.9) | FR-INSERT-002 |
 | `src/Resources/assets/src/plugins/keyboard.ts` | Browser: plugins: Tab never traps keyboard users (FR-073, WCAG 2.1.2): nests / un-nests in list items, moves between table cells, stays with CodeMirror in code blocks, otherwise leaves the editor | FR-EDIT-003 |
-| `src/Resources/assets/src/plugins/suggest.ts` | Browser: plugins: suggestion hook (FR-053 / FR-085): typed triggers open an ARIA listbox fed by an async source, with `aria-controls`, `aria-activedescendant` and `aria-autocomplete=list` on the editable | FR-EDIT-002 |
+| `src/Resources/assets/src/plugins/suggest.ts` | Browser: plugins: suggestion hook: typed triggers open an ARIA listbox fed by an async source, with `aria-controls`, `aria-activedescendant` and `aria-autocomplete=list` on the editable | FR-EDIT-002 |
 | `src/Resources/assets/src/ui/layer.ts` | Browser: nodes & plugins — Top layer (Popover API) for menus, lists and the icon picker (1.8) | FR-LAYER-001, FR-LAYER-002 (spec 007) |
 | `src/Resources/assets/src/ui/menu.ts` | Browser: ui: accessible popup menu on the WAI-ARIA APG menu pattern shared by the context menu and the block menu: roving focus, arrows, Home / End, submenus, Escape, separators and shortcut labels | FR-MENU-002 (spec 002) |
 | `src/Resources/assets/src/nodes/heading.ts` | Browser: nodes: the heading node with stable ids (1.18): the `id` attribute holds the bare id, written to Markdown as a `{#id}` suffix only when it differs from the slug and to the DOM as `nowo-h-<id>` | FR-HEADING-002 |
@@ -221,12 +221,12 @@
 | Path | Spec section | Req IDs |
 | --- | --- | --- |
 | `src/Resources/assets/src/collab/index.ts` | Browser: collaboration: collaboration entry loaded only when the form enables it: Milkdown's collab plugin bound to a Yjs document relayed by `MercureProvider`, with cursors, selections, reset / reload handling | FR-LAZY-001 |
-| `src/Resources/assets/src/collab/mercure-provider.ts` | Browser: collaboration: Yjs provider over Mercure (FR-076): an EventSource on the private topic for updates down, JSON POSTs to the host `/update` and `/awareness` up, with batching, byte caps, backoff and status events | FR-LAZY-001 |
+| `src/Resources/assets/src/collab/mercure-provider.ts` | Browser: collaboration: Yjs provider over Mercure: an EventSource on the private topic for updates down, JSON POSTs to the host `/update` and `/awareness` up, with batching, byte caps, backoff and status events | FR-LAZY-001 |
 | `src/Resources/assets/src/features/code.ts` | Browser: features: CodeMirror code blocks (chunk): page nonce for CodeMirror's injected styles, a named editor, contrast-safe token colours, languages loaded on demand and the Mermaid preview | FR-TS-001, FR-LAZY-001 |
 | `src/Resources/assets/src/features/top-bar.ts` | Browser: previews, collaboration & features — `top_bar` lazy chunk with translated heading options | FR-TS-001, FR-LAZY-001 |
 | `src/Resources/assets/src/preview/highlight.ts` | Browser: previews: code token colours from the `--nowo-milkdown-code-*` tokens, WCAG AA in light and dark (CodeMirror's default palette fails contrast in dark mode) | FR-LAZY-001 |
-| `src/Resources/assets/src/preview/mermaid.ts` | Browser: previews: Mermaid previews (FR-086): loaded on demand, strict security level, no HTML labels, styles stamped with the page nonce and the returned SVG parsed, never set through `innerHTML` | FR-LAZY-001 |
-| `src/Resources/assets/src/preview/render.ts` | Browser: previews: read-side rendering of server HTML (FR-086): `pre > code.language-mermaid` become diagrams and `[data-math]` become KaTeX, both loaded only when needed, with bounded TeX length, depth and scripts | FR-LAZY-001 |
+| `src/Resources/assets/src/preview/mermaid.ts` | Browser: previews: Mermaid previews: loaded on demand, strict security level, no HTML labels, styles stamped with the page nonce and the returned SVG parsed, never set through `innerHTML` | FR-LAZY-001 |
+| `src/Resources/assets/src/preview/render.ts` | Browser: previews: read-side rendering of server HTML: `pre > code.language-mermaid` become diagrams and `[data-math]` become KaTeX, both loaded only when needed, with bounded TeX length, depth and scripts | FR-LAZY-001 |
 
 ## Browser: editor core
 
@@ -243,10 +243,10 @@
 | `src/Resources/assets/src/options.ts` | Browser: editor core: reads and validates the widget options JSON (`data-nowo-milkdown-options`) written by the form type: features, preview sandbox, action bar, uploads, same-origin checks, comments, link sections | FR-TS-001 |
 | `src/Resources/assets/src/runtime.ts` | Browser: editor core: per-editor runtime settings (page and user resolvers, translations, section memory) shared with node views and plugins through a Milkdown ctx slice | FR-TS-001 |
 | `src/Resources/assets/src/styles/milkdown-editor.css` | Browser: editor core: the editor and rendered-content stylesheet themed by `--nowo-milkdown-*` tokens (light, dark, `auto`), importing Crepe's theme parts and mapping `--crepe-*` onto the tokens; built to `milkdown-editor.css` | FR-EDIT-003, FR-THEME-001 |
-| `src/Resources/assets/src/triggers.ts` | Browser: editor core: the suggestion triggers of one editor: `[[` pages, `@` people, `:` icons and emoji (remote candidate URLs from the options) and `/` blocks (local commands, FR-085) | FR-EDIT-002 |
+| `src/Resources/assets/src/triggers.ts` | Browser: editor core: the suggestion triggers of one editor: `[[` pages, `@` people, `:` icons and emoji (remote candidate URLs from the options) and `/` blocks (local commands) | FR-EDIT-002 |
 | `src/Resources/assets/src/logger.ts` | Browser: editor core — bundle logger: `scriptLoaded()` banner with the build label (`__MILKDOWN_EDITOR_BUILD_TIME__`), quiet switch (`data-nowo-console`, `NOWO_CONSOLE`), debug-gated level methods | FR-TS-003 |
 | `src/Resources/assets/src/types.ts` | Browser: editor core: public option types of the widget (features, action bar, uploads, triggers, candidates, collaboration, theme) that the form type renders as JSON | FR-TS-001 |
-| `src/Resources/assets/src/upload.ts` | Browser: editor core: upload hook (FR-045): dropped, pasted or picked files are POSTed (multipart `file`) to the host upload URL with the CSRF token in `X-CSRF-Token`; accepts `{url, name?, size?, type?, kind?, alt?}` answers (older shapes still work) and checks type and size first | FR-TS-002 |
+| `src/Resources/assets/src/upload.ts` | Browser: editor core: upload hook: dropped, pasted or picked files are POSTed (multipart `file`) to the host upload URL with the CSRF token in `X-CSRF-Token`; accepts `{url, name?, size?, type?, kind?, alt?}` answers (older shapes still work) and checks type and size first | FR-TS-002 |
 | `src/Resources/assets/src/user-names.ts` | Browser: editor core: display names of mentioned people (`mention_display: name`, 1.2.1): handles seen in one tick are resolved by one `GET <url>?handles=a,b`; picked names are remembered; a handle without a name keeps showing `@handle` | FR-EDIT-001 |
 
 ## Embeds

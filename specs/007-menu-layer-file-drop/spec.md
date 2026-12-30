@@ -3,7 +3,7 @@
 **Feature branch**: `feat/menu-top-layer-file-drop`  
 **Created**: 2026-11-06  
 **Status**: Implemented (1.8, unreleased)  
-**Origin**: Beacon request `docs/ops/BUNDLES-REQUESTS/2026-11-06-milkdown-menu-layer-and-file-drop.md` (ME-1 … ME-4);
+**Origin**: host application request `docs/ops/BUNDLES-REQUESTS/2026-11-06-milkdown-menu-layer-and-file-drop.md` (ME-1 … ME-4);
 the WikiBundle part (page files list, purge hook) is in WikiBundle.
 
 ## User scenarios

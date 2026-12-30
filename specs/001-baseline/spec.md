@@ -3,7 +3,7 @@
 **Feature branch**: `main` (baseline backfill)  
 **Created**: 2026-10-30  
 **Status**: Implemented (baseline kept up to 1.21.0)  
-**Origin**: Symfony Beacon spec 178 block H (FR-072, FR-073, FR-075), task T058; the Milkdown + Crepe spike.
+**Origin**: host application spec 178 block H (FR-072, FR-073, FR-075), task T058; the Milkdown + Crepe spike.
 
 ## Summary
 

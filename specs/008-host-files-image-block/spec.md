@@ -3,7 +3,7 @@
 **Feature branch**: `feat/1.9-host-files-image-block`  
 **Created**: 2026-11-06  
 **Status**: Implemented (1.9, unreleased)  
-**Origin**: Beacon request `docs/ops/BUNDLES-REQUESTS/2026-11-06-milkdown-file-views-and-previews.md` (ME-5, ME-6);
+**Origin**: host application request `docs/ops/BUNDLES-REQUESTS/2026-11-06-milkdown-file-views-and-previews.md` (ME-5, ME-6);
 roadmap D9 (`image_block`), row 1.3 (`insert_button`). The preview endpoint is the host's.
 
 ## User scenarios

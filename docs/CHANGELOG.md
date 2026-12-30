@@ -909,7 +909,7 @@ Code-block buttons visible on keyboard focus (focus-within / focus-visible, redu
 
 ## [1.1.0] - 2026-11-01
 
-Security hardening (Appendix CE): renderer cost budget, 100 KB default, Mermaid remote-resource filter, KaTeX depth and macro limits See [UPGRADING](UPGRADING.md#to-110).
+Security hardening (Appendix CE): renderer cost budget, 100 KB default, Mermaid remote-resource filter, KaTeX depth and macro limits See [UPGRADING](UPGRADING.md#110).
 
 Planned as **1.1.0** (minor): security fixes that change defaults and add options.
 
