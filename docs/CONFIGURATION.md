@@ -11,6 +11,7 @@
   - [Renderer limits](#renderer-limits)
 - [Form options](#form-options)
 - [Embeds (1.20)](#embeds-120)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 - [Icons](#icons)
 - [Theme tokens](#theme-tokens)
 - [Locales](#locales)
@@ -314,11 +315,39 @@ same way and an invalid one is dropped (it never becomes embeddable and never br
 | Setting | Type | Default | Secret | Env-only | Source |
 |---|---|---|---|---|---|
 | `profiles.<name>.embeds.providers` | list of providers | `[]` | no | no | configuration, form option `embeds`, or `EmbedProviderSourceInterface` |
-| `profiles.<name>.embeds.own_origins` | list of origins (1.21: env placeholders, one origin each) | `[]` | no | no | configuration (env per entry) or form option `embeds` |
+| `profiles.<name>.embeds.own_origins` | list of origins (1.21: env placeholders, one origin each) | `[]` | no | yes | configuration (env per entry) or form option `embeds` |
 
 The providers reach the editor in their own `<script type="application/json" data-nowo-milkdown-embeds>` inside the
 widget, with the CSP nonce, never in the `data-nowo-milkdown-options` attribute (an HTML sanitizer may let a data
 attribute through). A host mounting the editor from its own code passes `embeds` to `createEditor(root, { embeds })`.
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**One setting can come from the database: the embed providers**, through `EmbedProviderSourceInterface` (see
+[Embeds](#embeds-120)). Every other setting is env-only: a limit of the parser, a security control, or a value that is
+checked when the container is built. The host's code can still override most profile keys per field with a
+[form option](#form-options).
+
+| Key | Type | Default | Secret | Env-only | Why |
+| --- | --- | --- | --- | --- | --- |
+| `profiles.<name>.embeds.providers` | list of providers | `[]` | no | no | read through the port on every form view; an invalid entry is dropped |
+| `profiles.<name>.embeds.own_origins` | list of origins | `[]` | no | yes | **security control**: embeds on these origins are refused, because they could remove the sandbox |
+| `default_profile` | string | `default` | no | yes | compile-time wiring: must name a defined profile |
+| `profiles.<name>.features` | list | `[toolbar, link_tooltip, table, code_mirror, placeholder, cursor, slash_menu]` | no | yes | which editor modules load; combinations are checked when the container is built |
+| `profiles.<name>.theme`, `.min_height` | enum / CSS length | `auto` / `12rem` | no | yes | look of the editor, checked when the container is built |
+| `profiles.<name>.icon_sprite_url`, `.icons`, `.icon_catalog`, `.toolbar_icons`, `.menu_icons` | string\|null / list / bool / bool / bool | `null` / `[]` / `false` / `true` / `true` | no | yes | assets that are deployed with the application |
+| `profiles.<name>.upload_max_size` | int (≥ 0, bytes) | `10485760` | no | yes | size limit, checked in the browser |
+| `profiles.<name>.upload_accept`, `.upload_accept_images`, `.upload_accept_files` | list | `[]` | no | yes | **security control**: which file types the editor offers to upload; the host's upload route must check them too |
+| `profiles.<name>.mention_display`, `.action_bar_insert` | enum / list | `handle` / `[file, icon]` | no | yes | look of the editor, checked when the container is built |
+| `markdown.html_input`, `.allow_unsafe_links`, `.allow_remote_images` | enum / bool / bool | `escape` / `false` / `false` | no | yes | **security control**: what the renderer lets through |
+| `markdown.math`, `.footnotes`, `.heading_ids`, `.image_block`, `.mention_display`, `.mark_colors` | bool / bool / bool / bool / enum / list | `true` / `true` / `false` / `false` / `handle` / `[yellow, green, blue, red, purple, gray, brown, orange, pink]` | no | yes | which syntax the renderer reads; a change alters how every stored document is shown |
+| `markdown.max_input_length`, `.max_inline_markers`, `.max_nesting_level`, `.max_references`, `.max_footnote_refs` | int (≥ 1; nesting 1–1000) | `100000` / `10000` / `50` / `500` / `200` | no | yes | **security control** and resource limits of the parser |
+| `markdown.icon_sprite_url`, `.icons`, `.icon_catalog` | string\|null / list / bool | `null` / `[]` / `false` | no | yes | assets that are deployed with the application |
+| `markdown.host_schemes`, `.host_url_patterns`, `.host_url_hosts` | map / list / list | `{}` / `[]` / `[]` | no | yes | **security control**: which URLs are checked as references to the host's files |
+| `markdown.host_image_origins`, `.host_refused_links` | list / enum | `[]` / `text` | no | yes | **security control**: from where images load, and what a refused link shows |
+| `markdown.file_preview_sandbox`, `.file_preview_written_urls`, `.file_preview_types` | list / bool / list | `[]` / `false` / `[]` (any) | no | yes | **security control**: rights and content of the preview frames |
+
+The bundle owns no secret.
 
 ## Icons
 
